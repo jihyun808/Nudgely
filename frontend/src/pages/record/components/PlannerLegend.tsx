@@ -1,5 +1,6 @@
 // pages/record/components/PlannerLegend.tsx
 import type { ReactNode } from 'react';
+import { CheckIcon } from '@/components/icons';
 
 /** 범례 칸 하나: 작은 사각형 + 이름 */
 function LegendItem({ label, children }: { label: string; children: ReactNode }) {
@@ -23,17 +24,7 @@ export default function PlannerLegend() {
       </LegendItem>
       <LegendItem label="달성">
         <span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-md bg-off">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2.6}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-3 w-3 text-background"
-          >
-            <path d="m5 12.5 4.5 4.5L19 7.5" />
-          </svg>
+          <CheckIcon className="h-3 w-3 text-background" />
         </span>
       </LegendItem>
       <LegendItem label="실제 기록">

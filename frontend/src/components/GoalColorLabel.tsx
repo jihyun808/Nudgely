@@ -1,5 +1,5 @@
 // components/GoalColorLabel.tsx
-import { goalColor } from '@/utils/goalColor';
+import GoalColorDot from '@/components/GoalColorDot';
 
 interface GoalColorLabelProps {
   /** 목표 색 번호 1~8 */
@@ -11,11 +11,7 @@ interface GoalColorLabelProps {
 export default function GoalColorLabel({ color, children }: GoalColorLabelProps) {
   return (
     <span className="flex min-w-0 items-center gap-1.5">
-      <span
-        aria-hidden
-        className="h-2.5 w-2.5 shrink-0 rounded-full"
-        style={{ backgroundColor: goalColor(color) }}
-      />
+      <GoalColorDot color={color} className="h-2.5 w-2.5" />
       <span className="truncate">{children}</span>
     </span>
   );

@@ -2,10 +2,11 @@
 import { useCallback, useEffect } from 'react';
 import { fetchGoals } from '@/api/goal';
 import SectionTitle from '@/components/SectionTitle';
+import GoalColorDot from '@/components/GoalColorDot';
+import GoalThumb from '@/components/GoalThumb';
 import { cn } from '@/lib/utils';
 import { useCachedQuery } from '@/lib/useCachedQuery';
 import type { Goal } from '@/types/goal';
-import { goalColor } from '@/utils/goalColor';
 
 interface FocusGoalPickerProps {
   /** 고른 목표 id. 안 골랐으면 undefined */
@@ -58,25 +59,10 @@ export default function FocusGoalPicker({
           !disabled && 'active:bg-gray-1',
         )}
       >
-        <span
-          aria-hidden
-          className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gray-2 text-caption font-bold text-muted-foreground"
-        >
-          {selected?.imageUrl ? (
-            <img src={selected.imageUrl} alt="" className="h-full w-full object-cover" />
-          ) : (
-            selected?.name.slice(0, 2)
-          )}
-        </span>
+        <GoalThumb name={selected?.name ?? ''} imageUrl={selected?.imageUrl} />
 
         <span className="flex min-w-0 flex-1 items-center gap-2.5">
-          {selected && (
-            <span
-              aria-hidden
-              className="h-3 w-3 shrink-0 rounded-full"
-              style={{ backgroundColor: goalColor(selected.color) }}
-            />
-          )}
+          {selected && <GoalColorDot color={selected.color} />}
           <span
             className={cn('truncate text-body font-medium', !selected && 'text-muted-foreground')}
           >

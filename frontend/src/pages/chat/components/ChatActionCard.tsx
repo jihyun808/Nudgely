@@ -1,5 +1,6 @@
 // pages/chat/components/ChatActionCard.tsx
 import GoalColorLabel from '@/components/GoalColorLabel';
+import { CheckIcon } from '@/components/icons';
 import type { ChatAction } from '@/types/chat';
 
 interface ChatActionCardProps {
@@ -21,17 +22,7 @@ export default function ChatActionCard({ action, goalColor }: ChatActionCardProp
         aria-hidden
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-background"
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2.4}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-4 w-4"
-        >
-          <path d="m5 12.5 4.5 4.5L19 7.5" />
-        </svg>
+        <CheckIcon className="h-4 w-4" strokeWidth={2.4} />
       </span>
       <div className="min-w-0">
         <p className="text-body leading-5 font-bold">{action.title}</p>

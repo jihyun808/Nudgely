@@ -1,5 +1,6 @@
 // components/ImagePicker.tsx
 import { useRef, useState } from 'react';
+import { PlusIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import { showToast } from '@/stores/toastStore';
 import { validateImageFile } from '@/utils/image';
@@ -60,17 +61,7 @@ export default function ImagePicker({ imageUrl, onChange, label, caption }: Imag
             <img src={imageUrl} alt="" className="h-full w-full object-cover" />
           ) : (
             <span className="flex h-full w-full items-center justify-center text-muted-foreground">
-              <svg
-                aria-hidden
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.9}
-                strokeLinecap="round"
-                className="h-6 w-6"
-              >
-                <path d="M12 5v14M5 12h14" />
-              </svg>
+              <PlusIcon className="h-6 w-6" />
             </span>
           )}
         </button>

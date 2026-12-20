@@ -5,6 +5,7 @@ import { Switch } from '@/components/ui/switch';
 import InfoRow from '@/pages/goalSettings/components/InfoRow';
 import ProgressEditor from '@/pages/goalSettings/components/ProgressEditor';
 import { GOAL_LIMITS, type GoalDetail, type GoalProgressAmount } from '@/types/goal';
+import { formatMonthDay } from '@/utils/date';
 
 interface GoalOptionsSectionProps {
   goal: GoalDetail;
@@ -29,7 +30,7 @@ function formatDueDate(dueDate: string) {
   today.setHours(0, 0, 0, 0);
   const diff = Math.round((due.getTime() - today.getTime()) / DAY);
   const dday = diff === 0 ? 'D-day' : diff > 0 ? `D-${diff}` : `D+${-diff}`;
-  return `${month}월 ${day}일 · ${dday}`;
+  return `${formatMonthDay(due)} · ${dday}`;
 }
 
 /** 목표(기한 · 진도 · 알림) 카드와 장기 노트 카드 (디자인 09). 모두 바꾸는 즉시 저장된다 */

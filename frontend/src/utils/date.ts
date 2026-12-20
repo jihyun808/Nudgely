@@ -68,9 +68,14 @@ export function formatMonthDayDot(isoDate: string) {
   return `${date.getMonth() + 1}. ${date.getDate()}.`;
 }
 
-/** 홈 제목 아래 날짜. 예: '10월 28일 수요일' */
-export function formatTodayLabel(date: Date = new Date()) {
-  return `${date.getMonth() + 1}월 ${date.getDate()}일 ${WEEKDAY_LABELS[date.getDay()]}`;
+/** 'M월 D일'. 예: '10월 28일' */
+export function formatMonthDay(date: Date) {
+  return `${date.getMonth() + 1}월 ${date.getDate()}일`;
+}
+
+/** 요일까지 붙인 날짜 (홈 제목 아래, 플래너 날짜). 예: '10월 28일 수요일' */
+export function formatDateLabel(date: Date = new Date()) {
+  return `${formatMonthDay(date)} ${WEEKDAY_LABELS[date.getDay()]}`;
 }
 
 /** 알림 목록에 붙는 시각. '방금' → 'n분 전' → 'n시간 전' → 'n일 전' */

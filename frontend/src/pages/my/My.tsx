@@ -17,7 +17,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { showToast } from '@/stores/toastStore';
 import type { UpdateProfileInput } from '@/types/user';
 import peanut from '@/assets/peanut.png';
-import { formatDateKey } from '@/utils/date';
+import { formatDateKey, formatMonthDay } from '@/utils/date';
 
 /**
  * 마이 (디자인 08).
@@ -102,7 +102,7 @@ export default function My() {
   };
 
   const joinedLabel = joinedAt
-    ? `${new Date(joinedAt).getMonth() + 1}월 ${new Date(joinedAt).getDate()}일부터 함께하는 중`
+    ? `${formatMonthDay(new Date(joinedAt))}부터 함께하는 중`
     : undefined;
 
   return (

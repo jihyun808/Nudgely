@@ -1,4 +1,5 @@
 // pages/record/components/PlannerTimeline.tsx
+import { CheckIcon } from '@/components/icons';
 import { PLANNER_BLOCK_MINUTES, type PlannerBlock } from '@/types/planner';
 import { goalColor, goalSoftColor } from '@/utils/goalColor';
 
@@ -77,19 +78,7 @@ function rowSummary(slots: Slot[]) {
 
 function SlotMark({ slot }: { slot: Slot }) {
   if (slot.state === 'done') {
-    return (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="h-3.5 w-3.5 text-background"
-      >
-        <path d="m5 12.5 4.5 4.5L19 7.5" />
-      </svg>
-    );
+    return <CheckIcon className="h-3.5 w-3.5 text-background" />;
   }
   if (slot.state === 'recorded') {
     return (

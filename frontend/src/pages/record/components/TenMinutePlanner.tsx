@@ -10,6 +10,7 @@ import { fetchSettings } from '@/api/settings';
 import Skeleton from '@/components/Skeleton';
 import StepperButton from '@/components/StepperButton';
 import { Button } from '@/components/ui/button';
+import { PlusIcon } from '@/components/icons';
 import PlannerLegend from '@/pages/record/components/PlannerLegend';
 import PlannerBlockDialog from '@/pages/record/components/PlannerBlockDialog';
 import PlannerSummary from '@/pages/record/components/PlannerSummary';
@@ -17,14 +18,7 @@ import PlannerTimeline from '@/pages/record/components/PlannerTimeline';
 import { summarizePlanner } from '@/pages/record/plannerSummary';
 import { PLANNER_BLOCK_MINUTES, type DailyPlanner, type PlannerBlock } from '@/types/planner';
 import type { PlannerSettings } from '@/types/settings';
-import { formatDateKey } from '@/utils/date';
-
-const WEEKDAY_LABELS = ['일', '월', '화', '수', '목', '금', '토'] as const;
-
-/** 'M월 D일 요일' */
-function formatPlannerDate(date: Date) {
-  return `${date.getMonth() + 1}월 ${date.getDate()}일 ${WEEKDAY_LABELS[date.getDay()]}요일`;
-}
+import { formatDateKey, formatDateLabel } from '@/utils/date';
 
 /**
  * 텐미닛 플래너 (디자인 07).
@@ -102,7 +96,7 @@ export default function TenMinutePlanner() {
       {/* 날짜 + 이동 (디자인 07: 날짜는 왼쪽, 화살표는 오른쪽) */}
       <div className="mt-6 flex items-center justify-between">
         <h2 aria-live="polite" className="text-button font-bold">
-          {formatPlannerDate(date)}
+          {formatDateLabel(date)}
         </h2>
         <div className="flex gap-1">
           <StepperButton direction="prev" label="이전 날" onClick={() => moveDate(-1)} />
@@ -147,17 +141,7 @@ export default function TenMinutePlanner() {
                 size="sm"
                 onClick={() => setTarget({ minute: addDefaultMinute })}
               >
-                <svg
-                  aria-hidden
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.9}
-                  strokeLinecap="round"
-                  className="h-5 w-5"
-                >
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
+                <PlusIcon className="h-5 w-5" />
                 기록 추가
               </Button>
             </div>

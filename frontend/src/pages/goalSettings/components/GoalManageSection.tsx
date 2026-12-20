@@ -1,7 +1,7 @@
 // pages/goalSettings/components/GoalManageSection.tsx
 import SectionTitle from '@/components/SectionTitle';
 import { cn } from '@/lib/utils';
-import { Chevron } from '@/pages/goalSettings/components/InfoRow';
+import Chevron from '@/pages/settings/components/Chevron';
 
 interface GoalManageSectionProps {
   /** 이미 완료된 목표면 완료 처리 항목을 감춘다 */

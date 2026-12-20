@@ -1,5 +1,6 @@
 // pages/goalSettings/components/InfoRow.tsx
 import type { ReactNode } from 'react';
+import Chevron from '@/pages/settings/components/Chevron';
 
 interface InfoRowProps {
   label: string;
@@ -7,24 +8,6 @@ interface InfoRowProps {
   children: ReactNode;
   /** 줄 전체를 누르면 무언가 열리는 줄(목표 색)은 오른쪽에 > 를 붙인다 */
   hasChevron?: boolean;
-}
-
-/** 오른쪽 '>' */
-export function Chevron() {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.9}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5 shrink-0 text-muted-foreground"
-    >
-      <path d="m9 6 6 6-6 6" />
-    </svg>
-  );
 }
 
 /**

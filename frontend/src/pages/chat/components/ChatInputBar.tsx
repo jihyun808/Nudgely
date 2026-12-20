@@ -1,6 +1,7 @@
 // pages/chat/components/ChatInputBar.tsx
 import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
 import IconButton from '@/components/IconButton';
+import { PlusIcon } from '@/components/icons';
 import { MESSAGE_MAX_LENGTH } from '@/types/chat';
 import { ATTACHMENT_ACCEPT, validateAttachmentFile } from '@/utils/file';
 
@@ -122,16 +123,7 @@ export default function ChatInputBar({ goalId, onSend, onAttach, disabled }: Cha
           onClick={() => fileInputRef.current?.click()}
           disabled={disabled}
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.9}
-            strokeLinecap="round"
-            className="h-6 w-6"
-          >
-            <path d="M12 5v14M5 12h14" />
-          </svg>
+          <PlusIcon className="h-6 w-6" />
         </IconButton>
         <input
           ref={fileInputRef}

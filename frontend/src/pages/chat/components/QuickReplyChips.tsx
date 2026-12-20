@@ -1,4 +1,5 @@
 // pages/chat/components/QuickReplyChips.tsx
+import { CheckIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
 interface QuickReplyChipsProps {
@@ -45,20 +46,7 @@ export default function QuickReplyChips({
                   : 'bg-gray-2 font-medium text-foreground active:bg-primary disabled:opacity-50',
             )}
           >
-            {isPicked && (
-              <svg
-                aria-hidden
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.4}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-              >
-                <path d="m5 12.5 4.5 4.5L19 7.5" />
-              </svg>
-            )}
+            {isPicked && <CheckIcon className="h-4 w-4" strokeWidth={2.4} />}
             {reply}
           </button>
         );

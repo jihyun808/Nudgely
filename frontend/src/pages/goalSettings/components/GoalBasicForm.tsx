@@ -1,8 +1,8 @@
 // pages/goalSettings/components/GoalBasicForm.tsx
+import GoalColorDot from '@/components/GoalColorDot';
 import SectionTitle from '@/components/SectionTitle';
 import InfoRow from '@/pages/goalSettings/components/InfoRow';
 import { GOAL_LIMITS, GOAL_PERSONAS, type GoalPersona } from '@/types/goal';
-import { goalColor } from '@/utils/goalColor';
 
 export interface GoalBasicValues {
   name: string;
@@ -87,11 +87,7 @@ export default function GoalBasicForm({
           className="block w-full text-left transition-colors active:bg-gray-1"
         >
           <InfoRow label="목표 색" hasChevron>
-            <span
-              aria-hidden
-              className="h-6 w-6 rounded-full"
-              style={{ backgroundColor: goalColor(color) }}
-            />
+            <GoalColorDot color={color} className="h-6 w-6" />
           </InfoRow>
         </button>
       </div>

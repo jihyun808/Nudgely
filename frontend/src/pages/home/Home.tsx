@@ -22,7 +22,7 @@ import type { Goal } from '@/types/goal';
 import type { FocusSummary as FocusSummaryData } from '@/types/focus';
 import type { HomePreview } from '@/types/home';
 import type { AppNotification } from '@/types/notification';
-import { formatTodayLabel } from '@/utils/date';
+import { formatDateLabel } from '@/utils/date';
 
 interface HomeData {
   previews: HomePreview[];
@@ -120,7 +120,7 @@ export default function Home() {
 
   return (
     <div>
-      <PageHeader title="오늘" subtitle={formatTodayLabel()} action={<NotificationBell />} />
+      <PageHeader title="오늘" subtitle={formatDateLabel()} action={<NotificationBell />} />
 
       {isLoading ? (
         <div className="mt-4 space-y-3">

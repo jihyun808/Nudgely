@@ -7,6 +7,7 @@ import ErrorRetry from '@/components/ErrorRetry';
 import IconButton from '@/components/IconButton';
 import { useCachedQuery } from '@/lib/useCachedQuery';
 import PageHeader from '@/components/PageHeader';
+import { PlusIcon } from '@/components/icons';
 import ChatListItem from '@/pages/chat/components/ChatListItem';
 import ChatListItemSkeleton from '@/pages/chat/components/ChatListItemSkeleton';
 import { sortGoals } from '@/pages/chat/sortGoals';
@@ -72,16 +73,7 @@ export default function Chat() {
         title="채팅"
         action={
           <IconButton label="새 목표 만들기" onClick={() => setIsCreateOpen(true)}>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.9}
-              strokeLinecap="round"
-              className="h-6 w-6"
-            >
-              <path d="M12 5v14M5 12h14" />
-            </svg>
+            <PlusIcon className="h-6 w-6" />
           </IconButton>
         }
       />

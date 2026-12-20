@@ -1,5 +1,6 @@
 // pages/home/components/GoalList.tsx
 import { Button } from '@/components/ui/button';
+import { PlusIcon } from '@/components/icons';
 import GoalCard from '@/pages/home/components/GoalCard';
 import type { Goal } from '@/types/goal';
 
@@ -28,17 +29,7 @@ export default function GoalList({ goals, onAddGoal, onOpenGoal }: GoalListProps
 
       <div className="mt-4 flex justify-center">
         <Button variant="secondary" onClick={onAddGoal}>
-          <svg
-            aria-hidden
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.9}
-            strokeLinecap="round"
-            className="h-5 w-5"
-          >
-            <path d="M12 5v14M5 12h14" />
-          </svg>
+          <PlusIcon className="h-5 w-5" />
           목표 추가하기
         </Button>
       </div>

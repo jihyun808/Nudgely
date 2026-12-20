@@ -1,7 +1,8 @@
 // pages/home/components/GoalCard.tsx
+import GoalColorDot from '@/components/GoalColorDot';
+import GoalThumb from '@/components/GoalThumb';
 import type { Goal } from '@/types/goal';
 import { formatMonthDayDot } from '@/utils/date';
-import { goalColor } from '@/utils/goalColor';
 import { progressPercent } from '@/utils/progress';
 
 interface GoalCardProps {
@@ -33,24 +34,11 @@ export default function GoalCard({ goal, onClick }: GoalCardProps) {
       onClick={onClick}
       className="flex w-full items-center gap-4 rounded-card border border-line bg-background p-5 text-left transition-colors active:bg-gray-1"
     >
-      <span
-        aria-hidden
-        className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gray-2 text-caption font-bold text-muted-foreground"
-      >
-        {imageUrl ? (
-          <img src={imageUrl} alt="" className="h-full w-full object-cover" />
-        ) : (
-          name.slice(0, 2)
-        )}
-      </span>
+      <GoalThumb name={name} imageUrl={imageUrl} />
 
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
-          <span
-            aria-hidden
-            className="h-3 w-3 shrink-0 rounded-full"
-            style={{ backgroundColor: goalColor(color) }}
-          />
+          <GoalColorDot color={color} />
           <span className="truncate text-body leading-5 font-bold">{title ?? name}</span>
         </span>
         <span className="mt-1.5 block truncate text-caption text-muted-foreground">

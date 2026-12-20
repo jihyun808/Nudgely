@@ -1,8 +1,8 @@
 // pages/record/components/TodoCard.tsx
+import GoalColorDot from '@/components/GoalColorDot';
 import { cn } from '@/lib/utils';
 import TodoItemRow from '@/pages/record/components/TodoItemRow';
 import type { DailyTodo, TodoItem } from '@/types/record';
-import { goalColor } from '@/utils/goalColor';
 
 interface TodoCardProps {
   todo: DailyTodo;
@@ -35,11 +35,7 @@ export default function TodoCard({
   return (
     <div className="rounded-card border border-line bg-background px-5 pt-4 pb-1">
       <div className="flex items-center gap-3 border-b border-gray-3 pb-3">
-        <span
-          aria-hidden
-          className="h-3 w-3 shrink-0 rounded-full"
-          style={{ backgroundColor: goalColor(color) }}
-        />
+        <GoalColorDot color={color} />
         <h3 className="min-w-0 flex-1 truncate text-body leading-5 font-bold">{goalTitle}</h3>
 
         {position.total > 1 && (

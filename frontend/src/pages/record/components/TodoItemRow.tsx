@@ -1,4 +1,5 @@
 // pages/record/components/TodoItemRow.tsx
+import { CheckIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import type { TodoItem } from '@/types/record';
 
@@ -9,23 +10,6 @@ interface TodoItemRowProps {
   onToggle: () => void;
   /** 글씨를 눌렀을 때 (수정). AI가 넣은 항목도 고칠 수 있다 */
   onPressContent: () => void;
-}
-
-/** 체크 표시 아이콘 */
-function CheckIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-3.5 w-3.5"
-    >
-      <path d="m5 12.5 4.5 4.5L19 7.5" />
-    </svg>
-  );
 }
 
 /**
@@ -57,7 +41,7 @@ export default function TodoItemRow({
           onClick={onToggle}
           className={checkboxClassName}
         >
-          {isDone && <CheckIcon />}
+          {isDone && <CheckIcon className="h-3.5 w-3.5" />}
         </button>
       ) : (
         <span
@@ -66,7 +50,7 @@ export default function TodoItemRow({
           aria-label={content}
           className={checkboxClassName}
         >
-          {isDone && <CheckIcon />}
+          {isDone && <CheckIcon className="h-3.5 w-3.5" />}
         </span>
       )}
 
