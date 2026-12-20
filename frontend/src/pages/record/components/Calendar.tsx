@@ -1,6 +1,5 @@
 // pages/record/components/Calendar.tsx
 import { useMemo, useRef, useState } from 'react';
-import { cn } from '@/lib/utils';
 import StepperButton from '@/components/StepperButton';
 import CalendarDay from '@/pages/record/components/CalendarDay';
 import type { TodoMark } from '@/types/record';
@@ -85,18 +84,10 @@ export default function Calendar({ selected, onSelect, marks = [], onMonthChange
         <StepperButton direction="next" label="다음 달" onClick={() => moveMonth(1)} />
       </div>
 
-      {/* 요일 헤더: 일요일은 빨강, 토요일은 파랑 */}
-      <div className="mt-4 grid grid-cols-7 text-center text-xs">
-        {WEEKDAY_HEADERS.map((label, index) => (
-          <span
-            key={label}
-            className={cn(
-              'py-1.5',
-              index === 0 && 'text-destructive',
-              index === 6 && 'text-primary',
-              index > 0 && index < 6 && 'text-muted-foreground',
-            )}
-          >
+      {/* 요일 헤더: 주말도 따로 색을 두지 않는다 (디자인 06) */}
+      <div className="mt-4 grid grid-cols-7 text-center text-xs text-muted-foreground">
+        {WEEKDAY_HEADERS.map((label) => (
+          <span key={label} className="py-1.5">
             {label}
           </span>
         ))}

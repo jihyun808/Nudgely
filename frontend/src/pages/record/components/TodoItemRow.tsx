@@ -84,7 +84,7 @@ export default function TodoItemRow({
       )}
 
       {tag && (
-        <span className="shrink-0 rounded-md bg-primary/10 px-2 py-0.5 text-xs text-primary">
+        <span className="shrink-0 rounded-md bg-primary/10 px-2 py-0.5 text-xs text-foreground">
           {tag}
         </span>
       )}

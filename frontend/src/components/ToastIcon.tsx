@@ -3,7 +3,8 @@ import type { ToastVariant } from '@/stores/toastStore';
 
 /** 종류별 원형 아이콘 배경색 */
 const CIRCLE_COLORS: Record<ToastVariant, string> = {
-  info: 'bg-primary',
+  // 민트 위 흰 글리프는 안 보여서 Ink
+  info: 'bg-ink',
   success: 'bg-[#1E9E5A]',
   warning: 'bg-[#D9622B]',
 };

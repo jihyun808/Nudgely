@@ -71,7 +71,7 @@ export default function GoalList({ goals, onAddGoal, onOpenGoal }: GoalListProps
       </div>
 
       <p aria-live="polite" className="mt-3 text-center text-xs text-muted-foreground">
-        <span className="font-semibold text-primary">{pageIndex + 1}</span> / {pages.length}
+        <span className="font-semibold text-foreground">{pageIndex + 1}</span> / {pages.length}
       </p>
     </div>
   );

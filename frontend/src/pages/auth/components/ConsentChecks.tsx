@@ -70,7 +70,7 @@ export default function ConsentChecks({ value, onChange }: ConsentChecksProps) {
                 rel="noreferrer"
                 // 라벨 안의 링크다. 누르면 체크까지 토글되지 않게 막는다
                 onClick={(event) => event.stopPropagation()}
-                className="ml-1 text-xs text-primary underline underline-offset-2"
+                className="ml-1 text-xs text-foreground underline underline-offset-2"
               >
                 보기
               </a>

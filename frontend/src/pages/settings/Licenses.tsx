@@ -88,7 +88,7 @@ export default function Licenses() {
                         href={pkg.homepage.replace(/^git\+/, '').replace(/\.git$/, '')}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-2 inline-block px-1 text-xs text-primary underline underline-offset-2"
+                        className="mt-2 inline-block px-1 text-xs text-foreground underline underline-offset-2"
                       >
                         저장소 열기
                       </a>

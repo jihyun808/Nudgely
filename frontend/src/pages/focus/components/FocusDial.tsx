@@ -26,7 +26,7 @@ const toPoint = (ratio: number, radius: number) => {
 };
 
 const VARIANT_COLORS = {
-  primary: { stroke: 'var(--color-primary)', text: 'text-primary' },
+  primary: { stroke: 'var(--color-primary)', text: 'text-foreground' },
   focus: { stroke: '#E2483D', text: 'text-[#E2483D]' },
   break: { stroke: '#1E9E5A', text: 'text-[#1E9E5A]' },
 } as const;

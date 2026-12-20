@@ -33,7 +33,7 @@ export default function GoalCard({ goal, onClick }: GoalCardProps) {
       <div className="flex items-start justify-between gap-2">
         <h3 className="min-w-0 text-base font-bold">{title ?? name}</h3>
         {remainingDays !== undefined && (
-          <span className="shrink-0 rounded-md bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+          <span className="shrink-0 rounded-md bg-primary/10 px-2 py-0.5 text-xs font-semibold text-foreground">
             D-{remainingDays}
           </span>
         )}
@@ -60,7 +60,7 @@ export default function GoalCard({ goal, onClick }: GoalCardProps) {
               {progress.current} / {progress.total}
               {progress.unit} 완료
             </span>
-            <span className="text-sm font-bold text-primary">{percent}%</span>
+            <span className="text-sm font-bold text-foreground">{percent}%</span>
           </div>
         </>
       ) : (

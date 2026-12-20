@@ -2,8 +2,8 @@
 import { useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
 
-/** 브랜드 톤에 맞춘 조각 색 */
-const CONFETTI_COLORS = ['#2563EB', '#1E9E5A', '#E2483D', '#F2B441', '#8B5CF6'];
+/** 브랜드 톤에 맞춘 조각 색 (Primary 와 목표 색, docs/design.md) */
+const CONFETTI_COLORS = ['#82E7D5', '#499D8F', '#F7D0A6', '#B78853', '#34766B', '#E1B07B'];
 /** 반복 모드에서 다시 터뜨리는 간격(ms) */
 const LOOP_INTERVAL = 1200;
 

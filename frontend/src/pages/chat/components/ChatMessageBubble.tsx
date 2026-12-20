@@ -29,7 +29,7 @@ interface ChatMessageBubbleProps {
 function FileContent({ name, caption, url }: { name: string; caption?: string; url?: string }) {
   return (
     <span className="flex items-center gap-2.5">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-foreground">
         <svg
           viewBox="0 0 24 24"
           fill="none"

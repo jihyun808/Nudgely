@@ -50,7 +50,7 @@ export default function SegmentedTabs<T extends string>({
             onClick={() => onChange(item.value)}
             className={cn(
               'relative z-10 flex-1 rounded-lg py-2.5 text-sm font-semibold transition-colors duration-200',
-              isActive ? 'text-primary' : 'text-muted-foreground',
+              isActive ? 'text-foreground' : 'text-muted-foreground',
             )}
           >
             {item.label}

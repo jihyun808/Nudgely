@@ -68,7 +68,7 @@ export default function PasswordChangeModal({
             <button
               type="button"
               onClick={onForgotPassword}
-              className="text-xs text-primary underline"
+              className="text-xs text-foreground underline"
             >
               비밀번호를 잊었어요
             </button>

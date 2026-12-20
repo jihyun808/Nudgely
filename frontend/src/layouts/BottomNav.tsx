@@ -118,7 +118,7 @@ export default function BottomNav() {
           <li key={to} className="flex-1">
             <NavLink
               to={to}
-              className="group relative flex flex-col items-center gap-1 py-2 text-muted-foreground [&.active]:text-primary"
+              className="group relative flex flex-col items-center gap-1 py-2 text-muted-foreground [&.active]:text-foreground"
             >
               <Icon className="h-6 w-6" />
               <span className="text-xs font-medium">{label}</span>

@@ -26,7 +26,7 @@ export default function QuickReplyBar({ replies, onPick, disabled }: QuickReplyB
           type="button"
           disabled={disabled}
           onClick={() => onPick(reply)}
-          className="rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-sm font-medium text-primary transition-colors active:bg-primary/20 disabled:opacity-50"
+          className="rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors active:bg-primary/20 disabled:opacity-50"
         >
           {reply}
         </button>

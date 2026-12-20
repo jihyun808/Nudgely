@@ -1,16 +1,56 @@
 @import 'tailwindcss';
+/* 글자에 쓰인 글리프 묶음만 내려받는다. 앱에서는 번들에 들어 있어 오프라인에서도 같다 */
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 
+/* 값은 docs/design.md (외주 UI 키트) 를 따른다. 여기 없는 색을 새로 만들지 않는다 */
 @theme {
-  --color-border: hsl(214.3 31.8% 91.4%);
-  --color-input: hsl(214.3 31.8% 91.4%);
-  --color-ring: hsl(221.2 83.2% 53.3%);
-  --color-background: hsl(0 0% 100%);
-  --color-foreground: hsl(222.2 84% 4.9%);
-  --color-primary: hsl(221.2 83.2% 53.3%);
-  --color-primary-foreground: hsl(210 40% 98%);
-  --color-muted-foreground: hsl(215.4 16.3% 46.9%);
-  --color-destructive: hsl(0 84.2% 60.2%);
+  /* 디자인 토큰 */
+  --color-tint-12: #f0fcfa;
+  --color-tint-20: #e6faf7;
+  --color-tint-30: #daf8f2;
+  --color-ink: #15211e;
+  --color-sub: #5c6b67;
+  --color-off: #86928e;
+  --color-gray-1: #f7f8f9;
+  --color-gray-2: #f2f4f5;
+  --color-gray-3: #eff1f3;
+  --color-line: #e6ebf2;
+  --color-empty: #c9d2cf;
+  --color-alert: #ef4444;
+
+  /* 목표 색 8가지. 목표를 만든 순서대로 붙는다. -soft 는 같은 색의 연한 바탕 */
+  --color-goal-1: #80e7d5;
+  --color-goal-1-soft: #dbf8f3;
+  --color-goal-2: #499d8f;
+  --color-goal-2-soft: #cce4e0;
+  --color-goal-3: #f7d0a6;
+  --color-goal-3-soft: #fdf2e6;
+  --color-goal-4: #b78853;
+  --color-goal-4-soft: #ebdecf;
+  --color-goal-5: #866037;
+  --color-goal-5-soft: #ddd2c7;
+  --color-goal-6: #65c5b4;
+  --color-goal-6-soft: #d4efea;
+  --color-goal-7: #34766b;
+  --color-goal-7-soft: #c6d9d6;
+  --color-goal-8: #e1b07b;
+  --color-goal-8-soft: #f7e9da;
+
+  /* 역할 이름 (기존 코드가 쓰는 이름을 디자인 토큰에 잇는다) */
+  --color-background: #ffffff;
+  --color-foreground: var(--color-ink);
+  /* 민트는 흰 바탕에서 대비가 약하다(약 1.5:1). 글자색으로 쓰지 않고, 민트 위 글자는 Ink */
+  --color-primary: #82e7d5;
+  --color-primary-foreground: var(--color-ink);
+  --color-muted-foreground: var(--color-sub);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  /* 포커스 테두리는 눈에 띄어야 해서 민트가 아니라 Ink */
+  --color-ring: var(--color-ink);
+  --color-destructive: var(--color-alert);
   --radius: 0.5rem;
+
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
 }
 
 /* 세그먼트 탭 전환 시 내용이 이동 방향에서 미끄러져 들어오는 애니메이션 */
@@ -127,7 +167,7 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: -apple-system, 'Pretendard', sans-serif;
+    font-family: var(--font-sans);
   }
 }
 

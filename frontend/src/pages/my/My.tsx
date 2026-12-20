@@ -145,7 +145,7 @@ export default function My() {
               <button
                 type="button"
                 onClick={() => setIsEditOpen(true)}
-                className="mt-2 rounded-md bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary transition-colors active:bg-primary/20"
+                className="mt-2 rounded-md bg-primary/10 px-2.5 py-1 text-xs font-semibold text-foreground transition-colors active:bg-primary/20"
               >
                 프로필 편집
               </button>

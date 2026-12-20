@@ -60,7 +60,7 @@ export default function ChatDetail() {
             type="button"
             onClick={() => navigate(`/chat/${goalId}/archive`)}
             aria-label="모아보기"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors active:bg-primary/20"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-foreground transition-colors active:bg-primary/20"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
               <rect x="4" y="4" width="7" height="7" rx="1.5" />

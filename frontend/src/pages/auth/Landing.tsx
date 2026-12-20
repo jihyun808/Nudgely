@@ -16,7 +16,7 @@ export default function Landing() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-b from-[#a8c5f0] to-[#d9e4f5]">
+    <div className="flex min-h-screen flex-col bg-gradient-to-b from-primary to-tint-20">
       {/* 위쪽 그라데이션이 드러나는 영역 */}
       <div className="h-40 shrink-0" aria-hidden />
 

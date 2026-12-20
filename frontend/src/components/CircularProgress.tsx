@@ -61,7 +61,7 @@ export default function CircularProgress({
           />
         </g>
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center text-sm font-bold text-primary">
+      <span className="absolute inset-0 flex items-center justify-center text-sm font-bold text-foreground">
         {label ?? `${percent}%`}
       </span>
     </div>

@@ -22,7 +22,7 @@ export default function PlannerSummary({
           <p className="mt-0.5 text-xs text-muted-foreground">계획 블록</p>
         </div>
         <div>
-          <p className="text-xl font-bold text-primary">{doneBlocks}</p>
+          <p className="text-xl font-bold text-foreground">{doneBlocks}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">달성 블록</p>
         </div>
         <div>
@@ -46,7 +46,7 @@ export default function PlannerSummary({
             style={{ width: `${achievementRate}%` }}
           />
         </div>
-        <p className="mt-2 text-sm font-bold text-primary">{achievementRate}%</p>
+        <p className="mt-2 text-sm font-bold text-foreground">{achievementRate}%</p>
       </div>
     </div>
   );

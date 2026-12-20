@@ -82,7 +82,8 @@ export default function HorizontalCarousel<T>({
           </div>
         ) : (
           <p aria-live="polite" className="mt-3 text-center text-xs text-muted-foreground">
-            <span className="font-semibold text-primary">{activeIndex + 1}</span> / {items.length}
+            <span className="font-semibold text-foreground">{activeIndex + 1}</span> /{' '}
+            {items.length}
           </p>
         ))}
     </div>

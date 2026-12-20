@@ -40,7 +40,7 @@ export default function FileCard({ file }: FileCardProps) {
       <span
         aria-hidden
         className={`flex h-10 w-10 items-center justify-center rounded-lg ${
-          EXTENSION_COLORS[getExtension(file.name)] ?? 'bg-primary/10 text-primary'
+          EXTENSION_COLORS[getExtension(file.name)] ?? 'bg-primary/10 text-foreground'
         }`}
       >
         <svg

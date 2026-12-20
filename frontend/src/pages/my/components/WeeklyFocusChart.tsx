@@ -63,7 +63,7 @@ export default function WeeklyFocusChart({ hours, highlightIndex }: WeeklyFocusC
                 <span
                   className={cn(
                     'text-xs',
-                    isHighlighted ? 'font-bold text-primary' : 'text-muted-foreground',
+                    isHighlighted ? 'font-bold text-foreground' : 'text-muted-foreground',
                   )}
                 >
                   {weekday}

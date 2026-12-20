@@ -9,7 +9,7 @@ const DAY = 24 * 60 * 60 * 1000;
 /** 상태별 점 모양 */
 const DOT_STYLES = {
   done: 'bg-primary border-primary text-primary-foreground',
-  current: 'bg-background border-primary text-primary',
+  current: 'bg-background border-primary text-foreground',
   upcoming: 'bg-background border-border text-muted-foreground',
 } as const;
 
@@ -71,7 +71,7 @@ export default function ProgressTimeline({ progress }: ProgressTimelineProps) {
                   {milestone.title}
                 </p>
                 {milestone.status === 'current' && (
-                  <p className="mt-0.5 text-xs text-primary">진행 중</p>
+                  <p className="mt-0.5 text-xs text-foreground">진행 중</p>
                 )}
               </div>
             </li>
