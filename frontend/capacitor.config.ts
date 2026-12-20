@@ -15,7 +15,7 @@ const config: CapacitorConfig = {
   appName: 'Nudgely',
   webDir: 'dist',
 
-  // 웹뷰가 뜨기 전 흰 화면 대신 앱 배경색을 보여준다
+  // 웹뷰가 뜨기 전 흰 화면 대신 스플래시와 같은 민트(Primary)를 보여준다
   backgroundColor: '#82E7D5',
 
   ios: {

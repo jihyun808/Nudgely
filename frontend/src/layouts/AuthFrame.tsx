@@ -11,7 +11,7 @@ export default function AuthFrame() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary to-tint-20">
       {/* ring/shadow로 화면 경계를 은은하게 띄운다 */}
-      <main className="mx-auto min-h-screen max-w-md shadow-[0_0_48px_rgba(21,33,30,0.12)] ring-1 ring-white/40">
+      <main className="mx-auto min-h-screen max-w-md shadow-[0_0_48px] shadow-ink/12 ring-1 ring-white/40">
         <Outlet />
       </main>
     </div>

@@ -32,6 +32,25 @@
 - **Primary 위 글자는 항상 Ink.** 흰 글자는 대비가 모자라 안 보인다.
 - Primary 를 글자색으로 흰 바탕에 쓰지 않는다 (대비 약 1.5:1).
 
+### 1.1.1 코드에서 쓰는 이름
+
+토큰은 `frontend/src/styles/index.css` 의 `@theme` 에 있다. Tailwind 클래스로 쓴다 (`bg-gray-2`, `text-sub`, `border-line`).
+
+| 역할 이름 (기존 코드) | 연결된 토큰 |
+|---|---|
+| `primary` | Primary |
+| `primary-foreground` | Ink (민트 위 글자) |
+| `foreground` | Ink |
+| `muted-foreground` | Sub |
+| `border`, `input` | Line |
+| `ring` | Ink (포커스 테두리는 눈에 띄어야 해서 민트가 아님) |
+| `destructive` | Alert |
+| `background` | 흰색 |
+
+- 새 코드는 역할 이름(`text-foreground`)과 토큰 이름(`bg-gray-2`) 중 뜻이 맞는 쪽을 쓴다. `text-primary` 는 쓰지 않는다.
+- `bg-[#…]` 같은 임의 색을 쓰지 않는다. 카카오 버튼(`#FEE500`)처럼 외부 규정이 있는 색만 예외.
+- 목표 색은 `var(--color-goal-1)` ~ `var(--color-goal-8)`, 연한 색은 `var(--color-goal-n-soft)`. 클래스로 안 쓰여도 빌드에 남도록 `@theme static` 에 둔다.
+
 ### 1.2 목표 색 (브랜드컬러 8색)
 
 목표를 만든 순서대로 1번부터 붙인다. 9번째부터는 다시 1번. 목표 설정에서 사용자가 바꿀 수 있고, 다른 목표와 같은 색이어도 된다.

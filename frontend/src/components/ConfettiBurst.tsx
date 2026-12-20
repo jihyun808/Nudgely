@@ -2,8 +2,8 @@
 import { useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
 
-/** 브랜드 톤에 맞춘 조각 색 (Primary 와 목표 색, docs/design.md) */
-const CONFETTI_COLORS = ['#82E7D5', '#499D8F', '#F7D0A6', '#B78853', '#34766B', '#E1B07B'];
+/** 조각 색: Primary 와 목표 색 토큰 (index.css). 캔버스는 var() 를 몰라서 값을 읽어 넘긴다 */
+const CONFETTI_TOKENS = ['primary', 'goal-2', 'goal-3', 'goal-4', 'goal-7', 'goal-8'];
 /** 반복 모드에서 다시 터뜨리는 간격(ms) */
 const LOOP_INTERVAL = 1200;
 
@@ -33,6 +33,10 @@ export default function ConfettiBurst({
 
     // 이 캔버스 안에서만 그리도록 묶는다 (전체 화면을 덮지 않는다)
     const fire = confetti.create(canvas, { resize: true, useWorker: true });
+    const rootStyle = getComputedStyle(document.documentElement);
+    const colors = CONFETTI_TOKENS.map((token) =>
+      rootStyle.getPropertyValue(`--color-${token}`).trim(),
+    );
 
     const shoot = () => {
       void fire({
@@ -41,7 +45,7 @@ export default function ConfettiBurst({
         startVelocity: 32,
         scalar: 0.9,
         origin: { y: 0.5 },
-        colors: CONFETTI_COLORS,
+        colors,
       });
     };
 

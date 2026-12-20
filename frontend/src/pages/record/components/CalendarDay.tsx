@@ -50,10 +50,9 @@ export default function CalendarDay({
 
       <span
         className={cn(
-          'relative text-xs transition-colors',
-          // 파스텔 꽃잎 위에서는 어두운 글씨가 가장 잘 읽힌다
-          hasFlower ? 'font-bold text-foreground' : 'text-foreground',
-          isToday && 'font-bold',
+          'relative text-xs text-foreground transition-colors',
+          // 꽃잎 위에서는 굵게 해야 읽힌다
+          (hasFlower || isToday) && 'font-bold',
         )}
       >
         {date.getDate()}
