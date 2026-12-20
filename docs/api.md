@@ -318,6 +318,7 @@ GET /todos?date=2026-08-03
   "id": "t_01H",
   "goalId": "g_01H",
   "goalTitle": "UI/UX 디자인 강의 완주",
+  "goalColor": 3,
   "date": "2026-08-03",
   "items": [{ "id": "ti_01H", "content": "UI/UX 21강 수강", "isDone": true, "tag": "강의" }]
 }
@@ -325,17 +326,19 @@ GET /todos?date=2026-08-03
 
 - **투두는 날짜마다 새로 만들어진다.** 그날 할 일이 없는 목표는 내려주지 않는다.
 - `goalTitle`은 `Goal.title`과 같은 값. 목표 이름이 바뀌면 함께 따라와야 한다.
+- `goalColor`는 `Goal.color`(1~8). 카드 제목 앞 점 색.
 - 체크 상태는 **AI가 바꾸고 화면은 읽기 전용**.
 
 ### 4.2 캘린더 완료 표시
 
 ```
 GET /todos/marks?month=2026-08
-→ { "marks": [{ "date": "2026-08-03", "doneGoalIds": ["g_01H", "g_01H", "g_02K"] }] }
+→ { "marks": [{ "date": "2026-08-03", "doneGoalIds": ["g_01H", "g_01H", "g_02K"], "doneColors": [1, 1, 3] }] }
 ```
 
 - **완료한 항목 하나가 꽃잎 하나.** 그 항목이 속한 목표 id를 항목 수만큼 넣는다.
-- 최대 4장까지 그리고 색은 프론트가 목표 id로 정한다.
+- `doneColors`는 `doneGoalIds`와 같은 순서의 목표 색 번호(1~8). 꽃잎 하나하나의 색이다.
+- 최대 4장까지 그린다.
 - 달을 넘길 때마다 그 달로 다시 조회한다.
 
 ### 4.3 텐미닛 플래너
@@ -356,6 +359,7 @@ GET /planners?date=2026-08-03
 
 - `startMinutes`는 자정 기준 분(08:00 → 480).
 - `kind`(실제 기록만): `focus` / `verify` / `manual`
+- 목표가 있는 블록은 `goalId`·`goalName`·`goalColor`(1~8)가 붙는다. 칸을 그 목표 색으로 칠한다.
 - 계획은 AI가 정하며 사용자가 바꿀 수 없다. 실제 기록은 `POST /planners/{date}/actual`, `PATCH`·`DELETE /planners/{date}/actual/{blockId}` 로 고친다(응답은 그날 플래너 전체). 겹치면 `BLOCK_OVERLAPS`, 자정을 넘기면 `BLOCK_PAST_MIDNIGHT`, 카메라 인증 기록의 시간을 바꾸면 `VERIFY_TIME_LOCKED`.
 - 실제 기록은 집중 시간의 유일한 출처다(§6).
 - 달성률·블록 수는 프론트가 계산한다(10분 = 1블록).

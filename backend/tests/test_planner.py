@@ -109,6 +109,8 @@ async def test_focus_session_appears_as_actual_block(client: AsyncClient):
     assert block["durationMinutes"] == 50
     assert block["goalId"] == goal_id
     assert block["goalName"] == "선대냥이"
+    # 칸을 그 목표 색으로 칠한다
+    assert block["goalColor"] == 1
 
 
 async def test_short_focus_is_not_recorded_on_planner(client: AsyncClient):
@@ -141,3 +143,4 @@ async def test_focus_without_goal_has_no_goal_name(client: AsyncClient):
     ).json()
     assert body["actual"][0]["title"] == "집중"
     assert body["actual"][0]["goalName"] is None
+    assert body["actual"][0]["goalColor"] is None

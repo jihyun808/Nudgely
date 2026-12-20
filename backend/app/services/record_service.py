@@ -40,6 +40,7 @@ async def daily_todos(db: AsyncSession, user_id: str, on: date) -> list[DailyTod
                 id=t.id,
                 goal_id=t.goal_id,
                 goal_title=_title_of(goal),
+                goal_color=goal.color,
                 date=t.date,
                 is_goal_completed=goal is not None and goal.completed_at is not None,
                 items=[
@@ -63,19 +64,29 @@ async def todo_marks(db: AsyncSession, user_id: str, month: str) -> list[TodoMar
 
     month: 'YYYY-MM'
     """
-    stmt = select(Todo).join(Goal, Todo.goal_id == Goal.id).where(Goal.user_id == user_id)
-    todos = (await db.execute(stmt)).scalars().all()
+    stmt = (
+        select(Todo, Goal.color).join(Goal, Todo.goal_id == Goal.id).where(Goal.user_id == user_id)
+    )
+    rows = (await db.execute(stmt)).all()
 
-    by_date: dict[date, list[str]] = {}
-    for t in todos:
+    # 날짜별 (목표 id, 색) — 완료 항목 하나가 꽃잎 하나
+    by_date: dict[date, list[tuple[str, int]]] = {}
+    for t, color in rows:
         if t.date.strftime("%Y-%m") != month:
             continue
-        done_ids = [t.goal_id for i in t.items if i.is_done]
-        if not done_ids:
+        done = [(t.goal_id, color) for i in t.items if i.is_done]
+        if not done:
             continue
-        by_date.setdefault(t.date, []).extend(done_ids)
+        by_date.setdefault(t.date, []).extend(done)
 
-    return [TodoMark(date=d, done_goal_ids=ids) for d, ids in sorted(by_date.items())]
+    return [
+        TodoMark(
+            date=d,
+            done_goal_ids=[goal_id for goal_id, _ in petals],
+            done_colors=[color for _, color in petals],
+        )
+        for d, petals in sorted(by_date.items())
+    ]
 
 
 # ── 쓰기(AI 생성물 경로에서 사용) ───────────────────────────

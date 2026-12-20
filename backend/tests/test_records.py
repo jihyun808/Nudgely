@@ -76,6 +76,8 @@ async def test_daily_todos_by_date(client: AsyncClient, session_factory: async_s
     card = data[0]
     assert card["goalId"] == goal_id
     assert card["goalTitle"] == "UI/UX 완주"
+    # 첫 목표라 1번 색
+    assert card["goalColor"] == 1
     assert card["date"] == "2026-08-03"
     assert [i["content"] for i in card["items"]] == ["UI/UX 21강 수강", "오답노트 정리"]
     assert card["items"][0]["tag"] == "강의"
@@ -108,6 +110,30 @@ async def test_todo_marks(client: AsyncClient, session_factory: async_sessionmak
     assert len(marks) == 1
     assert marks[0]["date"] == "2026-08-03"
     assert marks[0]["doneGoalIds"] == [goal_id, goal_id]
+    # 꽃잎마다 그 목표의 색 번호
+    assert marks[0]["doneColors"] == [1, 1]
+
+
+async def test_todo_marks_follow_each_goal_color(
+    client: AsyncClient, session_factory: async_sessionmaker
+):
+    """한 날에 여러 목표를 끝내면 꽃잎이 목표마다 다른 색이 된다."""
+    token = await token_for(client)
+    first = await _make_goal(client, token)
+    second = await _make_goal(client, token)
+    await client.patch(f"/api/goals/{second}", headers=auth(token), json={"color": 7})
+
+    async with session_factory() as s:
+        for goal_id in (first, second):
+            todo = await create_daily_todo(
+                s, await s.get(Goal, goal_id), date(2026, 8, 3), [{"content": "a"}]
+            )
+            todo.items[0].is_done = True
+        await s.commit()
+
+    res = await client.get("/api/todos/marks", headers=auth(token), params={"month": "2026-08"})
+    mark = res.json()["marks"][0]
+    assert dict(zip(mark["doneGoalIds"], mark["doneColors"], strict=True)) == {first: 1, second: 7}
 
 
 async def test_todo_marks_invalid_month(client: AsyncClient):

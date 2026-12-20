@@ -24,7 +24,8 @@ from app.schemas.planner import DailyPlannerOut, PlannerBlockOut
 DAY_MINUTES = 24 * 60
 
 
-def _block_out(b: PlannerBlock, goal_names: dict[str, str]) -> PlannerBlockOut:
+def _block_out(b: PlannerBlock, goals: dict[str, tuple[str, int]]) -> PlannerBlockOut:
+    name, color = goals.get(b.goal_id, (None, None)) if b.goal_id else (None, None)
     return PlannerBlockOut(
         id=b.id,
         title=b.title,
@@ -34,17 +35,19 @@ def _block_out(b: PlannerBlock, goal_names: dict[str, str]) -> PlannerBlockOut:
         goal_id=b.goal_id,
         # 화면이 '1-1 소주제 공부 · 선대냥이' 처럼 붙여 쓴다.
         # 지워진 목표는 goal_id 가 끊겨(SET NULL) 이름 없이 제목만 남는다.
-        goal_name=goal_names.get(b.goal_id) if b.goal_id else None,
+        goal_name=name,
+        goal_color=color,
     )
 
 
-async def _goal_names(db: AsyncSession, blocks: list[PlannerBlock]) -> dict[str, str]:
-    """블록들이 가리키는 목표의 이름을 한 번에 읽는다(블록마다 조회하지 않도록)."""
+async def _goals_of(db: AsyncSession, blocks: list[PlannerBlock]) -> dict[str, tuple[str, int]]:
+    """블록들이 가리키는 목표의 (이름, 색 번호)를 한 번에 읽는다(블록마다 조회하지 않도록)."""
     ids = {b.goal_id for b in blocks if b.goal_id}
     if not ids:
         return {}
-    rows = (await db.execute(select(Goal.id, Goal.name).where(Goal.id.in_(ids)))).all()
-    return {goal_id: name for goal_id, name in rows}
+    stmt = select(Goal.id, Goal.name, Goal.color).where(Goal.id.in_(ids))
+    rows = (await db.execute(stmt)).all()
+    return {goal_id: (name, color) for goal_id, name, color in rows}
 
 
 async def _get_planner(db: AsyncSession, user_id: str, on: date) -> Planner | None:
@@ -58,9 +61,9 @@ async def daily_planner(db: AsyncSession, user_id: str, on: date) -> DailyPlanne
     if planner is None:
         return DailyPlannerOut(date=on, planned=[], actual=[])
 
-    names = await _goal_names(db, list(planner.blocks))
-    planned = [_block_out(b, names) for b in planner.blocks if b.kind is None]
-    actual = [_block_out(b, names) for b in planner.blocks if b.kind is not None]
+    goals = await _goals_of(db, list(planner.blocks))
+    planned = [_block_out(b, goals) for b in planner.blocks if b.kind is None]
+    actual = [_block_out(b, goals) for b in planner.blocks if b.kind is not None]
     return DailyPlannerOut(date=on, planned=planned, actual=actual)
 
 

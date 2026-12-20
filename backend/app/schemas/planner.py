@@ -23,6 +23,8 @@ class PlannerBlockOut(CamelModel):
     # 어느 목표의 블록인지. 목표 없이 그냥 집중한 기록이면 둘 다 없다.
     goal_id: str | None = None
     goal_name: str | None = None
+    #: 목표 색 번호 1~8. 칸을 그 목표 색으로 칠한다 (목표 없는 기록은 없음)
+    goal_color: int | None = None
 
 
 class PlannerBlockIn(CamelModel):

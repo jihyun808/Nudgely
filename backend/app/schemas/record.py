@@ -43,6 +43,8 @@ class DailyTodoOut(CamelModel):
     id: str
     goal_id: str
     goal_title: str
+    #: 목표 색 번호 1~8 (카드 제목 앞 점)
+    goal_color: int = 1
     date: date
     items: list[TodoItemOut]
     # 완주한 목표의 투두는 화면에서 손대지 않는다(진도·알림이 멈춘 상태다)
@@ -54,6 +56,8 @@ class TodoMark(CamelModel):
 
     date: date
     done_goal_ids: list[str]
+    #: done_goal_ids 와 같은 순서의 목표 색 번호. 꽃잎 하나하나의 색이 된다
+    done_colors: list[int]
 
 
 class TodoMarksOut(CamelModel):
