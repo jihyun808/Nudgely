@@ -6,7 +6,7 @@ import ChatMessageBubble from '@/pages/chat/components/ChatMessageBubble';
 import QuickReplyChips from '@/pages/chat/components/QuickReplyChips';
 import type { ChatMessage } from '@/types/chat';
 import type { GoalDetail } from '@/types/goal';
-import { isSameDay, isSameMinute } from '@/utils/date';
+import { isSameDay } from '@/utils/date';
 
 interface ChatMessageListProps {
   messages: ChatMessage[];
@@ -27,7 +27,6 @@ interface ChatMessageListProps {
 /**
  * 말풍선 목록.
  * 날짜가 바뀌면 구분선을 넣고, 같은 사람이 연달아 보내면 이름·아바타를 첫 줄에만 보여준다.
- * 같은 분(分)에 이어진 메시지는 마지막 줄에만 시각을 적는다.
  */
 export default function ChatMessageList({
   messages,
@@ -46,14 +45,11 @@ export default function ChatMessageList({
     () =>
       messages.map((message, index) => {
         const prev = messages[index - 1];
-        const next = messages[index + 1];
         const isNewDay = !prev || !isSameDay(prev.createdAt, message.createdAt);
         return {
           message,
           showDateDivider: isNewDay,
           showSender: isNewDay || prev.role !== message.role,
-          showTime:
-            !next || next.role !== message.role || !isSameMinute(message.createdAt, next.createdAt),
         };
       }),
     [messages],
@@ -77,7 +73,7 @@ export default function ChatMessageList({
         </p>
       )}
 
-      {items.map(({ message, showDateDivider, showSender, showTime }) => (
+      {items.map(({ message, showDateDivider, showSender }) => (
         <div key={message.id} className="space-y-2">
           {showDateDivider && <ChatDateDivider date={message.createdAt} />}
           <ChatMessageBubble
@@ -85,7 +81,6 @@ export default function ChatMessageList({
             senderName={goal.name}
             senderImageUrl={goal.imageUrl}
             showSender={showSender}
-            showTime={showTime}
             onRetry={onRetry}
             onOpenImage={onOpenImage}
           />

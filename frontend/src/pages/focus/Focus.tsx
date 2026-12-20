@@ -5,12 +5,10 @@ import CelebrationOverlay from '@/components/CelebrationOverlay';
 import SectionTitle from '@/components/SectionTitle';
 import SegmentedTabs from '@/components/SegmentedTabs';
 import { cn } from '@/lib/utils';
-import CurrentPlanNotice from '@/pages/focus/components/CurrentPlanNotice';
 import FocusControls from '@/pages/focus/components/FocusControls';
 import FocusDial from '@/pages/focus/components/FocusDial';
 import FocusGoalPicker from '@/pages/focus/components/FocusGoalPicker';
 import FocusStats from '@/pages/focus/components/FocusStats';
-import { useCurrentPlan } from '@/pages/focus/useCurrentPlan';
 import { useFocusTimer } from '@/pages/focus/useFocusTimer';
 import CameraVerify from '@/pages/verify/Verify';
 import type { FocusMode } from '@/types/focus';
@@ -25,7 +23,7 @@ type FocusView = 'timer' | 'camera';
 
 /**
  * 집중 탭 (디자인 04). 제목 '집중' / '카메라' 를 눌러 타이머와 카메라 인증을 오간다.
- * 타이머: 집중 모드 / 원형 타이머(+ 지금 계획) / 집중할 목표 / 오늘 집중 시간 / 고정 버튼.
+ * 타이머: 집중 모드 / 원형 타이머 / 집중할 목표 / 오늘 집중 시간 / 고정 버튼.
  * 타이머 동작은 useFocusTimer가, 화면은 이 파일이 담당한다.
  *
  * 한쪽이 도는 동안에는 다른 쪽으로 못 넘어간다. 타이머와 카메라가 함께 돌면
@@ -33,7 +31,6 @@ type FocusView = 'timer' | 'camera';
  */
 export default function Focus() {
   const timer = useFocusTimer();
-  const currentPlan = useCurrentPlan();
   // 주소에 둔다. 채팅방 등에 갔다 돌아와도 보던 쪽이 그대로다
   const [searchParams, setSearchParams] = useSearchParams();
   const view: FocusView = searchParams.get('view') === 'camera' ? 'camera' : 'timer';
@@ -94,12 +91,6 @@ export default function Focus() {
               caption={timer.caption}
             />
           </div>
-
-          {currentPlan && (
-            <div className="mt-4">
-              <CurrentPlanNotice planTitle={currentPlan} />
-            </div>
-          )}
 
           {/* 집중이 시작된 뒤 목표를 바꾸면 이미 흐른 시간까지 새 목표로 넘어간다.
           아직 저장되지 않은 집중이 있는 동안에는 잠근다(멈춰 둔 경우 포함). */}

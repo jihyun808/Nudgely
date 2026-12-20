@@ -92,18 +92,6 @@ export function formatDateKey(date: Date) {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-/** 말풍선 옆에 붙는 시각. 예: '오전 9:00' */
-export function formatMessageTime(isoDate: string) {
-  const date = new Date(isoDate);
-  if (Number.isNaN(date.getTime())) return '';
-
-  const hours = date.getHours();
-  const minutes = date.getMinutes().toString().padStart(2, '0');
-  const meridiem = hours < 12 ? '오전' : '오후';
-  const hour12 = hours % 12 === 0 ? 12 : hours % 12;
-  return `${meridiem} ${hour12}:${minutes}`;
-}
-
 /**
  * 채팅 중간의 날짜 구분선 라벨. 예: '2026년 7월 20일 월요일'
  * 오늘·어제도 같은 형식으로 적어 구분선 표기를 통일한다.
@@ -123,15 +111,6 @@ export function isSameDay(isoA: string, isoB: string) {
     a.getFullYear() === b.getFullYear() &&
     a.getMonth() === b.getMonth() &&
     a.getDate() === b.getDate()
-  );
-}
-
-/** 두 시각이 같은 분(分)인지 (연속 메시지의 시각 표시를 한 번만 하기 위함) */
-export function isSameMinute(isoA: string, isoB: string) {
-  const a = new Date(isoA);
-  const b = new Date(isoB);
-  return (
-    isSameDay(isoA, isoB) && a.getHours() === b.getHours() && a.getMinutes() === b.getMinutes()
   );
 }
 

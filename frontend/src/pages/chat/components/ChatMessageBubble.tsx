@@ -2,7 +2,6 @@
 import ChatAvatar from '@/components/ChatAvatar';
 import { cn } from '@/lib/utils';
 import type { ChatMessage } from '@/types/chat';
-import { formatMessageTime } from '@/utils/date';
 import { isImageFile } from '@/utils/file';
 
 interface ChatMessageBubbleProps {
@@ -12,8 +11,6 @@ interface ChatMessageBubbleProps {
   senderImageUrl?: string;
   /** 연속 메시지의 첫 번째일 때만 이름·아바타를 보여준다 */
   showSender?: boolean;
-  /** 같은 분(分)에 이어진 메시지 중 마지막에만 시각을 보여준다 */
-  showTime?: boolean;
   /** 전송 실패한 메시지 재시도 */
   onRetry?: (message: ChatMessage) => void;
   /** 사진을 눌렀을 때 크게 보기 */
@@ -82,27 +79,24 @@ function FileContent({ name, caption, url }: { name: string; caption?: string; u
 /**
  * 채팅 말풍선 (디자인 03).
  * 내 메시지는 오른쪽 + Ink 바탕 흰 글자, 상대(AI) 메시지는 왼쪽 + 흰 바탕 테두리.
- * 시각은 카카오톡처럼 말풍선 바깥쪽(내 것은 왼쪽, 상대 것은 오른쪽) 아래에 붙는다.
+ * 시각은 시안에 없어 그리지 않는다. 보내는 중일 때만 말풍선 옆에 '전송 중' 을 붙인다.
  */
 export default function ChatMessageBubble({
   message,
   senderName,
   senderImageUrl,
   showSender = true,
-  showTime = true,
   onRetry,
   onOpenImage,
 }: ChatMessageBubbleProps) {
-  const { role, content, createdAt, file, status } = message;
+  const { role, content, file, status } = message;
   const isMine = role === 'user';
   const isFailed = status === 'failed';
   /** 사진 첨부는 말풍선 대신 썸네일로 보여준다 */
   const imageUrl = file && file.url && isImageFile(file.name) ? file.url : undefined;
 
-  const timeLabel = (
-    <span className="shrink-0 pb-0.5 text-tag text-off">
-      {status === 'sending' ? '전송 중' : showTime ? formatMessageTime(createdAt) : ''}
-    </span>
+  const sendingLabel = status === 'sending' && (
+    <span className="shrink-0 pb-0.5 text-tag text-off">전송 중</span>
   );
 
   const bubble = imageUrl ? (
@@ -154,9 +148,8 @@ export default function ChatMessageBubble({
           <span className="mb-1.5 text-caption text-muted-foreground">{senderName}</span>
         )}
         <div className="flex max-w-full items-end gap-1.5">
-          {isMine && timeLabel}
+          {isMine && sendingLabel}
           {bubble}
-          {!isMine && timeLabel}
         </div>
         {isFailed && (
           <button
