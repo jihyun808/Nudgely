@@ -20,7 +20,7 @@ export default function HiddenGoalItem({ goal, onUnhide }: HiddenGoalItemProps) 
           마지막 대화 {formatChatTime(goal.lastMessageAt)}
         </p>
       </div>
-      <Button variant="outline" size="sm" onClick={() => onUnhide(goal)}>
+      <Button variant="secondary" size="sm" onClick={() => onUnhide(goal)}>
         되돌리기
       </Button>
     </div>

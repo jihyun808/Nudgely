@@ -21,17 +21,17 @@ export default function FocusControls({
   return (
     <div className="flex gap-2">
       {isRunning ? (
-        <Button variant="outline" size="lg" className="flex-1 rounded-2xl" onClick={onPause}>
+        <Button variant="secondary" size="lg" className="flex-1" onClick={onPause}>
           일시정지
         </Button>
       ) : (
-        <Button size="lg" className="flex-1 rounded-2xl" onClick={onStart}>
+        <Button size="lg" className="flex-1" onClick={onStart}>
           {elapsedSeconds > 0 ? '이어서 하기' : '집중 시작하기'}
         </Button>
       )}
 
       {elapsedSeconds > 0 && (
-        <Button variant="outline" size="lg" className="flex-1 rounded-2xl" onClick={onFinish}>
+        <Button variant="secondary" size="lg" className="flex-1" onClick={onFinish}>
           종료
         </Button>
       )}

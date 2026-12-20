@@ -8,7 +8,7 @@ interface SwitchProps {
   'aria-label'?: string;
 }
 
-/** 켜고 끄는 토글 스위치. 켜지면 브랜드 색으로 채워진다 */
+/** 켜고 끄는 토글 스위치 (48×28). 켜지면 Ink 로 채워진다 */
 function Switch({ checked, onChange, disabled, ...props }: SwitchProps) {
   return (
     <button
@@ -18,8 +18,8 @@ function Switch({ checked, onChange, disabled, ...props }: SwitchProps) {
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        'relative h-6 w-11 shrink-0 rounded-full transition-colors',
-        checked ? 'bg-primary' : 'bg-muted-foreground/25',
+        'relative h-7 w-12 shrink-0 rounded-full transition-colors',
+        checked ? 'bg-ink' : 'bg-empty',
         disabled && 'opacity-40',
       )}
       {...props}
@@ -27,7 +27,7 @@ function Switch({ checked, onChange, disabled, ...props }: SwitchProps) {
       <span
         aria-hidden
         className={cn(
-          'absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-background shadow-sm transition-transform',
+          'absolute top-0.5 left-0.5 h-6 w-6 rounded-full bg-background shadow-sm transition-transform',
           checked && 'translate-x-5',
         )}
       />

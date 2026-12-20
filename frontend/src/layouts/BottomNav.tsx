@@ -2,13 +2,13 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import type { ComponentType, SVGProps } from 'react';
 import { TAB_PATHS } from '@/layouts/tabPaths';
+import { cn } from '@/lib/utils';
 
 /**
  * 하단 탭바(바텀시트).
  * 홈 / 채팅 / 집중 / 기록 / 마이 다섯 개의 탭을 오간다.
- * 선택된 탭은 브랜드 색(primary)으로 상단 인디케이터 바 + 아이콘 + 라벨이 표시되고,
- * 나머지는 회색(muted-foreground)으로 표시된다. 인디케이터 바는 하나라서 탭을 옮기면
- * 옆으로 미끄러져 간다.
+ * 선택된 탭은 아이콘 + 굵은 라벨이 Ink 이고 칸 위에 민트(primary) 막대가 붙는다.
+ * 나머지는 Off 색 (docs/design.md 5.2). 막대는 하나라서 탭을 옮기면 옆으로 미끄러져 간다.
  */
 
 type IconProps = SVGProps<SVGSVGElement>;
@@ -103,25 +103,33 @@ export default function BottomNav() {
     <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-background pb-[env(safe-area-inset-bottom)]">
       <ul className="relative mx-auto flex max-w-md">
         {activeIndex >= 0 && (
+          // 칸 하나 폭으로 움직이고, 막대(40×4)는 그 칸 가운데에 둔다
           <span
             aria-hidden
-            className="absolute top-0 left-0 h-0.5 px-6 transition-transform duration-300 ease-out motion-reduce:transition-none"
+            className="absolute top-0 left-0 transition-transform duration-300 ease-out motion-reduce:transition-none"
             style={{
               width: `${100 / TABS.length}%`,
               transform: `translateX(${activeIndex * 100}%)`,
             }}
           >
-            <span className="block h-full rounded-full bg-primary" />
+            <span className="mx-auto block h-1 w-10 rounded-full bg-primary" />
           </span>
         )}
         {TABS.map(({ to, label, Icon }) => (
           <li key={to} className="flex-1">
             <NavLink
               to={to}
-              className="group relative flex flex-col items-center gap-1 py-2 text-muted-foreground [&.active]:text-foreground"
+              className="flex flex-col items-center gap-1 pt-2.5 pb-2 text-off [&.active]:text-foreground"
             >
-              <Icon className="h-6 w-6" />
-              <span className="text-xs font-medium">{label}</span>
+              {({ isActive }) => (
+                <>
+                  {/* 선택된 탭은 선을 조금 굵게 (1.9 → 2.2) */}
+                  <Icon className="h-6 w-6" strokeWidth={isActive ? 2.2 : 1.9} />
+                  <span className={cn('text-tag', isActive ? 'font-bold' : 'font-medium')}>
+                    {label}
+                  </span>
+                </>
+              )}
             </NavLink>
           </li>
         ))}

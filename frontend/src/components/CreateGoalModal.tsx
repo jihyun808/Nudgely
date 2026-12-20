@@ -128,7 +128,7 @@ export default function CreateGoalModal({ onClose, onCreate }: CreateGoalModalPr
         <div className="mt-6 flex gap-2">
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             className="flex-1"
             onClick={onClose}
             disabled={isSubmitting}

@@ -113,7 +113,7 @@ export default function CameraVerify({ onLiveChange }: CameraVerifyProps) {
 
       <div className="mt-6">
         {phase === 'running' ? (
-          <Button variant="outline" size="lg" className="w-full" onClick={() => void stop()}>
+          <Button variant="secondary" size="lg" className="w-full" onClick={() => void stop()}>
             집중 끝내기
           </Button>
         ) : (

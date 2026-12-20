@@ -142,11 +142,7 @@ export default function Home() {
             />
           </section>
 
-          <Button
-            size="lg"
-            className="mt-6 w-full gap-2 rounded-2xl text-base"
-            onClick={() => navigate('/focus')}
-          >
+          <Button size="lg" className="mt-6 w-full" onClick={() => navigate('/focus')}>
             <span
               aria-hidden
               className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-foreground/20"

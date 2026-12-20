@@ -25,7 +25,8 @@ export default function StepperButton({
       disabled={disabled}
       aria-label={label}
       className={cn(
-        'flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted-foreground/8 text-muted-foreground transition-colors active:bg-muted-foreground/15 disabled:opacity-30',
+        // 바탕 없는 화살표만 (디자인 06·07). 더 갈 수 없으면 옅게
+        'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-foreground transition-colors active:bg-gray-2 disabled:text-empty',
         className,
       )}
     >
@@ -33,10 +34,10 @@ export default function StepperButton({
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth={2}
+        strokeWidth={1.9}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="h-4 w-4"
+        className="h-6 w-6"
       >
         <path d={direction === 'prev' ? 'm15 18-6-6 6-6' : 'm9 6 6 6-6 6'} />
       </svg>

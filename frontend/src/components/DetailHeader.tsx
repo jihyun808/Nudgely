@@ -1,6 +1,7 @@
 // components/DetailHeader.tsx
 import { useNavigate } from 'react-router-dom';
 import type { ReactNode } from 'react';
+import IconButton from '@/components/IconButton';
 import { cn } from '@/lib/utils';
 
 interface DetailHeaderProps {
@@ -16,7 +17,7 @@ interface DetailHeaderProps {
 
 /**
  * 탭바 없이 전체 화면을 쓰는 하위 화면(채팅방·모아보기·설정 등)의 공통 상단 헤더.
- * 뒤로가기 + 제목(+부제) + 액션으로 구성되고 아래 경계선이 붙는다.
+ * 뒤로가기 + 제목(+부제) + 액션으로 구성된다 (docs/design.md 5.1).
  */
 export default function DetailHeader({
   title,
@@ -28,34 +29,24 @@ export default function DetailHeader({
   const navigate = useNavigate();
 
   return (
-    <header
-      className={cn(
-        'flex shrink-0 items-center gap-2 border-b border-border bg-background py-2.5',
-        className,
-      )}
-    >
-      <button
-        type="button"
-        onClick={onBack ?? (() => navigate(-1))}
-        aria-label="뒤로 가기"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-foreground transition-colors active:bg-muted-foreground/10"
-      >
+    <header className={cn('flex shrink-0 items-center gap-3 bg-background py-3', className)}>
+      <IconButton label="뒤로 가기" onClick={onBack ?? (() => navigate(-1))}>
         <svg
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth={2}
+          strokeWidth={1.9}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="h-5 w-5"
+          className="h-6 w-6"
         >
           <path d="m15 18-6-6 6-6" />
         </svg>
-      </button>
+      </IconButton>
 
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-lg leading-tight font-bold">{title}</h1>
-        {subtitle && <p className="truncate text-xs text-muted-foreground">{subtitle}</p>}
+        <h1 className="truncate text-button font-bold">{title}</h1>
+        {subtitle && <p className="truncate text-caption text-muted-foreground">{subtitle}</p>}
       </div>
 
       {action}

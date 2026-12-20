@@ -20,7 +20,7 @@ export default function ConsentModal({ onAgree, onClose }: ConsentModalProps) {
       </ul>
 
       <div className="mt-5 flex gap-2">
-        <Button variant="outline" className="flex-1" onClick={onClose}>
+        <Button variant="secondary" className="flex-1" onClick={onClose}>
           안 할래요
         </Button>
         <Button className="flex-1" onClick={() => onAgree(skipNext)}>

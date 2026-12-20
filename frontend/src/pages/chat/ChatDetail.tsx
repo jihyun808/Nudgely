@@ -36,7 +36,7 @@ export default function ChatDetail() {
       <div className="flex h-dvh flex-col items-center justify-center gap-3">
         <p className="text-sm text-muted-foreground">채팅방을 불러오지 못했어요</p>
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => navigate('/chat')}>
+          <Button variant="secondary" size="sm" onClick={() => navigate('/chat')}>
             목록으로
           </Button>
           <Button size="sm" onClick={chat.reload}>

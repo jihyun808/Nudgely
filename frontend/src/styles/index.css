@@ -57,6 +57,24 @@
   --color-destructive: var(--color-alert);
 
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+
+  /* 글자 크기는 이 여섯 가지만 쓴다 (text-title, text-number …). 굵기는 따로 준다 */
+  --text-title: 1.75rem; /* 28/36 화면 제목 */
+  --text-title--line-height: 2.25rem;
+  --text-number: 1.5rem; /* 24/32 큰 숫자 */
+  --text-number--line-height: 2rem;
+  --text-number--letter-spacing: -0.02em;
+  --text-button: 1.0625rem; /* 17/24 메인 버튼, 헤더·섹션·팝업 제목 */
+  --text-button--line-height: 1.5rem;
+  --text-body: 0.9375rem; /* 15/22 본문, 목록, 말풍선 (굵게 쓸 때는 leading-5) */
+  --text-body--line-height: 1.375rem;
+  --text-caption: 0.8125rem; /* 13/16 설명, 시간, 라벨 */
+  --text-caption--line-height: 1rem;
+  --text-tag: 0.75rem; /* 12/16 탭 라벨, 태그, 배지 */
+  --text-tag--line-height: 1rem;
+
+  /* 모서리: 입력·작은 카드는 rounded-xl(12), 카드·팝업은 rounded-card(20), 버튼·칩은 rounded-full */
+  --radius-card: 1.25rem;
 }
 
 /* 세그먼트 탭 전환 시 내용이 이동 방향에서 미끄러져 들어오는 애니메이션 */

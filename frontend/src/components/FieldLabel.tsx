@@ -23,14 +23,14 @@ export default function FieldLabel({
   const showsCount = length !== undefined && maxLength !== undefined;
 
   return (
-    <div className="flex items-baseline justify-between">
+    <div className="flex items-baseline justify-between text-caption text-muted-foreground">
       <Label htmlFor={htmlFor}>
         {label}
         {isRequired && <span className="text-destructive"> *</span>}
       </Label>
       {showsCount && (
-        <span className="text-xs text-muted-foreground">
-          {length}/{maxLength}
+        <span>
+          {length} / {maxLength}
         </span>
       )}
     </div>

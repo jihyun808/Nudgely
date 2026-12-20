@@ -13,7 +13,7 @@ export default function ErrorRetry({ message, onRetry, className = 'mt-20' }: Er
   return (
     <div className={`flex flex-col items-center gap-3 ${className}`}>
       <p className="text-sm text-muted-foreground">{message}</p>
-      <Button variant="outline" size="sm" onClick={onRetry}>
+      <Button variant="secondary" size="sm" onClick={onRetry}>
         다시 시도
       </Button>
     </div>

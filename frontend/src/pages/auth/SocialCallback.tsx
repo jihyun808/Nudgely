@@ -55,7 +55,7 @@ export default function SocialCallback() {
         <>
           <p className="text-sm text-muted-foreground">{error}</p>
           <Button
-            variant="outline"
+            variant="secondary"
             size="sm"
             onClick={() => navigate('/landing', { replace: true })}
           >

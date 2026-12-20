@@ -90,7 +90,7 @@ export default function Record() {
               ) : hasTodoError ? (
                 <div className="flex flex-col items-center gap-3 rounded-2xl bg-muted-foreground/5 py-8">
                   <p className="text-sm text-muted-foreground">투두를 불러오지 못했어요</p>
-                  <Button variant="outline" size="sm" onClick={reloadTodos}>
+                  <Button variant="secondary" size="sm" onClick={reloadTodos}>
                     다시 시도
                   </Button>
                 </div>

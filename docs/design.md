@@ -95,6 +95,8 @@
 | Caption | 13 / 16 | 500 | 설명, 시간, 요일 (Sub 색) |
 | Tag | 12 / 16 | 700 | 탭 라벨 (선택 700 / 기본 500), 태그, 배지 |
 
+코드에서는 크기·줄높이를 한 번에 주는 클래스를 쓴다: `text-title` `text-number` `text-button` `text-body` `text-caption` `text-tag`. 굵기(`font-bold`, `font-medium`)는 따로 준다. Body Bold 는 `text-body leading-5 font-bold`. `text-sm`, `text-lg` 같은 Tailwind 기본 크기는 새로 쓰지 않는다.
+
 ---
 
 ## 3. 간격 · 모서리 · 크기
@@ -112,6 +114,10 @@
 | 12 | 입력칸, 작은 카드, 플래너 칸, 이모지 칸 |
 | 20 | 카드, 팝업 |
 | 999 (완전히 둥글게) | 버튼, 칩, 탭, 세그먼트, 검색창, 배지 |
+
+코드: 12 → `rounded-xl`, 20 → `rounded-card`, 999 → `rounded-full`.
+
+공통 컴포넌트: `Button`(primary · secondary · destructive · outline · kakao, 크기 lg=56), `IconButton`(44 원), `Switch`, `SegmentedTabs`, `PageHeader`, `DetailHeader`, `Modal`, `Input` · `Textarea` · `Select`, `FieldLabel`, `StepperButton`. 화면에서 같은 모양을 새로 만들지 말고 이걸 쓴다.
 
 ### 3.3 화면 뼈대 (높이)
 

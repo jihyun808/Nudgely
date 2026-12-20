@@ -113,7 +113,7 @@ export default function TenMinutePlanner() {
           <div className="mt-20 flex flex-col items-center gap-3">
             <p className="text-sm text-muted-foreground">플래너를 불러오지 못했어요</p>
             <Button
-              variant="outline"
+              variant="secondary"
               size="sm"
               onClick={() => {
                 setIsLoading(true);

@@ -57,7 +57,7 @@ export default function ConfirmDialog({
       <div className="mt-6 flex gap-2">
         <Button
           type="button"
-          variant="outline"
+          variant="secondary"
           className="flex-1"
           onClick={onClose}
           disabled={isSubmitting}
@@ -66,7 +66,8 @@ export default function ConfirmDialog({
         </Button>
         <Button
           type="button"
-          className={isDestructive ? 'flex-1 bg-destructive hover:bg-destructive/90' : 'flex-1'}
+          variant={isDestructive ? 'destructive' : 'primary'}
+          className="flex-1"
           onClick={() => void handleConfirm()}
           disabled={isSubmitting}
         >
