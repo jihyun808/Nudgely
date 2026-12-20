@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import CelebrationOverlay from '@/components/CelebrationOverlay';
+import SectionTitle from '@/components/SectionTitle';
 import SegmentedTabs from '@/components/SegmentedTabs';
 import { cn } from '@/lib/utils';
 import CurrentPlanNotice from '@/pages/focus/components/CurrentPlanNotice';
@@ -22,12 +23,9 @@ const MODE_TABS: { value: FocusMode; label: string }[] = [
 
 type FocusView = 'timer' | 'camera';
 
-/** 다이얼 숫자 라벨 간격(분) */
-const DIAL_LABEL_STEP = 5;
-
 /**
- * 집중 탭. 제목 '집중' / '카메라' 를 눌러 타이머와 카메라 인증을 오간다.
- * 타이머: 오늘 집중 요약 / 방식 토글 / 지금 계획 / 원형 타이머 / 조작 버튼.
+ * 집중 탭 (디자인 04). 제목 '집중' / '카메라' 를 눌러 타이머와 카메라 인증을 오간다.
+ * 타이머: 집중 모드 / 원형 타이머(+ 지금 계획) / 집중할 목표 / 오늘 집중 시간 / 고정 버튼.
  * 타이머 동작은 useFocusTimer가, 화면은 이 파일이 담당한다.
  *
  * 한쪽이 도는 동안에는 다른 쪽으로 못 넘어간다. 타이머와 카메라가 함께 돌면
@@ -60,7 +58,7 @@ export default function Focus() {
 
   return (
     <div>
-      <header role="tablist" aria-label="집중 방식" className="flex min-h-9 items-center gap-3">
+      <header role="tablist" aria-label="집중 방식" className="flex min-h-11 items-center gap-3">
         {titles.map(({ value, label }) => (
           <button
             key={value}
@@ -70,8 +68,8 @@ export default function Focus() {
             disabled={value === lockedView}
             onClick={() => changeView(value)}
             className={cn(
-              'text-2xl font-bold transition-colors',
-              view === value ? 'text-foreground' : 'text-muted-foreground/50',
+              'text-title font-bold transition-colors',
+              view === value ? 'text-foreground' : 'text-off',
             )}
           >
             {label}
@@ -83,12 +81,25 @@ export default function Focus() {
         <CameraVerify onLiveChange={setIsCameraLive} />
       ) : (
         <>
-          <div className="mt-4">
-            <FocusStats
-              focusedSeconds={timer.todayFocusedSeconds}
-              targetMinutes={timer.targetMinutes}
+          <section className="mt-6">
+            <SectionTitle title="집중 모드" />
+            <SegmentedTabs items={MODE_TABS} value={timer.mode} onChange={timer.setMode} />
+          </section>
+
+          <div className="mt-8">
+            <FocusDial
+              roundMinutes={timer.roundMinutes}
+              elapsedSeconds={timer.elapsedSeconds}
+              centerLabel={formatClock(timer.displaySeconds)}
+              caption={timer.caption}
             />
           </div>
+
+          {currentPlan && (
+            <div className="mt-4">
+              <CurrentPlanNotice planTitle={currentPlan} />
+            </div>
+          )}
 
           {/* 집중이 시작된 뒤 목표를 바꾸면 이미 흐른 시간까지 새 목표로 넘어간다.
           아직 저장되지 않은 집중이 있는 동안에는 잠근다(멈춰 둔 경우 포함). */}
@@ -96,41 +107,23 @@ export default function Focus() {
             value={timer.goalId}
             onChange={timer.selectGoal}
             disabled={timer.isRunning || timer.elapsedSeconds > 0}
+            className="mt-8"
           />
 
-          <SegmentedTabs
-            items={MODE_TABS}
-            value={timer.mode}
-            onChange={timer.setMode}
-            className="mt-4"
-          />
-
-          {currentPlan && (
-            <div className="mt-6">
-              <CurrentPlanNotice planTitle={currentPlan} />
-            </div>
-          )}
-
-          <div className={currentPlan ? 'mt-6' : 'mt-12'}>
-            <FocusDial
-              roundMinutes={timer.roundMinutes}
-              elapsedSeconds={timer.elapsedSeconds}
-              centerLabel={formatClock(timer.displaySeconds)}
-              caption={timer.caption}
-              variant={timer.dialVariant}
-              labelStep={DIAL_LABEL_STEP}
+          <div className="mt-4">
+            <FocusStats
+              focusedSeconds={timer.todayFocusedSeconds}
+              targetMinutes={timer.targetMinutes}
             />
           </div>
 
-          <div className="mt-12">
-            <FocusControls
-              isRunning={timer.isRunning}
-              elapsedSeconds={timer.elapsedSeconds}
-              onStart={timer.onStart}
-              onPause={timer.onPause}
-              onFinish={timer.onFinish}
-            />
-          </div>
+          <FocusControls
+            isRunning={timer.isRunning}
+            elapsedSeconds={timer.elapsedSeconds}
+            onStart={timer.onStart}
+            onPause={timer.onPause}
+            onFinish={timer.onFinish}
+          />
         </>
       )}
 

@@ -5,6 +5,7 @@ import { fetchFocusSummary } from '@/api/focus';
 import { fetchHomePreviews, fetchNotifications } from '@/api/home';
 import { fetchGoals } from '@/api/goal';
 import Skeleton from '@/components/Skeleton';
+import ActionGlyph from '@/components/ActionGlyph';
 import ErrorRetry from '@/components/ErrorRetry';
 import FixedBottomAction from '@/components/FixedBottomAction';
 import PageHeader from '@/components/PageHeader';
@@ -155,14 +156,7 @@ export default function Home() {
 
           <FixedBottomAction>
             <Button size="lg" className="w-full" onClick={() => navigate('/focus')}>
-              <span
-                aria-hidden
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-ink/10"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
-                  <path d="M8 5.5v13l11-6.5z" />
-                </svg>
-              </span>
+              <ActionGlyph kind="play" />
               집중 시작하기
             </Button>
           </FixedBottomAction>

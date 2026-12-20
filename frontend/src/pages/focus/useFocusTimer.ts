@@ -253,8 +253,6 @@ export function useFocusTimer() {
     displaySeconds,
     /** 다이얼 한 바퀴에 해당하는 시간(분) */
     roundMinutes: mode === 'stopwatch' ? STOPWATCH_ROUND_MINUTES : phaseMinutes,
-    /** 다이얼 색: 스톱워치는 브랜드 색, 뽀모도로는 집중 빨강 / 휴식 초록 */
-    dialVariant: mode === 'stopwatch' ? 'primary' : isBreak ? 'break' : 'focus',
     caption,
     todayFocusedSeconds,
     targetMinutes,
