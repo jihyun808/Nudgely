@@ -3,1235 +3,661 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Nudgely — 옆에 있어 드릴게요</title>
-<meta name="description" content="AI 페르소나가 스터디 파트너가 되어 학습 루틴을 밀착 관리하는 모바일 앱. 경기대학교 학생창업팀 Nudgely, 현재 베타 테스트 진행 중." />
-<meta name="theme-color" content="#F1EDE1" />
-<meta property="og:title" content="Nudgely — 옆에 있어 드릴게요" />
-<meta property="og:description" content="AI 스터디 파트너 Nudgely. 혼자 공부해도 함께한다는 감각을 만들어드립니다." />
+<title>Nudgely — 혼자 하는 공부, 더 이상 외롭지 않게</title>
+<meta name="description" content="친구처럼 대화하고, 학원처럼 관리받는 AI 스터디 파트너 Nudgely. 곧 App Store에서 만나요. 출시 알림을 받아보세요." />
+<meta name="theme-color" content="#82E7D5" />
+<meta property="og:title" content="Nudgely — 혼자 하는 공부, 더 이상 외롭지 않게" />
+<meta property="og:description" content="친구처럼 대화하고, 학원처럼 관리받는 AI 스터디 파트너." />
 <meta property="og:type" content="website" />
+<meta property="og:image" content="assets/app-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="assets/app-icon.png" />
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
 
 <style>
-  /* -------- tokens -------- */
+  /* ---------- 토큰: 앱 디자인 키트(docs/design.md)와 같은 값 ---------- */
   :root {
-    --paper: #F1EDE1;
-    --paper-warm: #EAE4D3;
-    --ink: #131316;
-    --ink-soft: #3B3B3E;
-    --ink-mute: #7A7770;
-    --sage: #2E5842;
-    --sage-hover: #23422F;
-    --amber: #D9873A;
-    --line: rgba(19, 19, 22, 0.12);
-    --line-strong: rgba(19, 19, 22, 0.28);
+    --primary: #82E7D5;
+    --primary-deep: #499D8F;   /* 목표 2번 색. 흰 바탕 위 민트 글자 대신 쓴다 */
+    --tint-12: #F0FCFA;
+    --tint-20: #E6FAF7;
+    --tint-30: #DAF8F2;
+    --ink: #15211E;
+    --sub: #5C6B67;
+    --off: #86928E;
+    --gray-1: #F7F8F9;
+    --gray-2: #F2F4F5;
+    --gray-3: #EFF1F3;
+    --line: #E6EBF2;
+    --peanut: #F6D3A9;
+    --peanut-deep: #E2B07A;
 
-    --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-
-    --page-gutter: clamp(24px, 5vw, 88px);
-    --max-w: 1180px;
-
-    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+    --radius-card: 20px;
+    --radius-sm: 12px;
+    --gutter: 20px;
+    --max-w: 1120px;
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--paper);
+    background: #fff;
     color: var(--ink);
-    font-family: var(--font-sans);
-    font-weight: 400;
-    font-feature-settings: "ss01", "ss03";
-    line-height: 1.55;
-    letter-spacing: -0.005em;
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
-  button { font: inherit; cursor: pointer; }
-  img, svg { display: block; max-width: 100%; }
+  button, input { font: inherit; }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3, p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
 
-  ::selection { background: var(--sage); color: var(--paper); }
+  .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); }
+  section { padding: 72px 0; }
+  .section-tint { background: var(--tint-12); }
 
-  /* -------- layout -------- */
-  .wrap {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    padding-left: var(--page-gutter);
-    padding-right: var(--page-gutter);
-  }
-
-  /* -------- top bar -------- */
-  .topbar {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 50;
-    padding: 22px 0;
-    background: linear-gradient(to bottom, var(--paper) 60%, rgba(241, 237, 225, 0));
-    transition: background 300ms var(--ease-out), padding 300ms var(--ease-out);
-  }
-  .topbar.scrolled {
-    padding: 14px 0;
-    background: rgba(241, 237, 225, 0.92);
-    backdrop-filter: saturate(140%) blur(10px);
-    -webkit-backdrop-filter: saturate(140%) blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  .topbar__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: -0.02em;
-  }
-  .brand__dot {
-    width: 9px; height: 9px;
-    border-radius: 50%;
-    background: var(--sage);
-    position: relative;
-  }
-  .brand__dot::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 1.5px solid var(--sage);
-    opacity: 0;
-    animation: pulse 2.6s ease-out infinite;
-  }
-  @keyframes pulse {
-    0% { transform: scale(0.7); opacity: 0.6; }
-    70% { transform: scale(1.4); opacity: 0; }
-    100% { transform: scale(1.4); opacity: 0; }
-  }
-  .topbar__nav {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    font-size: 14.5px;
-    color: var(--ink-soft);
-  }
-  .topbar__nav a {
-    position: relative;
-    padding: 4px 0;
-    transition: color 200ms var(--ease-out);
-  }
-  .topbar__nav a:hover { color: var(--ink); }
-  .topbar__nav a::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: -2px;
-    height: 1px;
-    background: var(--ink);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 260ms var(--ease-out);
-  }
-  .topbar__nav a:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-  .topbar__nav .mail-btn {
-    padding: 9px 16px;
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    color: var(--ink);
-    font-weight: 500;
-    transition: background 200ms var(--ease-out), color 200ms var(--ease-out);
-  }
-  .topbar__nav .mail-btn:hover { background: var(--ink); color: var(--paper); }
-  .topbar__nav .mail-btn::after { display: none; }
-
-  @media (max-width: 720px) {
-    .topbar__nav a:not(.mail-btn) { display: none; }
-  }
-
-  /* -------- hero -------- */
-  .hero {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: 120px;
-    padding-bottom: 80px;
-    position: relative;
-  }
-  .hero__status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px 6px 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    font-size: 13px;
-    color: var(--ink-soft);
-    margin-bottom: 32px;
-    background: transparent;
-    width: fit-content;
-  }
-  .hero__status span.dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--amber);
-    box-shadow: 0 0 0 3px rgba(217, 135, 58, 0.18);
-  }
-  .hero h1 {
-    font-size: clamp(44px, 8vw, 108px);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-    font-weight: 700;
-    margin: 0 0 28px 0;
-    max-width: 14ch;
-  }
-  .hero h1 .em {
-    font-style: italic;
-    font-weight: 500;
-    color: var(--sage);
-  }
-  .hero__sub {
-    font-size: clamp(17px, 1.6vw, 20px);
-    color: var(--ink-soft);
-    max-width: 46ch;
-    margin: 0 0 44px 0;
-    line-height: 1.6;
-  }
-  .hero__meta {
-    display: flex;
-    gap: 24px;
-    align-items: center;
-    flex-wrap: wrap;
-    font-size: 14px;
-    color: var(--ink-mute);
-  }
-  .hero__meta .divider {
-    width: 1px;
-    height: 12px;
-    background: var(--line-strong);
-  }
-
-  .hero__scroll {
-    position: absolute;
-    left: var(--page-gutter);
-    bottom: 40px;
-    font-size: 12px;
-    color: var(--ink-mute);
-    letter-spacing: 0.02em;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-  .hero__scroll .line {
-    width: 1px;
-    height: 40px;
-    background: var(--line-strong);
-    position: relative;
-    overflow: hidden;
-  }
-  .hero__scroll .line::after {
-    content: "";
-    position: absolute;
-    top: -40px; left: 0;
-    width: 100%; height: 40px;
-    background: var(--ink);
-    animation: scrollLine 2.4s ease-in-out infinite;
-  }
-  @keyframes scrollLine {
-    0% { transform: translateY(0); }
-    100% { transform: translateY(80px); }
-  }
-
-  /* -------- section base -------- */
-  section {
-    padding: 120px 0;
-  }
-  @media (max-width: 720px) {
-    section { padding: 80px 0; }
-  }
   .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    display: inline-block;
     font-size: 13px;
-    color: var(--sage);
-    font-weight: 500;
-    margin-bottom: 20px;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 24px; height: 1px;
-    background: var(--sage);
+    font-weight: 700;
+    color: var(--primary-deep);
+    letter-spacing: 0.02em;
   }
   .section-title {
-    font-size: clamp(30px, 4.5vw, 52px);
-    line-height: 1.15;
-    letter-spacing: -0.028em;
-    font-weight: 600;
-    margin: 0 0 32px 0;
-    max-width: 20ch;
-  }
-  .section-lead {
-    font-size: clamp(16px, 1.4vw, 18px);
-    color: var(--ink-soft);
-    line-height: 1.7;
-    max-width: 52ch;
-  }
-
-  /* -------- problem section -------- */
-  .problem {
-    border-top: 1px solid var(--line);
-  }
-  .problem__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(40px, 6vw, 100px);
-    align-items: start;
-  }
-  @media (max-width: 860px) {
-    .problem__grid { grid-template-columns: 1fr; gap: 48px; }
-  }
-  .problem__lines {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-  }
-  .problem__line {
-    padding-bottom: 22px;
-    border-bottom: 1px solid var(--line);
-    font-size: clamp(19px, 2vw, 24px);
-    line-height: 1.4;
-    color: var(--ink);
-    letter-spacing: -0.015em;
-  }
-  .problem__line:last-child { border-bottom: none; }
-  .problem__line .mute {
-    color: var(--ink-mute);
-    font-size: 0.7em;
-    display: block;
-    margin-top: 6px;
-    letter-spacing: 0;
-  }
-
-  /* -------- feature blocks -------- */
-  .feature {
-    border-top: 1px solid var(--line);
-  }
-  .feature__head {
-    display: grid;
-    grid-template-columns: 100px 1fr;
-    gap: 40px;
-    align-items: baseline;
-    margin-bottom: 64px;
-  }
-  @media (max-width: 720px) {
-    .feature__head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 40px; }
-  }
-  .feature__num {
-    font-size: 14px;
-    color: var(--ink-mute);
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-  .feature__body {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(40px, 6vw, 100px);
-    align-items: center;
-  }
-  @media (max-width: 860px) {
-    .feature__body { grid-template-columns: 1fr; gap: 56px; }
-  }
-  .feature__copy p {
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-    margin: 0 0 24px 0;
-  }
-  .feature__list {
-    list-style: none;
-    padding: 0;
-    margin: 32px 0 0 0;
-  }
-  .feature__list li {
-    display: grid;
-    grid-template-columns: 20px 1fr;
-    gap: 14px;
-    padding: 16px 0;
-    border-top: 1px solid var(--line);
-    font-size: 15.5px;
-    line-height: 1.55;
-  }
-  .feature__list li:last-child { border-bottom: 1px solid var(--line); }
-  .feature__list li .marker {
-    color: var(--sage);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    padding-top: 2px;
-  }
-  .feature__list li strong {
-    font-weight: 600;
-    color: var(--ink);
-    display: block;
-    margin-bottom: 2px;
-  }
-  .feature__list li span.desc {
-    color: var(--ink-mute);
-    font-size: 14px;
-  }
-
-  /* -------- chat mockup (feature 1) -------- */
-  .phone {
-    width: 100%;
-    max-width: 340px;
-    margin: 0 auto;
-    background: #FAF7EE;
-    border: 1px solid var(--line-strong);
-    border-radius: 32px;
-    padding: 20px 16px 24px;
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.7) inset,
-      0 30px 60px -30px rgba(19, 19, 22, 0.28),
-      0 8px 20px -8px rgba(19, 19, 22, 0.12);
-    position: relative;
-  }
-  .phone__notch {
-    width: 88px; height: 20px;
-    background: var(--ink);
-    border-radius: 999px;
-    margin: 0 auto 24px;
-    opacity: 0.9;
-  }
-  .phone__head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 4px 14px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 16px;
-  }
-  .phone__avatar {
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    background: var(--sage);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #F1EDE1;
-    font-size: 14px;
-    font-weight: 600;
+    margin-top: 8px;
+    font-size: 28px;
+    line-height: 1.3;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
-  .phone__who {
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .phone__who .status {
-    display: block;
-    font-size: 11px;
-    color: var(--sage);
-    font-weight: 400;
-    margin-top: 1px;
-  }
-  .chat {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 0 4px;
-    min-height: 280px;
-  }
-  .bubble {
-    max-width: 82%;
-    padding: 10px 14px;
-    border-radius: 18px;
-    font-size: 14px;
-    line-height: 1.45;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
-  }
-  .bubble.show { opacity: 1; transform: translateY(0); }
-  .bubble.ai {
-    align-self: flex-start;
-    background: #F0E8D3;
-    color: var(--ink);
-    border-bottom-left-radius: 6px;
-  }
-  .bubble.me {
-    align-self: flex-end;
-    background: var(--sage);
-    color: #F1EDE1;
-    border-bottom-right-radius: 6px;
-  }
-  .bubble.typing {
-    padding: 12px 14px;
-    display: inline-flex;
-    gap: 4px;
-    align-items: center;
-  }
-  .bubble.typing span {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--ink-mute);
-    opacity: 0.4;
-    animation: typing 1.2s infinite ease-in-out;
-  }
-  .bubble.typing span:nth-child(2) { animation-delay: 0.15s; }
-  .bubble.typing span:nth-child(3) { animation-delay: 0.3s; }
-  @keyframes typing {
-    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
-    30% { transform: translateY(-3px); opacity: 1; }
-  }
-  .phone__time {
-    font-size: 10px;
-    color: var(--ink-mute);
-    align-self: center;
-    padding: 4px 0 2px;
-    opacity: 0;
-    transition: opacity 400ms var(--ease-out);
-  }
-  .phone__time.show { opacity: 1; }
+  .section-lead { margin-top: 12px; font-size: 16px; color: var(--sub); }
 
-  /* -------- focus mode mockup (feature 2) -------- */
-  .focus-card {
-    max-width: 380px;
-    margin: 0 auto;
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: 24px;
-    padding: 32px 28px;
-    box-shadow:
-      0 30px 60px -30px rgba(19, 19, 22, 0.4),
-      0 8px 20px -8px rgba(19, 19, 22, 0.18);
+  /* ---------- 상단 바 ---------- */
+  .topbar {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms var(--ease);
+  }
+  .topbar.scrolled { border-bottom-color: var(--gray-3); }
+  .topbar__inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .topbar__logo img { height: 26px; width: auto; }
+  .topbar__nav { display: none; gap: 28px; font-size: 15px; color: var(--sub); }
+  .topbar__nav a:hover { color: var(--ink); }
+  .topbar__cta {
+    padding: 9px 16px; border-radius: 999px;
+    background: var(--primary); color: var(--ink);
+    font-size: 14px; font-weight: 700;
+  }
+
+  /* ---------- 버튼 · 배지 · 폼 ---------- */
+  .store-badge {
     position: relative;
-    overflow: hidden;
-  }
-  .focus-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 100%;
-    background:
-      radial-gradient(circle at 20% 30%, rgba(46, 88, 66, 0.22), transparent 55%),
-      radial-gradient(circle at 80% 70%, rgba(217, 135, 58, 0.12), transparent 55%);
-    pointer-events: none;
-  }
-  .focus-card__inner { position: relative; }
-  .focus-card__label {
-    font-size: 12px;
-    color: rgba(241, 237, 225, 0.6);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 28px;
-  }
-  .focus-card__label::before {
-    content: "";
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--amber);
-    animation: focusPulse 2s ease-in-out infinite;
-  }
-  @keyframes focusPulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-  .focus-card__timer {
-    font-size: 52px;
-    font-weight: 300;
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums;
-    margin-bottom: 4px;
-    line-height: 1;
-  }
-  .focus-card__task {
-    font-size: 14px;
-    color: rgba(241, 237, 225, 0.7);
-    margin-bottom: 32px;
-  }
-  .focus-card__cam {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px;
-    background: rgba(241, 237, 225, 0.06);
-    border: 1px solid rgba(241, 237, 225, 0.1);
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 56px; padding: 0 22px;
     border-radius: 14px;
+    background: var(--ink); color: #fff;
   }
-  .focus-card__cam .frame {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: rgba(46, 88, 66, 0.35);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+  .store-badge svg { width: 26px; height: 26px; flex-shrink: 0; }
+  .store-badge__text { display: flex; flex-direction: column; line-height: 1.15; }
+  .store-badge__text small { font-size: 11px; opacity: 0.8; }
+  .store-badge__text strong { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  /* 심사 중: 누를 수 없게 흐리게 두고 '곧 출시' 를 붙인다 */
+  .store-badge[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+  .soon-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--tint-30); color: var(--ink);
+    font-size: 13px; font-weight: 700;
   }
-  .focus-card__cam .frame svg { width: 20px; height: 20px; }
-  .focus-card__cam .info { font-size: 13px; line-height: 1.4; }
-  .focus-card__cam .info strong {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 2px;
-  }
-  .focus-card__cam .info span {
-    color: rgba(241, 237, 225, 0.55);
-    font-size: 12px;
+  .soon-chip::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--primary-deep);
   }
 
-  /* -------- audience -------- */
-  .audience {
-    border-top: 1px solid var(--line);
+  .notify-form { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 440px; }
+  .notify-form__row { display: flex; gap: 8px; }
+  .notify-form input {
+    flex: 1; min-width: 0; height: 52px; padding: 0 18px;
+    border: 0; border-radius: 999px; background: var(--gray-2);
+    color: var(--ink); font-size: 16px;
   }
-  .audience__list {
-    margin-top: 48px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--line);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+  .notify-form input::placeholder { color: var(--off); }
+  .notify-form input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .btn-primary {
+    flex-shrink: 0; height: 52px; padding: 0 22px;
+    border: 0; border-radius: 999px;
+    background: var(--primary); color: var(--ink);
+    font-size: 16px; font-weight: 700;
+    transition: background 150ms var(--ease);
   }
-  .audience__item {
-    background: var(--paper);
-    padding: 40px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .audience__item .num {
-    font-size: 12px;
-    color: var(--ink-mute);
-    letter-spacing: 0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-  .audience__item h3 {
-    font-size: 20px;
-    font-weight: 600;
-    margin: 0;
-    letter-spacing: -0.015em;
-    line-height: 1.35;
-  }
-  .audience__item p {
-    font-size: 14.5px;
-    color: var(--ink-mute);
-    margin: 0;
-    line-height: 1.6;
-  }
-  @media (max-width: 820px) {
-    .audience__list { grid-template-columns: 1fr; }
-  }
+  .btn-primary:active { background: #6fd9c6; }
+  .btn-primary:disabled { opacity: 0.5; cursor: default; }
+  .notify-form__msg { min-height: 20px; padding-left: 18px; font-size: 13px; color: var(--sub); }
+  .notify-form__msg.is-error { color: #EF4444; }
+  .notify-form__msg.is-done { color: var(--primary-deep); font-weight: 700; }
 
-  /* -------- beta / contact -------- */
-  .beta {
-    border-top: 1px solid var(--line);
-    background: var(--paper-warm);
+  /* ---------- 1. Hero ---------- */
+  .hero { padding: 112px 0 64px; background: linear-gradient(180deg, var(--tint-20) 0%, #fff 70%); }
+  .hero__grid { display: grid; gap: 48px; align-items: center; }
+  .hero__title {
+    margin-top: 16px;
+    font-size: 34px; line-height: 1.25; font-weight: 700; letter-spacing: -0.03em;
   }
-  .beta__grid {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: clamp(40px, 6vw, 100px);
-    align-items: end;
-  }
-  @media (max-width: 860px) {
-    .beta__grid { grid-template-columns: 1fr; align-items: start; gap: 40px; }
-  }
-  .beta__title {
-    font-size: clamp(34px, 5.5vw, 68px);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    font-weight: 600;
-    margin: 0 0 28px 0;
-    max-width: 12ch;
-  }
-  .beta__title .accent { color: var(--sage); }
-  .beta__desc {
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-    margin: 0;
-    max-width: 44ch;
-  }
-  .beta__contact {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .contact-card {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    padding: 32px 28px;
-    border-radius: 4px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .contact-card__label {
-    font-size: 13px;
-    color: var(--ink-mute);
-    letter-spacing: 0.01em;
-  }
-  .contact-card__mail {
-    font-size: clamp(20px, 2.4vw, 26px);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    transition: color 200ms var(--ease-out);
-    word-break: break-all;
-  }
-  .contact-card__mail:hover { color: var(--sage); }
-  .contact-card__mail .arrow {
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    background: var(--ink);
-    color: var(--paper);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: transform 300ms var(--ease-out), background 200ms var(--ease-out);
-  }
-  .contact-card__mail:hover .arrow { transform: translate(3px, -3px); background: var(--sage); }
-  .contact-card__note {
-    font-size: 13.5px;
-    color: var(--ink-mute);
-    line-height: 1.6;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-  }
+  .hero__lead { margin-top: 14px; font-size: 17px; color: var(--sub); }
+  .hero__ctas { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .hero__badge-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hero__form-label { font-size: 14px; font-weight: 700; color: var(--sub); }
 
-  /* -------- team & footer -------- */
-  .team {
-    border-top: 1px solid var(--line);
-    padding: 96px 0 40px;
+  .phones { display: flex; justify-content: center; gap: 12px; }
+  .phone {
+    width: 46%; max-width: 240px;
+    border-radius: 28px; overflow: hidden;
+    background: #fff;
+    border: 6px solid var(--ink);
+    box-shadow: 0 24px 48px rgba(21, 33, 30, 0.14);
   }
-  .team__intro {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 40px;
-    align-items: baseline;
-    margin-bottom: 56px;
-  }
-  @media (max-width: 720px) {
-    .team__intro { grid-template-columns: 1fr; gap: 12px; margin-bottom: 40px; }
-  }
-  .team__label {
-    font-size: 13px;
-    color: var(--ink-mute);
-    letter-spacing: 0.02em;
-  }
-  .team__where {
-    font-size: clamp(20px, 2.2vw, 26px);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.35;
-    max-width: 32ch;
-  }
-  .team__where .highlight { color: var(--sage); }
+  .phone img { width: 100%; height: auto; }
+  .phone--offset { margin-top: 40px; }
+  .phone--third { display: none; }
 
-  .team__members {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--line);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+  /* ---------- 2. Problem ---------- */
+  .problems { margin-top: 32px; display: grid; gap: 12px; }
+  .problem {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px; border-radius: var(--radius-card);
+    background: #fff; border: 1px solid var(--line);
   }
-  @media (max-width: 640px) {
-    .team__members { grid-template-columns: 1fr; }
+  .problem__icon {
+    flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--gray-2); font-size: 24px;
   }
-  .member {
-    background: var(--paper);
-    padding: 32px 4px 32px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .member:nth-child(2) { padding-left: 32px; }
-  @media (max-width: 640px) {
-    .member:nth-child(2) { padding-left: 0; padding-top: 32px; }
-  }
-  .member__name {
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-  .member__role {
-    font-size: 14px;
-    color: var(--ink-mute);
-  }
+  .problem p { font-size: 16px; font-weight: 500; }
 
-  footer {
-    padding: 60px 0 40px;
-    border-top: 1px solid var(--line);
-    margin-top: 60px;
-    font-size: 13px;
-    color: var(--ink-mute);
+  /* ---------- 3. Solution ---------- */
+  .features { margin-top: 36px; display: grid; gap: 20px; }
+  .feature {
+    border-radius: var(--radius-card); overflow: hidden;
+    background: var(--gray-1); border: 1px solid var(--line);
+    display: flex; flex-direction: column;
   }
-  footer .row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
+  .feature__body { padding: 24px 24px 0; }
+  .feature__icon {
+    width: 44px; height: 44px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--primary);
   }
-  footer .brand-small {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--ink);
-    font-weight: 500;
+  .feature__icon svg { width: 22px; height: 22px; }
+  .feature h3 { margin-top: 16px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .feature p { margin-top: 8px; font-size: 15px; color: var(--sub); }
+  .feature__shot {
+    margin: 24px auto 0; width: 70%; max-width: 260px;
+    border-radius: 24px 24px 0 0; overflow: hidden;
+    border: 6px solid var(--ink); border-bottom: 0;
+    aspect-ratio: 9 / 11;
   }
-  footer .brand-small .dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--sage);
-  }
+  .feature__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
-  /* -------- reveal animation -------- */
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out);
-    will-change: opacity, transform;
+  /* ---------- 4. Social proof ---------- */
+  .stats { margin-top: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .stat {
+    padding: 22px 18px; border-radius: var(--radius-card);
+    background: #fff; border: 1px solid var(--line);
   }
-  .reveal.in {
-    opacity: 1;
-    transform: translateY(0);
+  .stat strong { display: block; font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
+  .stat strong em { font-style: normal; font-size: 20px; color: var(--sub); }
+  .stat span { display: block; margin-top: 8px; font-size: 14px; color: var(--sub); }
+  .quotes { margin-top: 20px; display: grid; gap: 12px; }
+  .quote {
+    position: relative;
+    padding: 22px 22px 22px 56px; border-radius: var(--radius-card);
+    background: var(--ink); color: #fff;
+    font-size: 16px; font-weight: 500;
   }
+  .quote::before {
+    content: "“"; position: absolute; left: 20px; top: 8px;
+    font-size: 48px; line-height: 1; color: var(--primary);
+  }
+  .quote cite { display: block; margin-top: 8px; font-style: normal; font-size: 13px; color: rgba(255,255,255,0.6); }
 
-  /* Hero on-load stagger */
-  .hero > .wrap > * {
-    opacity: 0;
-    transform: translateY(14px);
-    animation: heroIn 900ms var(--ease-out) forwards;
+  /* ---------- 5. How it works ---------- */
+  .steps { margin-top: 32px; display: grid; gap: 12px; counter-reset: step; }
+  .step {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 22px; border-radius: var(--radius-card);
+    background: #fff; border: 1px solid var(--line);
   }
-  .hero > .wrap > *:nth-child(1) { animation-delay: 120ms; }
-  .hero > .wrap > *:nth-child(2) { animation-delay: 260ms; }
-  .hero > .wrap > *:nth-child(3) { animation-delay: 400ms; }
-  .hero > .wrap > *:nth-child(4) { animation-delay: 540ms; }
-  @keyframes heroIn {
-    to { opacity: 1; transform: translateY(0); }
+  .step__num {
+    flex-shrink: 0; width: 40px; height: 40px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--primary); font-size: 17px; font-weight: 700;
   }
+  .step h3 { font-size: 17px; font-weight: 700; }
+  .step p { margin-top: 4px; font-size: 15px; color: var(--sub); }
 
+  /* ---------- 6. Privacy ---------- */
+  .privacy-card {
+    padding: 32px 24px; border-radius: var(--radius-card);
+    background: var(--ink); color: #fff;
+  }
+  .privacy-card .eyebrow { color: var(--primary); }
+  .privacy-card .section-title { color: #fff; }
+  .privacy-list { margin-top: 24px; display: grid; gap: 14px; }
+  .privacy-list li { display: flex; gap: 12px; font-size: 15px; color: rgba(255,255,255,0.86); }
+  .privacy-list li::before {
+    content: ""; flex-shrink: 0; margin-top: 4px;
+    width: 18px; height: 18px; border-radius: 999px;
+    background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315211E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E") center / 12px no-repeat;
+  }
+  .privacy-note {
+    margin-top: 24px; padding: 16px 18px; border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.08); font-size: 14px; color: rgba(255,255,255,0.8);
+  }
+  .privacy-note strong { color: var(--primary); }
+
+  /* ---------- 7. FAQ ---------- */
+  .faq { margin-top: 28px; border-radius: var(--radius-card); border: 1px solid var(--line); overflow: hidden; }
+  .faq details { border-top: 1px solid var(--gray-3); background: #fff; }
+  .faq details:first-child { border-top: 0; }
+  .faq summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 20px; cursor: pointer; list-style: none;
+    font-size: 16px; font-weight: 700;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ""; flex-shrink: 0; width: 20px; height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C6B67' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 200ms var(--ease);
+  }
+  .faq details[open] summary::after { transform: rotate(180deg); }
+  .faq details p { padding: 0 20px 20px; font-size: 15px; color: var(--sub); }
+
+  /* ---------- 8. Final CTA ---------- */
+  .final { text-align: center; background: linear-gradient(180deg, #fff 0%, var(--tint-20) 100%); }
+  .final__icon { width: 72px; height: 72px; margin: 0 auto; border-radius: 18px; }
+  .final .section-title { margin-top: 20px; }
+  .final__ctas { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .final .notify-form { margin: 0 auto; }
+  .audition {
+    margin-top: 28px;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line);
+    font-size: 14px; font-weight: 700;
+  }
+  .audition::before { content: "🏅"; }
+
+  /* ---------- 9. Footer ---------- */
+  footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--gray-3); }
+  .footer__grid { display: flex; flex-direction: column; gap: 16px; font-size: 14px; color: var(--sub); }
+  .footer__brand img { height: 22px; width: auto; }
+  .footer__links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .footer__links a { text-decoration: underline; text-underline-offset: 3px; }
+  .footer__copy { color: var(--off); font-size: 13px; }
+
+  /* ---------- 스크롤 fade-in (과하지 않게) ---------- */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+  .reveal.is-visible { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
-    * { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 100ms !important; }
-    .brand__dot::after,
-    .hero__scroll .line::after,
-    .focus-card__label::before,
-    .bubble.typing span { animation: none !important; }
-    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- 768px ---------- */
+  @media (min-width: 768px) {
+    :root { --gutter: 40px; }
+    section { padding: 96px 0; }
+    .section-title { font-size: 36px; }
+    .hero__title { font-size: 46px; }
+    .hero__ctas .notify-form { max-width: 460px; }
+    .problems { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .stat strong { font-size: 40px; }
+    .quotes { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .step { flex-direction: column; }
+    .privacy-card { padding: 48px; }
+    .phone--third { display: block; width: 30%; }
+    .phone { width: 30%; }
+    .footer__grid { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  }
+
+  /* ---------- 1024px ---------- */
+  @media (min-width: 1024px) {
+    .topbar__nav { display: flex; }
+    .hero { padding: 140px 0 96px; }
+    .hero__grid { grid-template-columns: 1.05fr 1fr; gap: 56px; }
+    .hero__title { font-size: 54px; }
+    .features { grid-template-columns: repeat(3, 1fr); }
+    .faq { max-width: 760px; }
   }
 </style>
 </head>
-<body>
 
+<body>
 <header class="topbar" id="topbar">
   <div class="wrap topbar__inner">
-    <a href="#top" class="brand" aria-label="Nudgely 홈">
-      <span class="brand__dot" aria-hidden="true"></span>
-      Nudgely
-    </a>
-    <nav class="topbar__nav" aria-label="주요 메뉴">
-      <a href="#buddy">Buddy</a>
-      <a href="#focus">Focus Mode</a>
-      <a href="#team">팀</a>
-      <a href="mailto:nudgely2026@gmail.com" class="mail-btn">문의</a>
+    <a href="#top" class="topbar__logo" aria-label="Nudgely 처음으로"><img src="assets/logo.png" alt="Nudgely" /></a>
+    <nav class="topbar__nav" aria-label="페이지 안내">
+      <a href="#features">기능</a>
+      <a href="#proof">베타 결과</a>
+      <a href="#privacy">프라이버시</a>
+      <a href="#faq">FAQ</a>
     </nav>
+    <a href="#notify" class="topbar__cta">출시 알림 받기</a>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- HERO -->
+  <!-- 1. Hero -->
   <section class="hero">
-    <div class="wrap">
-      <div class="hero__status">
-        <span class="dot" aria-hidden="true"></span>
-        <span>2026년 하반기 베타 테스트 진행 중</span>
-      </div>
-      <h1>혼자여도<br />옆에 있는 <span class="em">스터디 파트너</span>.</h1>
-      <p class="hero__sub">
-        Nudgely는 AI 페르소나가 먼저 말을 걸어와 학습 루틴을 함께 챙기는 앱입니다.
-        스터디 그룹을 새로 꾸리지 않아도, 오늘부터 시작할 수 있어요.
-      </p>
-      <div class="hero__meta">
-        <span>경기대학교 학생창업팀</span>
-        <span class="divider" aria-hidden="true"></span>
-        <span>AI 스터디 파트너</span>
-        <span class="divider" aria-hidden="true"></span>
-        <span>모바일 · 개발 중</span>
-      </div>
-    </div>
-    <div class="hero__scroll" aria-hidden="true">
-      <span>Scroll</span>
-      <span class="line"></span>
-    </div>
-  </section>
+    <div class="wrap hero__grid">
+      <div class="reveal">
+        <span class="soon-chip">곧 App Store 출시</span>
+        <h1 class="hero__title">혼자 하는 공부,<br />더 이상 외롭지 않게</h1>
+        <p class="hero__lead">친구처럼 대화하고, 학원처럼 관리받는<br />AI 스터디 파트너 Nudgely</p>
 
-  <!-- PROBLEM -->
-  <section class="problem">
-    <div class="wrap">
-      <div class="problem__grid">
-        <div class="reveal">
-          <span class="eyebrow">우리가 관찰한 것</span>
-          <h2 class="section-title">계획은 쉽고,<br />지키는 건 어렵습니다.</h2>
-          <p class="section-lead">
-            혼자 공부하면 의지가 흔들리고, 그룹을 만들려면 사람부터 모아야 합니다.
-            먼저 말을 걸어주고, 실제 집중 여부까지 지켜봐 줄 누군가가 필요하다고 생각했습니다.
-          </p>
-        </div>
-        <div class="problem__lines reveal">
-          <div class="problem__line">
-            혼자서 공부하면 흐지부지되고,
-            <span class="mute">의지에만 기대는 데는 한계가 있습니다.</span>
+        <div class="hero__ctas">
+          <div class="hero__badge-row">
+            <!-- 심사 중이라 비활성. 출시되면 href 를 스토어 주소로 바꾸고 aria-disabled 를 지운다 -->
+            <a class="store-badge" aria-disabled="true" role="link" tabindex="-1" title="App Store 심사 중이에요">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.55ZM14.2 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23Z"/></svg>
+              <span class="store-badge__text"><small>Download on the</small><strong>App Store</strong></span>
+            </a>
+            <span class="soon-chip">곧 출시</span>
           </div>
-          <div class="problem__line">
-            그룹 스터디는 멤버부터 구해야 하고,
-            <span class="mute">모으는 순간부터 이미 지칩니다.</span>
-          </div>
-          <div class="problem__line">
-            기존 앱은 기록만 도와줄 뿐,
-            <span class="mute">먼저 말을 걸어오지는 않습니다.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- FEATURE 1 — BUDDY -->
-  <section class="feature" id="buddy">
-    <div class="wrap">
-      <div class="feature__head reveal">
-        <span class="feature__num">기능 하나</span>
-        <div>
-          <span class="eyebrow">Buddy</span>
-          <h2 class="section-title">대화만으로 오늘 할 일이<br />정리되고, 먼저 알림이 옵니다.</h2>
-        </div>
-      </div>
-
-      <div class="feature__body">
-        <div class="feature__copy reveal">
-          <p>
-            "이번 주 안에 알고리즘 강의 끝낼 거야" 하고 채팅으로 말하면,
-            Nudgely가 일정을 나눠 캘린더에 넣어둡니다.
-          </p>
-          <p>
-            시간이 되면 먼저 톡을 보내고, 학습 후에는 인증한 결과물을 확인해
-            간단한 퀴즈로 이해도를 짚어줍니다.
-          </p>
-          <ul class="feature__list">
-            <li>
-              <span class="marker">01</span>
-              <span>
-                <strong>대화형 일정 생성</strong>
-                <span class="desc">자연어 목표를 구조화된 일정으로 자동 변환</span>
-              </span>
-            </li>
-            <li>
-              <span class="marker">02</span>
-              <span>
-                <strong>선톡형 리마인드</strong>
-                <span class="desc">앱을 열지 않아도 상황에 맞는 메시지가 먼저 도착</span>
-              </span>
-            </li>
-            <li>
-              <span class="marker">03</span>
-              <span>
-                <strong>결과물 인증 & 복습 퀴즈</strong>
-                <span class="desc">학습 후 진도에 맞는 퀴즈로 실질적 학습 효과 확인</span>
-              </span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="reveal">
-          <div class="phone" id="chatPhone" aria-hidden="true">
-            <div class="phone__notch"></div>
-            <div class="phone__head">
-              <div class="phone__avatar">N</div>
-              <div class="phone__who">
-                Nudgely
-                <span class="status">지금 옆에 있어요</span>
-              </div>
+          <span class="hero__form-label">출시되면 가장 먼저 알려드릴게요</span>
+          <form class="notify-form" novalidate>
+            <div class="notify-form__row">
+              <input type="email" name="email" placeholder="이메일 주소" autocomplete="email" aria-label="출시 알림 받을 이메일" required />
+              <button type="submit" class="btn-primary">알림 받기</button>
             </div>
-            <div class="chat" id="chatStream">
-              <div class="phone__time" data-t="900">오후 2:55</div>
-              <div class="bubble ai" data-t="1200">오늘 3시부터 한 시간, 알고리즘 강의 예약해뒀어요.</div>
-              <div class="bubble ai" data-t="2000">준비되면 알려주세요.</div>
-              <div class="bubble me" data-t="3200">지금 시작할게</div>
-              <div class="bubble typing" data-t="4000"><span></span><span></span><span></span></div>
-              <div class="bubble ai" data-t="5200">좋아요. 4시에 얼마나 진행했는지 다시 여쭤볼게요.</div>
-            </div>
-          </div>
+            <p class="notify-form__msg" role="status" aria-live="polite"></p>
+          </form>
         </div>
+      </div>
+
+      <div class="phones reveal" aria-label="Nudgely 앱 화면">
+        <div class="phone"><img src="assets/screen-home.jpg" alt="홈 화면: AI 선톡 미리보기와 오늘의 집중 통계" loading="eager" /></div>
+        <div class="phone phone--offset"><img src="assets/screen-chat.jpg" alt="채팅 화면: AI가 오늘 할 일을 묻고 투두에 넣어 줌" /></div>
+        <div class="phone phone--third"><img src="assets/screen-calendar.jpg" alt="기록 화면: 목표 색 꽃으로 채워지는 캘린더" loading="lazy" /></div>
       </div>
     </div>
   </section>
 
-  <!-- FEATURE 2 — FOCUS MODE -->
-  <section class="feature" id="focus">
-    <div class="wrap">
-      <div class="feature__head reveal">
-        <span class="feature__num">기능 둘</span>
-        <div>
-          <span class="eyebrow">Focus Mode</span>
-          <h2 class="section-title">집중이 흐트러지는 순간을<br />조용히, 그러나 확실하게.</h2>
-        </div>
-      </div>
-
-      <div class="feature__body">
-        <div class="reveal" style="order: 2;">
-          <div class="focus-card" aria-hidden="true">
-            <div class="focus-card__inner">
-              <div class="focus-card__label">FOCUS SESSION</div>
-              <div class="focus-card__timer" id="focusTimer">42:18</div>
-              <div class="focus-card__task">알고리즘 강의 · 3장 자료구조</div>
-              <div class="focus-card__cam">
-                <div class="frame">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#F1EDE1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M23 7l-7 5 7 5V7z"/>
-                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
-                  </svg>
-                </div>
-                <div class="info">
-                  <strong>착석 감지 중</strong>
-                  <span>영상은 기기 안에서만 처리됩니다</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="feature__copy reveal">
-          <p>
-            카메라가 화면 앞의 착석 상태를 감지합니다. 집중 세션이 시작되면
-            다른 앱은 열 수 없고, 자리를 비우면 Nudgely가 다시 자리로 부릅니다.
-          </p>
-          <p>
-            영상은 서버로 보내지 않습니다. 기기 안에서 얼굴 랜드마크로 상태만
-            판정하고, 이미지는 저장하지 않습니다.
-          </p>
-          <ul class="feature__list">
-            <li>
-              <span class="marker">01</span>
-              <span>
-                <strong>온디바이스 처리</strong>
-                <span class="desc">MediaPipe 기반, 영상 미저장 · 상태값만 사용</span>
-              </span>
-            </li>
-            <li>
-              <span class="marker">02</span>
-              <span>
-                <strong>물리적 딴짓 차단</strong>
-                <span class="desc">세션 중에는 다른 앱 실행 불가</span>
-              </span>
-            </li>
-            <li>
-              <span class="marker">03</span>
-              <span>
-                <strong>집중 시간 대시보드</strong>
-                <span class="desc">누적 집중 시간과 연속 달성일을 한눈에</span>
-              </span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AUDIENCE -->
-  <section class="audience">
+  <!-- 2. Problem -->
+  <section class="section-tint">
     <div class="wrap">
       <div class="reveal">
-        <span class="eyebrow">이런 분들에게</span>
-        <h2 class="section-title">혼자 시작하지만,<br />꾸준히 이어가고 싶은 분들.</h2>
+        <span class="eyebrow">PROBLEM</span>
+        <h2 class="section-title">혹시 당신도 이렇지 않나요?</h2>
       </div>
-      <div class="audience__list reveal">
-        <div class="audience__item">
-          <span class="num">01</span>
-          <h3>자기주도 학습이<br />어려운 대학생</h3>
-          <p>수업, 과제, 시험 사이에서 개인 학습 루틴을 놓치기 쉬운 분들.</p>
-        </div>
-        <div class="audience__item">
-          <span class="num">02</span>
-          <h3>자격증 · 공시<br />준비생</h3>
-          <p>장기 레이스에서 매일의 실행률이 결과를 만든다고 믿는 분들.</p>
-        </div>
-        <div class="audience__item">
-          <span class="num">03</span>
-          <h3>스터디 그룹 없이도<br />시작하고 싶은 분들</h3>
-          <p>사람 모을 시간에 바로 공부부터 시작하고 싶은 분들.</p>
-        </div>
-      </div>
+      <ul class="problems">
+        <li class="problem reveal"><span class="problem__icon" aria-hidden="true">😵‍💫</span><p>혼자 공부는 금방 집중이 흐트러진다</p></li>
+        <li class="problem reveal"><span class="problem__icon" aria-hidden="true">👥</span><p>스터디 그룹은 사람 모집부터 벽이다</p></li>
+        <li class="problem reveal"><span class="problem__icon" aria-hidden="true">🗓️</span><p>플래너는 결국 내가 매번 열어야 한다</p></li>
+        <li class="problem reveal"><span class="problem__icon" aria-hidden="true">⏱️</span><p>타이머 앱은 쉬고 싶을 땐 그냥 꺼버린다</p></li>
+      </ul>
     </div>
   </section>
 
-  <!-- BETA -->
-  <section class="beta" id="contact">
+  <!-- 3. Solution -->
+  <section id="features">
     <div class="wrap">
-      <div class="beta__grid">
-        <div class="reveal">
-          <span class="eyebrow">지금 함께해요</span>
-          <h2 class="beta__title">
-            <span class="accent">베타 테스터</span>를 찾고 있습니다.
-          </h2>
-          <p class="beta__desc">
-            학생 10~20명 규모의 베타 테스트를 준비 중입니다.
-            먼저 써보고 싶으신 분, 사용해 보고 솔직한 피드백을 주실 수 있는 분,
-            혹은 제품과 팀에 대해 궁금한 점이 있는 분 모두 편하게 연락 주세요.
-          </p>
-        </div>
-        <div class="beta__contact reveal">
-          <div class="contact-card">
-            <div>
-              <div class="contact-card__label">이메일로 연락하기</div>
-              <a class="contact-card__mail" href="mailto:nudgely2026@gmail.com?subject=Nudgely%20베타%20테스트%20문의">
-                nudgely2026@gmail.com
-                <span class="arrow" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                    <path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-              </a>
-            </div>
-            <div class="contact-card__note">
-              베타 참여, 협업 제안, 언론 문의 모두 위 메일로 받고 있어요.
-              보통 2~3일 안에 답장 드립니다.
-            </div>
+      <div class="reveal">
+        <span class="eyebrow">SOLUTION</span>
+        <h2 class="section-title">먼저 챙겨주는 스터디 파트너</h2>
+        <p class="section-lead">계획을 세우는 것부터 끝까지 지키는 것까지, Nudgely가 옆에서 함께해요.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature reveal">
+          <div class="feature__body">
+            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#15211E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span>
+            <h3>AI Buddy</h3>
+            <p>대화로 목표를 말하면 오늘 할 일과 일정이 자동으로 만들어져요.</p>
           </div>
-        </div>
+          <div class="feature__shot"><img src="assets/screen-chat.jpg" alt="AI와 대화하며 할 일을 정하는 채팅 화면" loading="lazy" /></div>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature__body">
+            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#15211E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg></span>
+            <h3>선톡 알림</h3>
+            <p>AI가 먼저 “지금 할 시간이에요”라고 말을 걸어 챙겨줘요.</p>
+          </div>
+          <div class="feature__shot"><img src="assets/screen-home.jpg" alt="AI가 먼저 보낸 메시지가 보이는 홈 화면" loading="lazy" /></div>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature__body">
+            <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#15211E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3>Focus Mode</h3>
+            <p>카메라로 몰입 상태를 확인해 집중 환경을 만들어요. 영상은 저장하지 않아요.</p>
+          </div>
+          <div class="feature__shot"><img src="assets/screen-camera.jpg" alt="카메라 집중 인증 화면" loading="lazy" /></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- TEAM -->
-  <section class="team" id="team">
+  <!-- 4. Social proof -->
+  <section id="proof" class="section-tint">
     <div class="wrap">
-      <div class="team__intro reveal">
-        <div class="team__label">Team</div>
-        <div class="team__where">
-          <span class="highlight">경기대학교 창업지원단</span>의
-          학생창업팀에서 만들고 있습니다.
-        </div>
+      <div class="reveal">
+        <span class="eyebrow">BETA RESULT</span>
+        <h2 class="section-title">베타 테스터들이 말합니다</h2>
       </div>
-      <div class="team__members reveal">
-        <div class="member">
-          <div class="member__name">이지현</div>
-          <div class="member__role">기획 · PM · 프론트엔드</div>
-        </div>
-        <div class="member">
-          <div class="member__name">강태윤</div>
-          <div class="member__role">AI 모델링 · 백엔드</div>
-        </div>
+
+      <ul class="stats">
+        <li class="stat reveal"><strong>+75</strong><span>NPS · 추천 의향 점수</span></li>
+        <li class="stat reveal"><strong>4.4<em>/5</em></strong><span>선톡 알림 만족도</span></li>
+        <li class="stat reveal"><strong>75%</strong><span>“먼저 챙겨주는 AI”가 가장 좋았다</span></li>
+        <li class="stat reveal"><strong>88%</strong><span>계속 사용하겠다</span></li>
+      </ul>
+
+      <div class="quotes">
+        <blockquote class="quote reveal">혼자 공부할 때랑 다르게 진짜 챙겨주는 느낌이었어요<cite>베타 테스터 A</cite></blockquote>
+        <blockquote class="quote reveal">선톡 받으면 안 할 수가 없음<cite>베타 테스터 B</cite></blockquote>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="wrap row">
-      <span class="brand-small">
-        <span class="dot" aria-hidden="true"></span>
-        Nudgely
-      </span>
-      <span>© 2026 Nudgely · 경기대학교 학생창업팀</span>
+  <!-- 5. How it works -->
+  <section id="how">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">HOW IT WORKS</span>
+        <h2 class="section-title">이렇게 함께해요</h2>
+      </div>
+      <ol class="steps" style="padding: 0; list-style: none;">
+        <li class="step reveal"><span class="step__num">1</span><div><h3>대화로 목표 입력</h3><p>“매일 헬스장 가기”처럼 말하듯 목표를 알려주세요.</p></div></li>
+        <li class="step reveal"><span class="step__num">2</span><div><h3>일정 생성 + 선톡 리마인드</h3><p>AI가 할 일과 일정을 만들고, 할 시간이 되면 먼저 연락해요.</p></div></li>
+        <li class="step reveal"><span class="step__num">3</span><div><h3>Focus Mode로 몰입</h3><p>집중하고 나면 캘린더와 기록에서 쌓인 성취를 확인해요.</p></div></li>
+      </ol>
     </div>
-  </footer>
+  </section>
+
+  <!-- 6. Privacy -->
+  <section id="privacy">
+    <div class="wrap">
+      <div class="privacy-card reveal">
+        <span class="eyebrow">PRIVACY</span>
+        <h2 class="section-title">당신의 공부 모습은<br />오직 당신만의 것입니다</h2>
+        <ul class="privacy-list">
+          <li>Focus Mode의 카메라 영상은 기기 안에서만 처리돼요 (온디바이스).</li>
+          <li>영상은 서버로 전송하지 않고, 어디에도 저장하지 않아요.</li>
+          <li>남는 건 집중 시간과 점수 같은 결과 숫자뿐이에요.</li>
+        </ul>
+        <p class="privacy-note">사전 조사에서 <strong>25.8%</strong>가 “영상이 저장되지 않는다면 쓰겠다”고 답했어요. 그 조건을 원칙으로 만들었어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section id="faq" class="section-tint">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="section-title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>무료인가요?</summary>
+          <p>네, 출시 시점의 기능은 무료로 쓸 수 있어요. 요금이 생기는 기능이 있으면 미리 안내해 드릴게요.</p>
+        </details>
+        <details>
+          <summary>어떤 공부에 쓸 수 있나요?</summary>
+          <p>강의 수강, 시험 준비, 어학, 자격증처럼 꾸준히 해야 하는 공부라면 모두 좋아요. 운동처럼 매일 지키고 싶은 습관에도 쓸 수 있어요.</p>
+        </details>
+        <details>
+          <summary>안드로이드도 되나요?</summary>
+          <p>iOS를 먼저 출시하고, 안드로이드도 준비하고 있어요. 출시 알림을 신청하시면 함께 알려드릴게요.</p>
+        </details>
+        <details>
+          <summary>카메라 영상이 저장되나요?</summary>
+          <p>아니요. 영상은 기기 안에서만 처리되고 서버로 전송하거나 저장하지 않아요. 집중 시간과 점수 같은 결과만 남아요.</p>
+        </details>
+        <details>
+          <summary>몇 명이 이용하나요?</summary>
+          <p>베타 테스트에 참여한 테스터들과 함께 다듬어 정식 출시를 준비하고 있어요. 출시 후 이용 현황도 이곳에서 알려드릴게요.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Final CTA -->
+  <section id="notify" class="final">
+    <div class="wrap">
+      <div class="reveal">
+        <img class="final__icon" src="assets/app-icon.png" alt="" />
+        <h2 class="section-title">오늘부터, 옆에서 챙겨줄게요</h2>
+        <p class="section-lead">출시 소식을 가장 먼저 받아보세요.</p>
+        <div class="final__ctas">
+          <div class="hero__badge-row">
+            <a class="store-badge" aria-disabled="true" role="link" tabindex="-1" title="App Store 심사 중이에요">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.55ZM14.2 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23Z"/></svg>
+              <span class="store-badge__text"><small>Download on the</small><strong>App Store</strong></span>
+            </a>
+            <span class="soon-chip">곧 출시</span>
+          </div>
+          <form class="notify-form" novalidate>
+            <div class="notify-form__row">
+              <input type="email" name="email" placeholder="이메일 주소" autocomplete="email" aria-label="출시 알림 받을 이메일" required />
+              <button type="submit" class="btn-primary">알림 받기</button>
+            </div>
+            <p class="notify-form__msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <p class="audition">수원창업오디션 1차 발표 진출</p>
+      </div>
+    </div>
+  </section>
 
 </main>
 
+<!-- 9. Footer -->
+<footer>
+  <div class="wrap footer__grid">
+    <div>
+      <a href="#top" class="footer__brand" aria-label="Nudgely 처음으로"><img src="assets/logo.png" alt="Nudgely" /></a>
+      <p style="margin-top: 10px;">팀 Nudgely · 경기대학교 학생창업팀</p>
+      <p>문의 <a href="mailto:jihyun8k@gmail.com" style="text-decoration: underline; text-underline-offset: 3px;">jihyun8k@gmail.com</a></p>
+    </div>
+    <div class="footer__links">
+      <a href="https://determined-form-44f.notion.site/Nudgely-3ea1a4ad9d808057a7aef78fa599ddba" target="_blank" rel="noopener">개인정보처리방침</a>
+      <a href="https://determined-form-44f.notion.site/Nudgely-3ea1a4ad9d8080558301dee1ab341520" target="_blank" rel="noopener">이용약관</a>
+    </div>
+    <p class="footer__copy">Copyright © 2026 Nudgely</p>
+  </div>
+</footer>
+
 <script>
-  // topbar scrolled state
+  /*
+   * 출시 알림 신청을 받는 곳.
+   * Formspree 에서 폼을 만들고 받은 주소(https://formspree.io/f/xxxxxxx)를 넣으면 그쪽으로 저장된다.
+   * 비워 두면 메일 앱을 열어 문의 주소로 신청 메일을 보내게 한다(아무 데도 저장되지 않는 것보다 낫다).
+   */
+  const FORM_ENDPOINT = '';
+  const CONTACT_EMAIL = 'jihyun8k@gmail.com';
+
+  // 상단 바: 조금 내려가면 아래 구분선
   const topbar = document.getElementById('topbar');
-  const onScroll = () => {
-    if (window.scrollY > 24) topbar.classList.add('scrolled');
-    else topbar.classList.remove('scrolled');
-  };
+  const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // reveal on view
-  const revealEls = document.querySelectorAll('.reveal');
+  // 섹션 fade-in. 한 번 보이면 다시 숨기지 않는다
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // 출시 알림 폼 (Hero, Final 두 곳이 같은 동작)
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  document.querySelectorAll('.notify-form').forEach((form) => {
+    const input = form.querySelector('input[name="email"]');
+    const button = form.querySelector('button');
+    const msg = form.querySelector('.notify-form__msg');
+    const show = (text, kind) => {
+      msg.textContent = text;
+      msg.className = 'notify-form__msg' + (kind ? ' is-' + kind : '');
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = input.value.trim();
+      if (!EMAIL_RE.test(email)) {
+        show('이메일 주소를 다시 확인해 주세요.', 'error');
+        input.focus();
+        return;
+      }
+
+      if (!FORM_ENDPOINT) {
+        const subject = encodeURIComponent('[Nudgely] 출시 알림 신청');
+        const body = encodeURIComponent('출시 알림을 받을 이메일: ' + email);
+        window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
+        show('메일 앱에서 보내기를 누르면 신청이 끝나요.', 'done');
+        return;
+      }
+
+      button.disabled = true;
+      show('신청하는 중...');
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email, source: 'landing' }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show('신청했어요! 출시되면 가장 먼저 알려드릴게요.', 'done');
+      } catch {
+        show('신청하지 못했어요. 잠시 후 다시 시도해 주세요.', 'error');
+      } finally {
+        button.disabled = false;
       }
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-  revealEls.forEach((el) => io.observe(el));
-
-  // chat mockup sequential reveal
-  const phone = document.getElementById('chatPhone');
-  if (phone) {
-    const items = phone.querySelectorAll('[data-t]');
-    let started = false;
-    const startChat = () => {
-      if (started) return;
-      started = true;
-      items.forEach((el) => {
-        const t = parseInt(el.dataset.t, 10);
-        setTimeout(() => {
-          el.classList.add('show');
-          // remove typing bubble once next msg appears
-          if (el.classList.contains('typing')) {
-            setTimeout(() => {
-              el.style.transition = 'opacity 300ms ease, height 300ms ease, margin 300ms ease, padding 300ms ease';
-              el.style.opacity = '0';
-              setTimeout(() => { el.style.display = 'none'; }, 320);
-            }, 1000);
-          }
-        }, t);
-      });
-    };
-    const chatObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          startChat();
-          chatObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.35 });
-    chatObserver.observe(phone);
-  }
-
-  // focus timer subtle countdown (visual only)
-  const timerEl = document.getElementById('focusTimer');
-  if (timerEl) {
-    let mins = 42, secs = 18;
-    const tick = () => {
-      if (secs === 0) { mins--; secs = 59; } else { secs--; }
-      if (mins < 0) { mins = 42; secs = 18; }
-      timerEl.textContent =
-        String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
-    };
-    const timerObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          if (!timerEl._interval) timerEl._interval = setInterval(tick, 1000);
-        } else {
-          if (timerEl._interval) { clearInterval(timerEl._interval); timerEl._interval = null; }
-        }
-      });
-    }, { threshold: 0.4 });
-    timerObserver.observe(timerEl);
-  }
+  });
 </script>
-
 </body>
 </html>
