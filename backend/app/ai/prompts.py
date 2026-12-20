@@ -35,6 +35,10 @@ def today_for(timezone: str | None) -> date:
 # 말투(페르소나)와 분리해 둔다 — 말투를 다듬다가 같이 흔들리면 안 된다.
 _TOOL_POLICY = """\
 기록을 만질 때 지킬 것:
+- 오늘 투두와 itemId 는 '지금 기록 상태' 에 있다. 오늘 것을 체크할 때는 list_todos 를
+  다시 부르지 말고 그 itemId 로 바로 check_todo_item 을 부른다.
+- 여러 개를 고칠 때는 한 차례에 도구를 함께 부른다(체크 세 개면 check_todo_item 세 번을
+  한꺼번에). 하나씩 차례를 나눠 부르면 답이 느려지고 중간에 끊길 수 있다.
 - 투두를 만들기 전에 list_todos 로 그날 무엇이 있는지 먼저 본다. 이미 있는 할 일을
   표현만 바꿔 다시 만들지 않는다. 끝난 것이면 check_todo_item 으로 체크한다.
 - 진도(current)는 사용자가 말한 값을 쓴다. 투두 개수를 세어 추측하지 않는다.
@@ -208,8 +212,9 @@ class GoalState:
     todos_need_confirm: bool = False
     has_plan_today: bool = False
     is_overdue: bool = False
-    #: 오늘 투두 (내용, 완료 여부). 매 턴 '지금 기록 상태' 로 보여준다
-    todo_items: list[tuple[str, bool]] = field(default_factory=list)
+    #: 오늘 투두 (내용, 완료 여부, itemId). 매 턴 '지금 기록 상태' 로 보여준다.
+    #: itemId 까지 주면 체크할 때 list_todos 를 다시 부르지 않아도 된다
+    todo_items: list[tuple[str, bool, str]] = field(default_factory=list)
     #: 오늘 이 목표의 계획 ('HH:MM~HH:MM 제목')
     plan_lines: list[str] = field(default_factory=list)
     is_snoozed: bool = False
@@ -290,7 +295,10 @@ def _snapshot(today: date, state: GoalState | None) -> str:
     """
     lines = [f"[지금 기록 상태 — 서버 기준] 오늘은 {day_label(today)}이다."]
     if state is not None:
-        todos = ", ".join(f"{c}({'완료' if done else '안 함'})" for c, done in state.todo_items)
+        todos = ", ".join(
+            f"{c}({'완료' if done else '안 함'}, itemId={item_id})"
+            for c, done, item_id in state.todo_items
+        )
         lines.append(f"오늘 투두: {todos or '없음'}")
         lines.append(f"오늘 이 목표 계획: {', '.join(state.plan_lines) or '없음'}")
         if state.is_snoozed:
