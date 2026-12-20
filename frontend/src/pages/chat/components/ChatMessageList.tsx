@@ -1,5 +1,6 @@
 // pages/chat/components/ChatMessageList.tsx
 import { useMemo, type RefObject } from 'react';
+import ChatActionCard from '@/pages/chat/components/ChatActionCard';
 import ChatDateDivider from '@/pages/chat/components/ChatDateDivider';
 import ChatMessageBubble from '@/pages/chat/components/ChatMessageBubble';
 import QuickReplyChips from '@/pages/chat/components/QuickReplyChips';
@@ -88,6 +89,12 @@ export default function ChatMessageList({
             onRetry={onRetry}
             onOpenImage={onOpenImage}
           />
+          {/* AI 가 이 답에서 실제로 바꾼 것. 말풍선과 같은 줄(아바타 자리만큼 띄움) */}
+          {message.actions?.map((action, index) => (
+            <div key={`${action.kind}-${index}`} className="pl-10">
+              <ChatActionCard action={action} goalColor={goal.color} />
+            </div>
+          ))}
           {message.quickReplies && (
             <QuickReplyChips
               replies={message.quickReplies}

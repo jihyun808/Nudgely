@@ -4,7 +4,7 @@ import api, { API_BASE_URL, MULTIPART, handleUnauthorized } from './axios';
 import { dataUrlToFile, isDataUrl } from './form';
 import { getToken } from '@/lib/auth';
 import { createId } from '@/utils/uuid';
-import type { ChatMessage } from '@/types/chat';
+import type { ChatAction, ChatMessage } from '@/types/chat';
 import type { CreateGoalInput, Goal, GoalDetail, UpdateGoalInput } from '@/types/goal';
 
 /** 목표 목록 조회 (채팅 목록 · 홈의 진행 중인 목표 공용) */
@@ -270,6 +270,8 @@ export async function sendMessage(
             role: 'assistant' as const,
             content: String(item.content ?? ''),
             createdAt: String(item.createdAt ?? new Date().toISOString()),
+            // 서버가 정한 모양 그대로 온다. 없으면 키가 없다
+            actions: Array.isArray(item.actions) ? (item.actions as ChatAction[]) : undefined,
           };
         });
         warning = typeof event.data.warning === 'string' ? event.data.warning : undefined;
