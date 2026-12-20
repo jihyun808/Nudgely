@@ -81,6 +81,7 @@ GET /goals/{goalId}        # 단건 → GoalDetail
   "name": "Buddy",
   "title": "UI/UX 디자인 강의 완주",
   "imageUrl": "https://cdn.../buddy.png",
+  "color": 3,
   "lastMessage": "오늘 UI/UX 5강 완료 예정이야!",
   "lastMessageAt": "2026-08-03T04:12:00Z",
   "unreadCount": 2,
@@ -95,6 +96,7 @@ GET /goals/{goalId}        # 단건 → GoalDetail
 | `name`          | ✅   | 최대 10자                                         |
 | `title`         | ❌   | 최대 50자                                         |
 | `imageUrl`      | ❌   | 없으면 이름 첫 글자 아바타                        |
+| `color`         | ✅   | 목표 색 번호 1~8. 만든 순서대로 붙고 다시 1로 돈다 (숨김·완주도 셈). 실제 색은 프론트 토큰 `--color-goal-n` |
 | `lastMessage`   | ✅   | 메시지가 없으면 안내 문구                         |
 | `lastMessageAt` | ✅   | 정렬 기준. 메시지가 없으면 생성 시각              |
 | `unreadCount`   | ✅   | 99 초과는 프론트가 `99+`로 표시                   |
@@ -123,7 +125,7 @@ DELETE /goals/{goalId}/messages   → 204   # 대화만 삭제
 DELETE /goals/{goalId}            → 204
 ```
 
-`PATCH` 대상: `name`(1~10자) · `title`(0~50자) · `prompt`(0~500자) · `memory`(0~500자, 장기 노트 — 이 목표의 규칙·약속. AI도 `remember`/`forget` 도구로 고친다) · `persona` · `image` · `dueDate` · `isNotificationMuted` · `isHidden`
+`PATCH` 대상: `name`(1~10자) · `title`(0~50자) · `color`(1~8) · `prompt`(0~500자) · `memory`(0~500자, 장기 노트 — 이 목표의 규칙·약속. AI도 `remember`/`forget` 도구로 고친다) · `persona` · `image` · `dueDate` · `isNotificationMuted` · `isHidden`
 
 **화면 동작 ↔ 엔드포인트** — 숨기기·되돌리기는 전용 엔드포인트가 아니라 `isHidden` 토글이다. 별도 API로 착각하기 쉬워 표로 정리한다.
 

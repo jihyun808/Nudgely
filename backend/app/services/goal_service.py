@@ -12,10 +12,22 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.errors import AppError
 from app.models.goal import Goal, Message, ReadState
 from app.models.routine import Routine
-from app.schemas.goal import GoalDetailOut, GoalOut, Progress
+from app.schemas.goal import GOAL_COLOR_COUNT, GoalDetailOut, GoalOut, Progress
 
 # 아직 대화가 없을 때 채팅 목록에 보여줄 안내 문구
 EMPTY_GOAL_HINT = "새로운 목표가 만들어졌어요. 대화를 시작해보세요!"
+
+
+async def next_goal_color(db: AsyncSession, user_id: str) -> int:
+    """새 목표의 색 번호. 만든 순서대로 1, 2, … 8, 다시 1.
+
+    숨기거나 완주한 목표도 센다. 지운 목표는 빠지니 색이 겹칠 수 있는데,
+    같은 색이어도 되는 규칙이라(디자인 09-2) 괜찮다.
+    """
+    count = (
+        await db.execute(select(func.count()).select_from(Goal).where(Goal.user_id == user_id))
+    ).scalar_one()
+    return int(count) % GOAL_COLOR_COUNT + 1
 
 
 def _clamp(current: int, total: int) -> int:
@@ -120,6 +132,7 @@ async def build_goal_out(db: AsyncSession, goal: Goal, user_id: str) -> GoalOut:
         name=goal.name,
         title=goal.title,
         image_url=goal.image_url,
+        color=goal.color,
         last_message=latest.content if latest else EMPTY_GOAL_HINT,
         last_message_at=latest.created_at if latest else goal.created_at,
         unread_count=await _unread_count(db, goal.id, user_id),

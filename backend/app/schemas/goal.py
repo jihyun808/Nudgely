@@ -15,6 +15,8 @@ PROMPT_MAX = 500
 #: 장기 노트. 매 턴 실리므로 프롬프트와 같은 선에서 막는다
 MEMORY_MAX = 500
 PERSONAS = ("teacher", "instructor", "friend")
+#: 목표 색 가짓수 (docs/design.md 1.2 브랜드컬러 8색). 색 번호는 1부터
+GOAL_COLOR_COUNT = 8
 
 
 class Progress(CamelModel):
@@ -30,6 +32,8 @@ class GoalOut(CamelModel):
     name: str
     title: str | None = None
     image_url: str | None = None
+    #: 목표 색 번호 1~8
+    color: int = 1
 
     last_message: str
     last_message_at: UtcDatetime
@@ -63,6 +67,7 @@ class UpdateGoalIn(CamelModel):
     prompt: str | None = Field(default=None, max_length=PROMPT_MAX)
     memory: str | None = Field(default=None, max_length=MEMORY_MAX)
     persona: str | None = None
+    color: int | None = Field(default=None, ge=1, le=GOAL_COLOR_COUNT)
     due_date: date | None = None
     # 사용자가 직접 고치는 진도. AI 가 set_progress 로 잘못 세웠을 때 바로잡는 길이다.
     # null 을 보내면 '진도 없음' 으로 되돌린다.

@@ -24,6 +24,12 @@ export interface Goal {
   /** 대표 이미지. 없으면 이름 첫 글자 아바타로 대체된다 */
   imageUrl?: string;
   /**
+   * 목표 색 번호 1~8. 꽃잎·점·아바타 테두리에 쓴다.
+   * 실제 색은 토큰 var(--color-goal-{color}) 이 갖는다 (docs/design.md 1.2).
+   * 서버가 만든 순서대로 붙이고, 목표 설정에서 바꿀 수 있다
+   */
+  color: number;
+  /**
    * 목표 이름. 예: 'UI/UX 디자인 강의 완주'.
    * 홈의 목표 카드 제목 · 기록의 투두 카드 제목 · 채팅 상세 헤더의 부제가 모두 이 값을 공유한다.
    * TODO: 개설 시 사용자가 적은 값으로 시작하고, 이후 AI가 대화를 통해 다듬어 갱신한다
@@ -72,7 +78,6 @@ export interface GoalDetail extends Goal {
   isHidden?: boolean;
 }
 
-/** 목표 수정 입력값. 바뀐 항목만 보낸다 */
 /** 분량 진도 ({current, total, unit}) */
 export interface GoalProgressAmount {
   current: number;
@@ -81,9 +86,12 @@ export interface GoalProgressAmount {
   unit: string;
 }
 
+/** 목표 수정 입력값. 바뀐 항목만 보낸다 */
 export interface UpdateGoalInput {
   name?: string;
   persona?: GoalPersona;
+  /** 목표 색 번호 1~8 */
+  color?: number;
   title?: string;
   imageUrl?: string;
   prompt?: string;

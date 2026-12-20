@@ -60,6 +60,7 @@ from app.services.goal_service import (
     build_goal_detail,
     build_goal_out,
     get_owned_goal,
+    next_goal_color,
     routine_applies_today,
     routines_of,
     set_progress,
@@ -149,6 +150,7 @@ async def create_goal(
         prompt=prompt.strip() or None,
         persona=persona,
         image_url=image_url,
+        color=await next_goal_color(db, user.id),
     )
     db.add(goal)
     await db.commit()
@@ -238,6 +240,8 @@ async def update_goal(
     # is not None 으로 보면 지울 수가 없어 설정 화면의 '선택 안 함' 이 먹지 않는다.
     if "persona" in body.model_fields_set:
         goal.persona = body.persona
+    if body.color is not None:
+        goal.color = body.color
     if "due_date" in body.model_fields_set:
         goal.due_date = body.due_date
     if "progress" in body.model_fields_set:

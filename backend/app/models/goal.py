@@ -6,7 +6,7 @@
 
 from datetime import UTC, date, datetime
 
-from sqlalchemy import JSON, Boolean, Date, ForeignKey, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, Date, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.db import Base, UtcDateTime
@@ -29,6 +29,9 @@ class Goal(Base):
     name: Mapped[str] = mapped_column(String, nullable=False)
     title: Mapped[str | None] = mapped_column(String, nullable=True)
     image_url: Mapped[str | None] = mapped_column(String, nullable=True)
+    # 목표 색 번호 1~8. 꽃잎·점·아바타 테두리에 쓴다. 실제 색은 프론트 토큰(--color-goal-n)이
+    # 갖고, 서버는 번호만 둔다. 만들 때 순서대로 붙고(goal_service.next_goal_color) 사용자가 바꾼다
+    color: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
 
     # 사용자 커스텀 프롬프트(주입 방어 위해 시스템 프롬프트와 분리해 사용)
     prompt: Mapped[str | None] = mapped_column(Text, nullable=True)
