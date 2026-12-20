@@ -50,8 +50,8 @@ export default function HorizontalCarousel<T>({
       <div
         ref={trackRef}
         onScroll={hasMultiple ? handleScroll : undefined}
-        // -mx-6 px-6: 화면 좌우 여백을 넘어 스크롤되게 하면서 첫 카드는 여백에 맞춘다
-        className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-6 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        // -mx-5 px-5: 화면 좌우 여백을 넘어 스크롤되게 하면서 첫 카드는 여백에 맞춘다
+        className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item) => (
           <div

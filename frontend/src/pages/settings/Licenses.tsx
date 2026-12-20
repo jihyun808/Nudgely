@@ -36,11 +36,11 @@ export default function Licenses() {
   const { data: packages, isLoading, hasError, reload } = useCachedQuery('oss', load, EMPTY);
 
   return (
-    <div className="mx-auto min-h-dvh max-w-md bg-background px-6 pt-safe pb-10">
+    <div className="mx-auto min-h-dvh max-w-md bg-background px-5 pt-safe pb-10">
       <DetailHeader
         title="오픈소스 라이선스"
         subtitle={packages.length > 0 ? `${packages.length}개 패키지` : undefined}
-        className="-mx-6 px-6"
+        className="-mx-5 px-5"
       />
 
       {isLoading ? (

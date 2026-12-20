@@ -6,7 +6,7 @@
  */
 export default function ChatListItemSkeleton() {
   return (
-    <div className="flex animate-pulse items-center gap-3 px-6 py-3.5">
+    <div className="flex animate-pulse items-center gap-3 px-5 py-3.5">
       <div className="h-12 w-12 shrink-0 rounded-full bg-muted-foreground/15" />
       <div className="flex-1 space-y-2">
         <div className="h-4 w-24 rounded bg-muted-foreground/15" />

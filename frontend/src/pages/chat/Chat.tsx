@@ -114,10 +114,10 @@ export default function Chat() {
         />
       </div>
 
-      {/* 목록: Layout의 좌우 여백을 -mx-6로 상쇄해 구분선을 화면 끝까지 잇는다 */}
+      {/* 목록: Layout의 좌우 여백을 -mx-5로 상쇄해 구분선을 화면 끝까지 잇는다 */}
       {isLoading ? (
         <div
-          className="-mx-6 mt-4 divide-y divide-border border-t border-border"
+          className="-mx-5 mt-4 divide-y divide-border border-t border-border"
           aria-busy="true"
           aria-label="채팅 목록을 불러오는 중"
         >
@@ -128,7 +128,7 @@ export default function Chat() {
       ) : hasError ? (
         <ErrorRetry message="채팅 목록을 불러오지 못했어요" onRetry={reload} />
       ) : visibleGoals.length > 0 ? (
-        <ul className="-mx-6 mt-4 divide-y divide-border border-t border-border">
+        <ul className="-mx-5 mt-4 divide-y divide-border border-t border-border">
           {visibleGoals.map((goal) => (
             <li key={goal.id}>
               <ChatListItem goal={goal} onClick={handleOpenGoal} />

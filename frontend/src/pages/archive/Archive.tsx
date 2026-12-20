@@ -76,11 +76,11 @@ export default function Archive() {
   }, [goalId, reloadKey]);
 
   return (
-    <div className="mx-auto min-h-dvh max-w-md bg-background px-6 pt-safe pb-10">
+    <div className="mx-auto min-h-dvh max-w-md bg-background px-5 pt-safe pb-10">
       <DetailHeader
         title="모아보기"
         subtitle={goal ? `${goal.name}와의 학습 기록` : undefined}
-        className="-mx-6 px-6"
+        className="-mx-5 px-5"
         action={
           <button
             type="button"

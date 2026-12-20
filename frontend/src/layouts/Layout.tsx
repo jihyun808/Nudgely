@@ -10,7 +10,7 @@ import BottomNav from '@/layouts/BottomNav';
 export default function Layout() {
   return (
     <div className="min-h-screen bg-background">
-      <main className="mx-auto max-w-md px-6 pt-safe pb-[calc(env(safe-area-inset-bottom)+5rem)]">
+      <main className="mx-auto max-w-md px-5 pt-safe pb-[calc(env(safe-area-inset-bottom)+5rem)]">
         <Outlet />
       </main>
       <BottomNav />

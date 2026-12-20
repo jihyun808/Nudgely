@@ -21,7 +21,7 @@ export default function Landing() {
       <div className="h-40 shrink-0" aria-hidden />
 
       {/* 그 아래로 이어지는 둥근 흰색 시트 */}
-      <div className="flex-1 rounded-t-[2rem] bg-background px-6 pt-14 pb-10">
+      <div className="flex-1 rounded-t-[2rem] bg-background px-5 pt-14 pb-10">
         <div className="text-center">
           {/* 흰 바탕에는 그라데이션 로고를 쓴다(민트 단색은 대비가 약하다) */}
           <img src={logo} alt="Nudgely" className="mx-auto mb-8 h-12 w-auto" />
