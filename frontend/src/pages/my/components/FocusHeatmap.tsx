@@ -1,18 +1,18 @@
 // pages/my/components/FocusHeatmap.tsx
 import { useEffect, useMemo, useRef } from 'react';
+import SectionTitle from '@/components/SectionTitle';
+import { cn } from '@/lib/utils';
 import { formatDateKey } from '@/utils/date';
 
 /**
- * 집중량 5단계 색.
- *
- * 기록이 없는 날은 이 5단계에 들어가지 않고 아예 칠하지 않는다(투명).
- * 짧게라도 집중한 날과 안 한 날이 한눈에 갈리도록 한 것이다.
+ * 집중량 5단계 색 (디자인 08: 연한 민트 → Primary).
+ * 기록이 없는 날은 이 5단계에 들어가지 않고 Gray 3 빈 칸으로 둔다.
  */
 const LEVEL_COLORS = [
-  'bg-muted-foreground/10',
-  'bg-primary/20',
-  'bg-primary/40',
-  'bg-primary/65',
+  'bg-tint-30',
+  'bg-primary/35',
+  'bg-primary/55',
+  'bg-primary/80',
   'bg-primary',
 ] as const;
 
@@ -40,10 +40,9 @@ interface FocusHeatmapProps {
 }
 
 /**
- * 집중 히트맵(잔디).
+ * 집중 잔디 (디자인 08).
  * 가입일부터 오늘까지를 세로 7칸(월~일) × 가로 주 단위로 그린다.
  * 왼쪽이 오래된 날, 오른쪽 끝이 오늘이며, 쓸수록 오른쪽으로 늘어난다.
- * 위에는 달이 바뀌는 주에 월 표시를, 오른쪽 아래에는 색 기준표를 둔다.
  */
 export default function FocusHeatmap({ joinedAt, secondsByDate }: FocusHeatmapProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -77,58 +76,32 @@ export default function FocusHeatmap({ joinedAt, secondsByDate }: FocusHeatmapPr
   }, [weeks.length]);
 
   return (
-    <div className="rounded-2xl border border-border bg-background p-4">
-      <div
-        ref={scrollRef}
-        aria-label="가입일부터 오늘까지의 집중 기록"
-        className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        <div className="w-max">
-          {/* 월 표시: 달이 바뀌는 주 위에만 붙인다 */}
-          <div aria-hidden className="mb-1 flex gap-1">
-            {weeks.map(({ columnStart }, index) => {
-              const previousMonth = weeks[index - 1]?.columnStart.getMonth();
-              const isNewMonth = index === 0 || columnStart.getMonth() !== previousMonth;
-              return (
-                <div key={columnStart.toISOString()} className="relative h-3.5 w-4">
-                  {isNewMonth && (
-                    <span className="absolute top-0 left-0 text-[10px] leading-none whitespace-nowrap text-muted-foreground">
-                      {columnStart.getMonth() + 1}월
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="flex gap-1">
+    <section>
+      <SectionTitle title="집중 잔디" aside="가입일부터" />
+      <div className="rounded-card border border-line bg-background p-5">
+        <div
+          ref={scrollRef}
+          aria-label="가입일부터 오늘까지의 집중 기록"
+          className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <div className="flex w-max gap-1">
             {weeks.map(({ columnStart, days }) => (
               <div key={columnStart.toISOString()} className="flex flex-col gap-1">
-                {days.map((level, dayIndex) =>
-                  // 기간 밖(null)과 기록 없는 날(0) 모두 빈 자리로 둔다
-                  level === null || level === 0 ? (
-                    <span key={dayIndex} className="h-4 w-4" />
-                  ) : (
-                    <span
-                      key={dayIndex}
-                      className={`h-4 w-4 rounded-[2px] ${LEVEL_COLORS[level - 1]}`}
-                    />
-                  ),
-                )}
+                {days.map((level, dayIndex) => (
+                  <span
+                    key={dayIndex}
+                    className={cn(
+                      'h-4 w-4 rounded-[4px]',
+                      // 기간 밖(null)과 기록 없는 날(0)은 빈 칸
+                      level === null || level === 0 ? 'bg-gray-3' : LEVEL_COLORS[level - 1],
+                    )}
+                  />
+                ))}
               </div>
             ))}
           </div>
         </div>
       </div>
-
-      {/* 색 기준표 */}
-      <div className="mt-3 flex items-center justify-end gap-1 text-[10px] text-muted-foreground">
-        <span>Less</span>
-        {LEVEL_COLORS.map((color) => (
-          <span key={color} className={`h-3 w-3 rounded-[2px] ${color}`} />
-        ))}
-        <span>More</span>
-      </div>
-    </div>
+    </section>
   );
 }

@@ -2,27 +2,26 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchDailyFocus, fetchFocusSummary, fetchVerifiedFocus } from '@/api/focus';
-import { fetchCompletedGoals } from '@/api/goal';
 import { fetchMyProfile, updateMyProfile } from '@/api/user';
 import Skeleton from '@/components/Skeleton';
 import ErrorRetry from '@/components/ErrorRetry';
-import GearIcon from '@/components/GearIcon';
+import IconButton from '@/components/IconButton';
 import PageHeader from '@/components/PageHeader';
-import CompletedGoalList from '@/pages/my/components/CompletedGoalList';
+import StatGrid from '@/components/StatGrid';
+import { Button } from '@/components/ui/button';
 import FocusHeatmap from '@/pages/my/components/FocusHeatmap';
 import ProfileEditModal from '@/pages/my/components/ProfileEditModal';
-import StatCards from '@/pages/my/components/StatCards';
 import WeeklyFocusCard from '@/pages/my/components/WeeklyFocusCard';
 import { useCachedQuery } from '@/lib/useCachedQuery';
 import { useAuthStore } from '@/stores/authStore';
 import { showToast } from '@/stores/toastStore';
-import type { Goal } from '@/types/goal';
 import type { UpdateProfileInput } from '@/types/user';
+import peanut from '@/assets/peanut.png';
 import { formatDateKey } from '@/utils/date';
 
 /**
- * 마이페이지.
- * 헤더(+설정) / 프로필 / 요약 카드 3개 / 이번 주 집중 / 집중 히트맵.
+ * 마이 (디자인 08).
+ * 헤더(+설정) / 프로필 / 통계 세 칸 / 주간 집중 / 집중 잔디.
  */
 interface FocusRecord {
   /** 가입일부터 오늘까지의 날짜별 집중 시간(초). 요약 카드와 히트맵이 함께 쓴다 */
@@ -31,6 +30,12 @@ interface FocusRecord {
   streakDays: number;
   /** 카메라로 인증된 집중 횟수 */
   verifiedCount: number;
+}
+
+/** 누적 집중: 1시간 미만은 '40분', 넘으면 소수 한 자리 시간 '5.5시간' (디자인 08) */
+function formatTotalFocus(totalSeconds: number) {
+  const minutes = Math.floor(totalSeconds / 60);
+  return minutes < 60 ? `${minutes}분` : `${Number((minutes / 60).toFixed(1))}시간`;
 }
 
 /** 아직 못 받았을 때. 잔디는 빈 칸으로, 연속일은 0으로 그린다 */
@@ -46,10 +51,6 @@ export default function My() {
   const [hasError, setHasError] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [isEditOpen, setIsEditOpen] = useState(false);
-
-  /** 완주한 목표. 없으면 화면에 섹션 자체가 생기지 않는다 */
-  const loadCompleted = useCallback(() => fetchCompletedGoals(), []);
-  const { data: completedGoals } = useCachedQuery<Goal[]>('my:completed', loadCompleted, []);
 
   const joinedAt = profile?.createdAt;
 
@@ -100,77 +101,84 @@ export default function My() {
     showToast('프로필을 저장했어요', { variant: 'success' });
   };
 
+  const joinedLabel = joinedAt
+    ? `${new Date(joinedAt).getMonth() + 1}월 ${new Date(joinedAt).getDate()}일부터 함께하는 중`
+    : undefined;
+
   return (
     <div>
       <PageHeader
-        title="마이페이지"
+        title="마이"
         action={
-          <button
-            type="button"
-            onClick={() => navigate('/settings')}
-            aria-label="설정"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors active:bg-muted-foreground/10"
-          >
-            <GearIcon />
-          </button>
+          <IconButton label="설정" onClick={() => navigate('/settings')}>
+            {/* 설정 슬라이더 아이콘 (디자인 08) */}
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.9}
+              strokeLinecap="round"
+              className="h-6 w-6"
+            >
+              <path d="M4 8h9M17 8h3M4 16h3M11 16h9" />
+              <circle cx="15" cy="8" r="2" />
+              <circle cx="9" cy="16" r="2" />
+            </svg>
+          </IconButton>
         }
       />
 
       {isLoading ? (
         <div className="mt-6 space-y-4">
-          <Skeleton className="h-20" />
-          <Skeleton className="h-20" />
+          <Skeleton className="h-16" />
+          <Skeleton className="h-28" />
         </div>
       ) : hasError || !profile ? (
         <ErrorRetry message="프로필을 불러오지 못했어요" onRetry={handleRetry} />
       ) : (
         <>
-          {/* 프로필 */}
+          {/* 프로필: 사진(없으면 땅콩 캐릭터) · 닉네임 · 함께한 날 · 편집 */}
           <section className="mt-6 flex items-center gap-4">
-            {profile.imageUrl ? (
-              <img
-                src={profile.imageUrl}
-                alt=""
-                className="h-20 w-20 shrink-0 rounded-full object-cover"
-              />
-            ) : (
-              <span
-                aria-hidden
-                className="h-20 w-20 shrink-0 rounded-full bg-muted-foreground/15"
-              />
-            )}
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-2">
+              {profile.imageUrl ? (
+                <img src={profile.imageUrl} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <img src={peanut} alt="" className="h-12 w-12" />
+              )}
+            </span>
 
-            <div className="min-w-0">
-              <p className="truncate text-xl font-bold">{profile.nickname}</p>
-              <button
-                type="button"
-                onClick={() => setIsEditOpen(true)}
-                className="mt-2 rounded-md bg-primary/10 px-2.5 py-1 text-xs font-semibold text-foreground transition-colors active:bg-primary/20"
-              >
-                프로필 편집
-              </button>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-title font-bold">{profile.nickname}</p>
+              {joinedLabel && (
+                <p className="mt-0.5 truncate text-body text-muted-foreground">{joinedLabel}</p>
+              )}
             </div>
+
+            <Button variant="secondary" size="sm" onClick={() => setIsEditOpen(true)}>
+              프로필 편집
+            </Button>
           </section>
 
-          <hr className="mt-7 border-border" />
-
-          <div className="mt-5">
-            <StatCards
-              streakDays={streakDays}
-              totalFocusedSeconds={Object.values(secondsByDate).reduce((a, b) => a + b, 0)}
-              verifiedCount={verifiedCount}
+          <div className="mt-6">
+            <StatGrid
+              stats={[
+                { label: '연속 달성', value: `${streakDays}일` },
+                {
+                  label: '누적 집중',
+                  value: formatTotalFocus(Object.values(secondsByDate).reduce((a, b) => a + b, 0)),
+                },
+                { label: '인증 완료', value: `${verifiedCount}회` },
+              ]}
             />
           </div>
 
-          <div className="mt-4">
+          <div className="mt-8">
             <WeeklyFocusCard />
           </div>
 
-          <div className="mt-4">
+          <div className="mt-8">
             <FocusHeatmap joinedAt={profile.createdAt} secondsByDate={secondsByDate} />
           </div>
-
-          <CompletedGoalList goals={completedGoals} />
         </>
       )}
 

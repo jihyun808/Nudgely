@@ -1,37 +1,38 @@
 // pages/my/components/WeeklyFocusCard.tsx
 import { useEffect, useState } from 'react';
 import { fetchWeeklyFocus } from '@/api/focus';
-import { cn } from '@/lib/utils';
-import StepperButton from '@/components/StepperButton';
+import SectionTitle from '@/components/SectionTitle';
 import WeeklyFocusChart from '@/pages/my/components/WeeklyFocusChart';
 import { getWeekdayIndex, getWeekStart } from '@/utils/date';
+import { formatMinutes } from '@/utils/time';
 
-const WEEKDAYS = ['월', '화', '수', '목', '금', '토', '일'] as const;
-/** 'M월 N주차' (1일이 속한 주를 1주차로 센다) */
-function getWeekLabel(weekStart: Date) {
-  const firstDay = new Date(weekStart.getFullYear(), weekStart.getMonth(), 1);
-  const weekIndex = Math.ceil((weekStart.getDate() + firstDay.getDay()) / 7);
-  return `${weekStart.getMonth() + 1}월 ${weekIndex}주차`;
+const DAY = 24 * 60 * 60 * 1000;
+
+/** 이번 주 월~일 범위. 예: '10.26 ~ 11.1' */
+function formatWeekRange(weekStart: Date) {
+  const weekEnd = new Date(weekStart.getTime() + 6 * DAY);
+  const md = (date: Date) => `${date.getMonth() + 1}.${date.getDate()}`;
+  return `${md(weekStart)} ~ ${md(weekEnd)}`;
 }
 
-/** 1.5 → '1.5h', 2 → '2h' */
-const formatHours = (hours: number) => `${Number(hours.toFixed(1))}h`;
+/** 지난주와 비교한 한마디. 시간 단위로 오는 값을 분으로 바꿔 읽는다 */
+function diffSentence(diffHours: number) {
+  const minutes = Math.round(Math.abs(diffHours) * 60);
+  if (minutes === 0) return '지난주와 같아요';
+  return `지난주보다 ${formatMinutes(minutes)} ${diffHours > 0 ? '늘었어요' : '줄었어요'}`;
+}
 
 /**
- * 주간 집중 카드.
- * 좌우 버튼으로 지난 주를 볼 수 있고, 이번 주보다 미래로는 갈 수 없다.
+ * 주간 집중 (디자인 08).
+ * 섹션 제목 옆에 이번 주 날짜 범위, 카드에 '이번 주 n시간 m분 · 지난주보다 …' 과 요일 막대.
  */
 export default function WeeklyFocusCard() {
-  /** 0이면 이번 주, -1이면 지난 주 */
-  const [weekOffset, setWeekOffset] = useState(0);
-  /** 과거로 이동했는지 (전환 애니메이션 방향) */
-  const [isMovingBack, setIsMovingBack] = useState(true);
   const [hours, setHours] = useState<number[]>([]);
   const [diffFromLastWeek, setDiffFromLastWeek] = useState(0);
 
   useEffect(() => {
     let isStale = false;
-    fetchWeeklyFocus(weekOffset)
+    fetchWeeklyFocus(0)
       .then((data) => {
         if (isStale) return;
         setHours(data.hours);
@@ -43,81 +44,23 @@ export default function WeeklyFocusCard() {
     return () => {
       isStale = true;
     };
-  }, [weekOffset]);
+  }, []);
 
-  const moveWeek = (offset: number) => {
-    setIsMovingBack(offset < 0);
-    setWeekOffset((prev) => Math.min(prev + offset, 0));
-  };
-
-  const isThisWeek = weekOffset === 0;
-  const total = hours.reduce((sum, value) => sum + value, 0);
-  const maxHours = hours.length > 0 ? Math.max(...hours) : 0;
-  const bestDayIndex = hours.indexOf(maxHours);
+  const totalMinutes = Math.round(hours.reduce((sum, value) => sum + value, 0) * 60);
 
   return (
-    <div className="rounded-2xl border border-border bg-background p-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-sm font-bold">{isThisWeek ? '이번 주 집중' : '주간 집중'}</h3>
-        <div className="flex items-center gap-1">
-          <StepperButton
-            direction="prev"
-            label="이전 주"
-            className="h-7 w-7 bg-transparent"
-            onClick={() => moveWeek(-1)}
-          />
-          <span aria-live="polite" className="text-xs text-muted-foreground">
-            {getWeekLabel(getWeekStart(weekOffset))}
-          </span>
-          <StepperButton
-            direction="next"
-            label="다음 주"
-            disabled={isThisWeek}
-            className="h-7 w-7 bg-transparent"
-            onClick={() => moveWeek(1)}
-          />
+    <section>
+      <SectionTitle title="주간 집중" aside={formatWeekRange(getWeekStart(0))} />
+      <div className="rounded-card border border-line bg-background p-5">
+        <p className="text-body text-muted-foreground">
+          이번 주 <span className="font-bold text-foreground">{formatMinutes(totalMinutes)}</span>
+          {' · '}
+          {diffSentence(diffFromLastWeek)}
+        </p>
+        <div className="mt-5">
+          <WeeklyFocusChart hours={hours} highlightIndex={getWeekdayIndex()} />
         </div>
       </div>
-
-      {/* key를 바꿔 주가 넘어갈 때마다 진입 애니메이션이 실행되게 한다 */}
-      <div key={weekOffset} className={isMovingBack ? 'panel-enter-left' : 'panel-enter-right'}>
-        <div className="mt-4">
-          {/* 강조는 이번 주에만, 오늘 요일에 준다 */}
-          <WeeklyFocusChart
-            hours={hours}
-            highlightIndex={isThisWeek ? getWeekdayIndex() : undefined}
-          />
-        </div>
-
-        <hr className="my-4 border-border" />
-
-        <div className="grid grid-cols-3 text-center">
-          <div>
-            <p className="text-base font-bold">{formatHours(total)}</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              {isThisWeek ? '이번 주 총합' : '주 총합'}
-            </p>
-          </div>
-          <div>
-            <p
-              className={cn(
-                'text-base font-bold',
-                diffFromLastWeek >= 0 ? 'text-[#1E9E5A]' : 'text-[#D9622B]',
-              )}
-            >
-              {diffFromLastWeek >= 0 ? '+' : ''}
-              {formatHours(diffFromLastWeek)}
-            </p>
-            <p className="mt-0.5 text-xs text-muted-foreground">지난 주 대비</p>
-          </div>
-          <div>
-            <p className="text-base font-bold">
-              {maxHours > 0 ? `${WEEKDAYS[bestDayIndex]}요일` : '-'}
-            </p>
-            <p className="mt-0.5 text-xs text-muted-foreground">최고 집중 요일</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }

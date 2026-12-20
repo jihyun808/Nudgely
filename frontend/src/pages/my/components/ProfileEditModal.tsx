@@ -59,7 +59,7 @@ export default function ProfileEditModal({ profile, onClose, onSave }: ProfileEd
         />
 
         {submitError && (
-          <p role="alert" className="mt-4 text-center text-xs text-destructive">
+          <p role="alert" className="mt-4 text-center text-caption text-destructive">
             {submitError}
           </p>
         )}

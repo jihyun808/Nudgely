@@ -19,12 +19,6 @@ export async function fetchHiddenGoals(): Promise<Goal[]> {
   return data;
 }
 
-/** 완주한 목표 목록 (마이페이지) */
-export async function fetchCompletedGoals(): Promise<Goal[]> {
-  const { data } = await api.get<Goal[]>('/goals', { params: { completed: true } });
-  return data;
-}
-
 /** 목표 단건 조회 (채팅 상세 헤더 · 설정 화면) */
 export async function fetchGoal(goalId: string): Promise<GoalDetail> {
   const { data } = await api.get<GoalDetail>(`/goals/${goalId}`);
