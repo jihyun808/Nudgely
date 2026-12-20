@@ -5,12 +5,13 @@ import { fetchGoal } from '@/api/goal';
 import Skeleton from '@/components/Skeleton';
 import DetailHeader from '@/components/DetailHeader';
 import ErrorRetry from '@/components/ErrorRetry';
+import GoalColorLabel from '@/components/GoalColorLabel';
 import GoalSettings from '@/pages/goalSettings/components/GoalSettings';
 import type { GoalDetail } from '@/types/goal';
 
 /**
- * 목표(채팅방) 설정 화면.
- * 모아보기 헤더의 톱니바퀴에서 들어온다.
+ * 목표(채팅방) 설정 화면 (디자인 09).
+ * 채팅방 ⋮ 메뉴와 모아보기 헤더의 톱니바퀴에서 들어온다.
  */
 export default function GoalSettingsPage() {
   const { goalId = '' } = useParams();
@@ -41,7 +42,12 @@ export default function GoalSettingsPage() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-md bg-background px-5 pt-safe pb-10">
-      <DetailHeader title="목표 설정" subtitle={goal?.name} className="-mx-5 px-5" />
+      <DetailHeader
+        title="목표 설정"
+        subtitle={
+          goal && <GoalColorLabel color={goal.color}>{goal.title || goal.name}</GoalColorLabel>
+        }
+      />
 
       {isLoading ? (
         <div className="mt-6 space-y-3">

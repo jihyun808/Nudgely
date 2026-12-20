@@ -1,6 +1,5 @@
 // pages/goalSettings/components/ProgressEditor.tsx
 import { useState } from 'react';
-import { Input } from '@/components/ui/input';
 import type { GoalProgressAmount } from '@/types/goal';
 
 interface ProgressEditorProps {
@@ -9,6 +8,10 @@ interface ProgressEditorProps {
   /** 편집을 마쳤을 때(포커스가 빠질 때) 저장한다 */
   onCommit: (progress: GoalProgressAmount) => void;
 }
+
+/** 글자처럼 보이는 숫자·단위 입력칸 (디자인 09 '0 / 30 회') */
+const INLINE_INPUT =
+  'min-w-0 bg-transparent text-body leading-5 font-bold outline-none placeholder:font-medium placeholder:text-off';
 
 /**
  * 진도 편집 — "3 / 24 소주제".
@@ -43,34 +46,36 @@ export default function ProgressEditor({ progress, onCommit }: ProgressEditorPro
   };
 
   return (
-    <span className="flex items-center gap-1">
-      <Input
+    <span className="flex items-center justify-end gap-1.5">
+      <input
         type="number"
+        inputMode="numeric"
         min={0}
         value={current}
         onChange={(e) => setCurrent(e.target.value)}
         onBlur={commit}
         aria-label="현재 진도"
-        className="h-9 w-14 px-2 text-center"
+        className={`${INLINE_INPUT} w-10 text-right`}
       />
-      <span className="text-sm text-muted-foreground">/</span>
-      <Input
+      <span>/</span>
+      <input
         type="number"
+        inputMode="numeric"
         min={0}
         value={total}
         onChange={(e) => setTotal(e.target.value)}
         onBlur={commit}
         aria-label="전체 분량"
-        className="h-9 w-14 px-2 text-center"
+        className={`${INLINE_INPUT} w-10 text-center`}
       />
-      <Input
+      <input
         value={unit}
         onChange={(e) => setUnit(e.target.value)}
         onBlur={commit}
         placeholder="단위"
         aria-label="진도 단위"
         maxLength={10}
-        className="h-9 w-16 px-2"
+        className={`${INLINE_INPUT} w-10`}
       />
     </span>
   );

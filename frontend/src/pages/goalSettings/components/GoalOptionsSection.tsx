@@ -1,10 +1,8 @@
 // pages/goalSettings/components/GoalOptionsSection.tsx
 import { useEffect, useRef, useState } from 'react';
-import { Input } from '@/components/ui/input';
+import SectionTitle from '@/components/SectionTitle';
 import { Switch } from '@/components/ui/switch';
-import { Textarea } from '@/components/ui/textarea';
-import SettingsRow from '@/pages/settings/components/SettingsRow';
-import SettingsSection from '@/pages/settings/components/SettingsSection';
+import InfoRow from '@/pages/goalSettings/components/InfoRow';
 import ProgressEditor from '@/pages/goalSettings/components/ProgressEditor';
 import { GOAL_LIMITS, type GoalDetail, type GoalProgressAmount } from '@/types/goal';
 
@@ -21,7 +19,20 @@ interface GoalOptionsSectionProps {
 /** 입력을 멈추고 이만큼 지나면 장기 노트를 저장한다 */
 const MEMORY_SAVE_DELAY_MS = 800;
 
-/** 기한 · 진도 · 장기 노트 · 알림 설정 묶음 */
+const DAY = 24 * 60 * 60 * 1000;
+
+/** 'YYYY-MM-DD' → '11월 23일 · D-26' (오늘이면 D-day, 지났으면 D+n) */
+function formatDueDate(dueDate: string) {
+  const [year, month, day] = dueDate.split('-').map(Number);
+  const due = new Date(year, month - 1, day);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diff = Math.round((due.getTime() - today.getTime()) / DAY);
+  const dday = diff === 0 ? 'D-day' : diff > 0 ? `D-${diff}` : `D+${-diff}`;
+  return `${month}월 ${day}일 · ${dday}`;
+}
+
+/** 목표(기한 · 진도 · 알림) 카드와 장기 노트 카드 (디자인 09). 모두 바꾸는 즉시 저장된다 */
 export default function GoalOptionsSection({
   goal,
   dueDate,
@@ -61,63 +72,60 @@ export default function GoalOptionsSection({
 
   return (
     <>
-      <SettingsSection title="목표">
-        <SettingsRow
-          label="기한"
-          control={
-            <Input
+      <section className="mt-8">
+        <SectionTitle title="목표" aside="바꾸면 바로 저장돼요" />
+        <div className="divide-y divide-gray-3 rounded-card border border-line bg-background">
+          {/* 고르는 건 위에 투명하게 덮은 날짜 입력이 맡는다(폰 기본 달력) */}
+          <InfoRow label="기한" hasChevron>
+            <span className="truncate">{dueDate ? formatDueDate(dueDate) : '없음'}</span>
+            <input
               type="date"
+              aria-label="목표 기한"
               value={dueDate}
               onChange={(e) => onChangeDueDate(e.target.value)}
-              aria-label="목표 기한"
-              className="h-9 w-auto"
+              className="absolute inset-0 cursor-pointer opacity-0"
             />
-          }
-        />
-        <SettingsRow
-          label="진도"
-          control={
+          </InfoRow>
+
+          <InfoRow label="진도">
             <ProgressEditor
               // 저장 뒤 서버가 잘라낸 값이 내려오면 입력칸을 새로 그린다
               key={`${progress?.current}-${progress?.total}-${progress?.unit}`}
               progress={progress}
               onCommit={onChangeProgress}
             />
-          }
-        />
-      </SettingsSection>
+          </InfoRow>
+
+          {/* 켜짐 = 알림을 받는다. 서버 값은 '끔' 이라 뒤집어 쓴다.
+          완주한 목표에는 알림·선톡이 오지 않으므로 꺼진 채로 잠근다 */}
+          <InfoRow label="이 목표 알림">
+            <Switch
+              checked={!isCompleted && !isNotificationMuted}
+              disabled={isCompleted}
+              onChange={(isOn) => onToggleMute(!isOn)}
+              aria-label="이 목표 알림"
+            />
+          </InfoRow>
+        </div>
+      </section>
 
       {/* 이 목표에서 지킬 규칙·약속. AI 가 대화하며 쌓고, 여기서 고친다 */}
-      <SettingsSection title="장기 노트">
-        <div className="p-3">
-          <Textarea
+      <section className="mt-8">
+        <SectionTitle title="장기 노트" aside="AI가 대화 중에 채워요" />
+        <div className="rounded-card border border-line bg-background px-5 pt-4 pb-3">
+          <textarea
             value={memory}
             maxLength={GOAL_LIMITS.memory}
             onChange={(e) => setMemory(e.target.value)}
             onBlur={saveMemory}
             aria-label="장기 노트"
-            className="h-28 resize-none"
+            className="h-32 w-full resize-none bg-transparent text-body outline-none"
           />
-          <p className="mt-1 text-right text-xs text-muted-foreground">
-            {memory.length}/{GOAL_LIMITS.memory}
+          <p className="text-right text-caption text-muted-foreground">
+            {memory.length} / {GOAL_LIMITS.memory}
           </p>
         </div>
-      </SettingsSection>
-
-      <SettingsSection title="알림">
-        <SettingsRow
-          label="이 목표 알림 끄기"
-          disabled={isCompleted}
-          control={
-            <Switch
-              checked={isCompleted || Boolean(isNotificationMuted)}
-              disabled={isCompleted}
-              onChange={onToggleMute}
-              aria-label="이 목표 알림 끄기"
-            />
-          }
-        />
-      </SettingsSection>
+      </section>
     </>
   );
 }

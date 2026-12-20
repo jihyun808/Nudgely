@@ -75,21 +75,6 @@ export async function updateGoal(goalId: string, input: UpdateGoalInput): Promis
   return data;
 }
 
-/** 목표 완료 처리. 진도가 100%가 되고 모아보기에 완주 표시가 뜬다 */
-export async function completeGoal(goalId: string): Promise<void> {
-  await api.post(`/goals/${goalId}/complete`);
-}
-
-/** 대화 내용만 삭제. 목표와 기록은 남는다 */
-export async function clearGoalMessages(goalId: string): Promise<void> {
-  await api.delete(`/goals/${goalId}/messages`);
-}
-
-/** 목표 삭제 */
-export async function deleteGoal(goalId: string): Promise<void> {
-  await api.delete(`/goals/${goalId}`);
-}
-
 /** 한 번에 불러오는 메시지 수 */
 export const MESSAGE_PAGE_SIZE = 10;
 
