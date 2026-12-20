@@ -22,6 +22,8 @@ export interface PlannerBlock {
   goalId?: string;
   /** 표에 '제목 · 목표이름'으로 붙여 쓴다. 지워진 목표면 없다 */
   goalName?: string;
+  /** 목표 색 번호 1~8. 칸을 그 목표 색으로 칠한다. 목표 없는 기록이면 없다 */
+  goalColor?: number;
 }
 
 /** 실제 기록을 추가·수정할 때 보내는 값 */

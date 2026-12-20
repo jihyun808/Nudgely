@@ -121,7 +121,7 @@ export default function PlannerBlockDialog({
           </Select>
         </div>
 
-        <span className="pb-2.5 text-sm text-muted-foreground">~</span>
+        <span className="pb-2.5 text-body text-muted-foreground">~</span>
 
         <div className="flex flex-1 flex-col gap-2">
           <Label htmlFor="planner-end">종료</Label>
@@ -140,7 +140,7 @@ export default function PlannerBlockDialog({
         </div>
       </div>
 
-      <p className="mt-3 text-xs text-muted-foreground">
+      <p className="mt-3 text-caption text-muted-foreground">
         {isTimeLocked
           ? '카메라로 인증한 기록은 시간을 바꿀 수 없어요.'
           : `${endMinutes - startMinutes}분 (${Math.floor((endMinutes - startMinutes) / PLANNER_BLOCK_MINUTES)}블록)`}

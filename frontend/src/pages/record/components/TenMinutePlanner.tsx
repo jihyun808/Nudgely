@@ -10,11 +10,12 @@ import { fetchSettings } from '@/api/settings';
 import Skeleton from '@/components/Skeleton';
 import StepperButton from '@/components/StepperButton';
 import { Button } from '@/components/ui/button';
+import PlannerLegend from '@/pages/record/components/PlannerLegend';
 import PlannerBlockDialog from '@/pages/record/components/PlannerBlockDialog';
 import PlannerSummary from '@/pages/record/components/PlannerSummary';
 import PlannerTimeline from '@/pages/record/components/PlannerTimeline';
 import { summarizePlanner } from '@/pages/record/plannerSummary';
-import type { DailyPlanner, PlannerBlock } from '@/types/planner';
+import { PLANNER_BLOCK_MINUTES, type DailyPlanner, type PlannerBlock } from '@/types/planner';
 import type { PlannerSettings } from '@/types/settings';
 import { formatDateKey } from '@/utils/date';
 
@@ -26,8 +27,8 @@ function formatPlannerDate(date: Date) {
 }
 
 /**
- * 텐미닛 플래너.
- * 날짜를 좌우로 넘겨 지난 기록도 볼 수 있고, 표와 요약은 그 날짜 데이터로 다시 그려진다.
+ * 텐미닛 플래너 (디자인 07).
+ * 날짜 / 달성 요약 / 범례 + 기록 추가 / 10분 칸 표. 날짜를 넘겨 지난 기록도 본다.
  * 계획은 AI가 정해 고정이고, 실제 기록은 칸을 눌러 추가·수정·삭제할 수 있다
  * (집중 타이머가 자동으로 남긴 것도 고칠 수 있다 — 켜 두고 딴짓한 날을 바로잡는 길).
  */
@@ -87,22 +88,31 @@ export default function TenMinutePlanner() {
   const now = new Date();
   const maxMinutes = isToday ? now.getHours() * 60 + now.getMinutes() : plannerRange.endHour * 60;
 
+  /** '+ 기록 추가' 를 누르면 지금 시각(지난 날짜면 표 맨 위)부터 적게 한다 */
+  const addDefaultMinute = isToday
+    ? Math.max(
+        plannerRange.startHour * 60,
+        Math.floor(maxMinutes / PLANNER_BLOCK_MINUTES) * PLANNER_BLOCK_MINUTES -
+          PLANNER_BLOCK_MINUTES,
+      )
+    : plannerRange.startHour * 60;
+
   return (
     <div>
-      {/* 날짜 이동 */}
-      <div className="mt-5 flex items-center justify-between">
-        <StepperButton direction="prev" label="이전 날" onClick={() => moveDate(-1)} />
-
-        <h2 aria-live="polite" className="text-lg font-bold">
+      {/* 날짜 + 이동 (디자인 07: 날짜는 왼쪽, 화살표는 오른쪽) */}
+      <div className="mt-6 flex items-center justify-between">
+        <h2 aria-live="polite" className="text-button font-bold">
           {formatPlannerDate(date)}
         </h2>
-
-        <StepperButton
-          direction="next"
-          label="다음 날"
-          disabled={isToday}
-          onClick={() => moveDate(1)}
-        />
+        <div className="flex gap-1">
+          <StepperButton direction="prev" label="이전 날" onClick={() => moveDate(-1)} />
+          <StepperButton
+            direction="next"
+            label="다음 날"
+            disabled={isToday}
+            onClick={() => moveDate(1)}
+          />
+        </div>
       </div>
 
       {/* key를 바꿔 날짜가 넘어갈 때마다 진입 애니메이션이 실행되게 한다 */}
@@ -111,7 +121,7 @@ export default function TenMinutePlanner() {
           <Skeleton className="mt-5 h-64" />
         ) : hasError || !planner || !summary ? (
           <div className="mt-20 flex flex-col items-center gap-3">
-            <p className="text-sm text-muted-foreground">플래너를 불러오지 못했어요</p>
+            <p className="text-body text-muted-foreground">플래너를 불러오지 못했어요</p>
             <Button
               variant="secondary"
               size="sm"
@@ -126,17 +136,40 @@ export default function TenMinutePlanner() {
           </div>
         ) : (
           <>
+            <div className="mt-5 border-b border-gray-3 pb-5">
+              <PlannerSummary {...summary} />
+            </div>
+
+            <div className="mt-4 flex items-center justify-between gap-2">
+              <PlannerLegend />
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => setTarget({ minute: addDefaultMinute })}
+              >
+                <svg
+                  aria-hidden
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.9}
+                  strokeLinecap="round"
+                  className="h-5 w-5"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                기록 추가
+              </Button>
+            </div>
+
             <div className="mt-4">
               <PlannerTimeline
                 planned={planner.planned}
                 actual={planner.actual}
                 startHour={plannerRange.startHour}
                 endHour={plannerRange.endHour}
-                onPressActual={(minute, block) => setTarget({ minute, block })}
+                onPressSlot={(minute, block) => setTarget({ minute, block })}
               />
-            </div>
-            <div className="mt-5">
-              <PlannerSummary {...summary} />
             </div>
           </>
         )}

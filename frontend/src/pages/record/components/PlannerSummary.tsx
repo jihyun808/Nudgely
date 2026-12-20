@@ -1,4 +1,5 @@
 // pages/record/components/PlannerSummary.tsx
+import { cn } from '@/lib/utils';
 
 interface PlannerSummaryProps {
   plannedBlocks: number;
@@ -7,7 +8,11 @@ interface PlannerSummaryProps {
   achievementRate: number;
 }
 
-/** 표에서 계산한 블록 수와 달성률 (10분이 한 블록) */
+/**
+ * 플래너 맨 위 요약 (디자인 07). 10분이 한 블록이다.
+ * '달성 7 / 계획 12 블록' + 큰 퍼센트, 계획 블록 수만큼 나눈 진행 바(달성한 만큼 민트),
+ * 아래에 '오늘의 달성률' 과 '미달성 n'.
+ */
 export default function PlannerSummary({
   plannedBlocks,
   doneBlocks,
@@ -15,38 +20,36 @@ export default function PlannerSummary({
   achievementRate,
 }: PlannerSummaryProps) {
   return (
-    <div className="space-y-3">
-      <div className="grid grid-cols-3 rounded-2xl bg-muted-foreground/5 py-4 text-center">
-        <div>
-          <p className="text-xl font-bold">{plannedBlocks}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">계획 블록</p>
-        </div>
-        <div>
-          <p className="text-xl font-bold text-foreground">{doneBlocks}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">달성 블록</p>
-        </div>
-        <div>
-          <p className="text-xl font-bold text-[#D9622B]">{missedBlocks}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">미달성</p>
-        </div>
+    <div>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-button font-bold">
+          달성 {doneBlocks} / 계획 {plannedBlocks} 블록
+        </p>
+        <p className="text-number font-bold">{achievementRate}%</p>
       </div>
 
-      <div className="rounded-2xl bg-muted-foreground/5 p-4">
-        <p className="text-sm font-semibold">오늘의 달성률</p>
-        <div
-          role="progressbar"
-          aria-valuenow={achievementRate}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label="오늘의 달성률"
-          className="mt-3 h-2 overflow-hidden rounded-full bg-muted-foreground/15"
-        >
-          <div
-            className="h-full rounded-full bg-primary transition-[width] duration-500"
-            style={{ width: `${achievementRate}%` }}
+      <div
+        role="progressbar"
+        aria-valuenow={achievementRate}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="오늘의 달성률"
+        className="mt-3 flex h-2 gap-1"
+      >
+        {/* 계획이 없는 날은 빈 막대 하나 */}
+        {Array.from({ length: Math.max(plannedBlocks, 1) }, (_, i) => (
+          <span
+            key={i}
+            className={cn('flex-1 rounded-full', i < doneBlocks ? 'bg-primary' : 'bg-line')}
           />
-        </div>
-        <p className="mt-2 text-sm font-bold text-foreground">{achievementRate}%</p>
+        ))}
+      </div>
+
+      <div className="mt-3 flex items-baseline justify-between text-caption text-muted-foreground">
+        <span>오늘의 달성률 {achievementRate}%</span>
+        <span>
+          미달성 <span className="text-button font-bold text-foreground">{missedBlocks}</span>
+        </span>
       </div>
     </div>
   );

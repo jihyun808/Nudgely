@@ -37,7 +37,7 @@ export default function TodoItemDialog({
       deleteLabel="이 할 일 삭제"
       onClose={onClose}
     >
-      <p className="mt-1 mb-4 truncate text-xs text-muted-foreground">{goalTitle}</p>
+      <p className="mt-1 mb-4 truncate text-caption text-muted-foreground">{goalTitle}</p>
 
       <InputField
         className="gap-2"
