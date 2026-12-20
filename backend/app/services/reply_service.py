@@ -19,6 +19,7 @@ from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.ai.actions import collect_actions
 from app.ai.attachments import AttachmentContent
 from app.ai.prompts import GoalState
 from app.ai.streaming import ReplyStreamer
@@ -193,20 +194,22 @@ async def _generate(
 
         full = ""
         try:
-            async for text in streamer.stream(
-                persona=persona,
-                user_prompt=user_prompt,
-                goal_title=goal_title,
-                history=history,
-                dispatch=_dispatch,
-                today=today,
-                goal_progress=goal_progress,
-                due_date=due_date,
-                attachment=attachment,
-                state=state,
-            ):
-                full += text
-                await queue.put(("delta", {"text": text}))
+            # 도구가 실제로 바꾼 것(투두 추가 등)을 모아 말풍선 아래 카드로 보여준다
+            with collect_actions() as actions:
+                async for text in streamer.stream(
+                    persona=persona,
+                    user_prompt=user_prompt,
+                    goal_title=goal_title,
+                    history=history,
+                    dispatch=_dispatch,
+                    today=today,
+                    goal_progress=goal_progress,
+                    due_date=due_date,
+                    attachment=attachment,
+                    state=state,
+                ):
+                    full += text
+                    await queue.put(("delta", {"text": text}))
         except Exception as exc:  # noqa: BLE001 - 외부 AI 오류를 error 이벤트로 감싼다
             logger.warning("AI 응답 실패(goal=%s): %s", goal_id, exc)
             await queue.put(("error", {"code": "AI_ERROR", "message": f"AI 응답 실패: {exc}"}))
@@ -226,6 +229,7 @@ async def _generate(
         now = datetime.now(UTC)
         saved: list[Message] = []
         for index, bubble in enumerate(bubbles):
+            is_last = index == len(bubbles) - 1
             saved.append(
                 Message(
                     id=assistant_id if index == 0 else new_id("m"),
@@ -236,9 +240,9 @@ async def _generate(
                     # 1ms 씩 띄워 보낸 순서를 보존한다.
                     created_at=now + timedelta(milliseconds=index),
                     # 마지막 말풍선에 붙인다. 다음 턴에 "위 답에서 실행된 것" 으로 답 전체 뒤에 온다
-                    tool_log="\n".join(tool_log)
-                    if index == len(bubbles) - 1 and tool_log
-                    else None,
+                    tool_log="\n".join(tool_log) if is_last and tool_log else None,
+                    # 카드도 답 전체 아래, 마지막 말풍선 밑에 붙는다
+                    actions=actions if is_last and actions else None,
                 )
             )
         db.add_all(saved)
@@ -258,6 +262,7 @@ async def _generate(
                     "messageId": m.id,
                     "content": m.content,
                     "createdAt": to_utc_iso(m.created_at),
+                    **({"actions": m.actions} if m.actions else {}),
                 }
                 for m in saved
             ],

@@ -80,6 +80,9 @@ class Message(Base):
     # 이 답을 만들며 실제로 실행한 도구와 결과(assistant 마지막 말풍선에만). 화면에는 안 보이고
     # 다음 턴 AI 에게만 넘긴다. 없으면 AI 는 자기가 한 '말' 만 보고 저장됐다고 믿는다.
     tool_log: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # 이 답에서 AI 가 실제로 바꾼 것 [{kind, title, detail}] (마지막 말풍선에만).
+    # tool_log 와 달리 화면용이다: '투두에 넣었어요' 카드로 보여준다(app/ai/actions.py)
+    actions: Mapped[list | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=_now, index=True)
 
     goal: Mapped["Goal"] = relationship(back_populates="messages")

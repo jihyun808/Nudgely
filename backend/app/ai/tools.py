@@ -14,6 +14,14 @@ from datetime import UTC, date, datetime
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.ai.actions import (
+    PLANNER_ADDED,
+    TODO_ADDED,
+    TODO_CHECKED,
+    TODO_UNCHECKED,
+    record_action,
+)
+from app.ai.prompts import plan_line
 from app.ai.tool_schemas import TOOL_SCHEMAS
 from app.core.timezones import day_bounds, local_now, zone_of
 from app.models.goal import Goal
@@ -142,6 +150,7 @@ async def _dispatch(db: AsyncSession, goal: Goal, name: str, arguments: dict) ->
             goal_id=goal.id,
         )
         await db.commit()
+        record_action(TODO_ADDED, "투두에 넣었어요", ", ".join(i.content for i in created))
         made = ", ".join(f"itemId={i.id}({i.content})" for i in created)
         note = f" 이미 있어 건너뛴 것 {skipped}개." if skipped else ""
         return f"{on} 에 투두 {len(created)}개를 추가했다: {made}.{note}"
@@ -171,11 +180,16 @@ async def _dispatch(db: AsyncSession, goal: Goal, name: str, arguments: dict) ->
                 goal_id=goal.id,
             )
         await db.commit()
+        if done:
+            record_action(TODO_CHECKED, "투두를 체크했어요", item.content)
+        else:
+            record_action(TODO_UNCHECKED, "체크를 풀었어요", item.content)
         return "투두 체크 상태를 갱신했다."
 
     if name == "create_planner":
         on = _req_date(arguments, "date")
         blocks = _req_items(arguments, "blocks")
+        lines: list[str] = []
         for b in blocks:
             start = _req_int(
                 b.get("startMinutes"), "blocks[].startMinutes", low=0, high=DAY_MINUTES - 1
@@ -188,17 +202,20 @@ async def _dispatch(db: AsyncSession, goal: Goal, name: str, arguments: dict) ->
                     f"blocks[] 가 자정을 넘는다(시작 {start}분 + {duration}분). "
                     "하루를 넘기려면 날짜별로 나눠서 보내라."
                 )
+            title = _req_text(b.get("title"), "blocks[].title")
             await add_block(
                 db,
                 goal.user_id,
                 on,
-                title=_req_text(b.get("title"), "blocks[].title"),
+                title=title,
                 start_minutes=start,
                 duration_minutes=duration,
                 # 계획은 그 목표의 채팅방에서 세우므로 목표가 분명하다
                 goal_id=goal.id,
             )
+            lines.append(plan_line(start, duration, title))
         await db.commit()
+        record_action(PLANNER_ADDED, "플래너에 넣었어요", ", ".join(lines))
         return f"{on} 플래너 계획 {len(blocks)}개를 세웠다."
 
     if name == "set_milestones":

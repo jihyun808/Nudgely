@@ -85,6 +85,14 @@ class MessageFile(CamelModel):
     url: str | None = None
 
 
+class ChatAction(CamelModel):
+    """AI 가 이 답에서 실제로 바꾼 것 하나. 말풍선 아래 카드로 보인다."""
+
+    kind: str  # todo_added | todo_checked | todo_unchecked | planner_added
+    title: str  # '투두에 넣었어요'
+    detail: str  # '듀오링고 1강, 단어 50개'
+
+
 class MessageOut(CamelModel):
     """채팅 메시지 (types/chat.ts ChatMessage)."""
 
@@ -93,6 +101,7 @@ class MessageOut(CamelModel):
     content: str
     created_at: UtcDatetime
     file: MessageFile | None = None
+    actions: list[ChatAction] | None = None
 
 
 class MessagePage(CamelModel):

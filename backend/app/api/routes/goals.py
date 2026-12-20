@@ -372,6 +372,7 @@ async def list_messages(
             content=m.content,
             created_at=m.created_at,
             file=files.get(m.id),
+            actions=m.actions or None,
         )
         for m in page
     ]
