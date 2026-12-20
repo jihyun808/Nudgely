@@ -1,60 +1,36 @@
 // pages/record/components/TodoFlower.tsx
+import { goalColor } from '@/utils/goalColor';
 
-/**
- * 목표별 꽃잎 색.
- * 앱 팔레트를 파스텔로 낮춘 값이다. 겹치면 곱해져 진해지므로 밝게 시작해야
- * 4장이 겹쳐도 날짜 숫자가 읽힌다.
- */
-const GOAL_COLORS = ['#A8C4F7', '#A6DCC0', '#F5C4A0', '#CDBDF8', '#F7E0A3'] as const;
-
-/** 같은 목표면 항상 같은 색이 나오도록 id로 색을 고정한다 */
-function getGoalColor(goalId: string) {
-  const sum = [...goalId].reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  return GOAL_COLORS[sum % GOAL_COLORS.length];
-}
-
-/** 꽃잎이 놓이는 자리 (좌상 → 우상 → 좌하 → 우하) */
+/** 꽃잎이 놓이는 자리 (좌상 → 우상 → 좌하 → 우하). 칠하는 순서이기도 하다 */
 const PETAL_POSITIONS = ['top-0 left-0', 'top-0 right-0', 'bottom-0 left-0', 'bottom-0 right-0'];
 
-/** 한 칸에 그릴 수 있는 최대 꽃잎 수 */
-const MAX_PETALS = 4;
-
 interface TodoFlowerProps {
-  /** 그날 완료한 항목들이 속한 목표 id (항목 하나가 꽃잎 하나) */
-  doneGoalIds: string[];
+  /** 그날 완료한 항목들의 목표 색 번호 (항목 하나가 꽃잎 하나) */
+  colors: number[];
 }
 
 /**
- * 하루의 완료 표시.
- * 완료한 항목 하나마다 꽃잎이 한 장 피고, 색은 그 항목이 속한 목표를 따른다.
- * 겹친 부분은 `mix-blend-multiply`로 색이 곱해져 더 진해진다.
+ * 하루의 완료 표시 (디자인 06).
+ * 꽃잎 네 장이 늘 있고, 완료한 항목 수만큼 앞에서부터 그 목표 색으로 칠한다.
+ * 나머지는 Empty 회색이라 아무것도 안 한 날도 빈 꽃으로 보인다. 다섯 개 이상 한 날도 네 장까지.
  */
-export default function TodoFlower({ doneGoalIds }: TodoFlowerProps) {
-  // 많이 한 날도 네 장까지만 그린다 (꽉 찬 꽃 = 아주 잘한 날)
-  const petals = doneGoalIds.slice(0, MAX_PETALS);
-  if (petals.length === 0) return null;
-
-  // 하나뿐이면 가운데에 둔다
-  if (petals.length === 1) {
-    return (
-      <span
-        aria-hidden
-        className="petal-pop absolute inset-0 m-auto h-5 w-5 rounded-full"
-        style={{ backgroundColor: getGoalColor(petals[0]) }}
-      />
-    );
-  }
-
+export default function TodoFlower({ colors }: TodoFlowerProps) {
   return (
-    <span aria-hidden className="absolute inset-0">
-      {petals.map((goalId, index) => (
-        <span
-          key={`${goalId}-${index}`}
-          className={`petal-pop absolute h-4.5 w-4.5 rounded-full mix-blend-multiply ${PETAL_POSITIONS[index]}`}
-          // 꽃잎이 차례로 피어나게 살짝씩 늦춘다
-          style={{ backgroundColor: getGoalColor(goalId), animationDelay: `${index * 45}ms` }}
-        />
-      ))}
+    <span aria-hidden className="relative block h-7 w-7">
+      {PETAL_POSITIONS.map((position, index) => {
+        const color = colors[index];
+        return (
+          <span
+            key={position}
+            className={`absolute h-4.5 w-4.5 rounded-full ${position} ${color ? 'petal-pop' : ''}`}
+            style={{
+              backgroundColor: color ? goalColor(color) : 'var(--color-empty)',
+              // 꽃잎이 차례로 피어나게 살짝씩 늦춘다
+              animationDelay: color ? `${index * 45}ms` : undefined,
+            }}
+          />
+        );
+      })}
     </span>
   );
 }

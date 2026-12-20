@@ -20,7 +20,7 @@ const TABS: { value: RecordTab; label: string }[] = [
 ];
 
 /**
- * 기록 탭.
+ * 기록 탭 (디자인 06·07).
  * 캘린더(투두 리스트)와 텐미닛 플래너를 세그먼트 탭으로 오간다.
  * 캘린더에서 고른 날짜와 투두 리스트는 서로 독립이다.
  */
@@ -62,7 +62,7 @@ export default function Record() {
     <div>
       <PageHeader title="기록" />
 
-      <SegmentedTabs items={TABS} value={tab} onChange={handleTabChange} className="mt-4" />
+      <SegmentedTabs items={TABS} value={tab} onChange={handleTabChange} className="mt-6" />
 
       {/* key를 바꿔 탭이 바뀔 때마다 진입 애니메이션이 다시 실행되게 한다 */}
       <div
@@ -72,7 +72,7 @@ export default function Record() {
       >
         {tab === 'calendar' ? (
           <>
-            <div className="mt-5">
+            <div className="mt-6">
               <Calendar
                 selected={selectedDate}
                 onSelect={setSelectedDate}
@@ -82,14 +82,11 @@ export default function Record() {
             </div>
 
             <div className="mt-6">
-              <h2 className="mb-3 text-sm font-bold">
-                {selectedDate.getMonth() + 1}월 {selectedDate.getDate()}일 투두
-              </h2>
               {isLoadingTodos ? (
                 <Skeleton className="h-44" />
               ) : hasTodoError ? (
-                <div className="flex flex-col items-center gap-3 rounded-2xl bg-muted-foreground/5 py-8">
-                  <p className="text-sm text-muted-foreground">투두를 불러오지 못했어요</p>
+                <div className="flex flex-col items-center gap-3 rounded-card border border-line py-8">
+                  <p className="text-body text-muted-foreground">투두를 불러오지 못했어요</p>
                   <Button variant="secondary" size="sm" onClick={reloadTodos}>
                     다시 시도
                   </Button>

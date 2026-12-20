@@ -37,6 +37,8 @@ export interface DailyTodo {
   goalId: string;
   /** 카드 제목으로 쓰는 목표 이름 (Goal.title과 같은 값) */
   goalTitle: string;
+  /** 목표 색 번호 1~8. 카드 제목 앞 점 색 */
+  goalColor: number;
   /** 날짜 (YYYY-MM-DD) */
   date: string;
   items: TodoItem[];
@@ -52,4 +54,6 @@ export interface TodoMark {
    * (같은 목표에서 3개를 완료했다면 같은 id가 세 번 들어간다)
    */
   doneGoalIds: string[];
+  /** doneGoalIds 와 같은 순서의 목표 색 번호. 꽃잎 하나하나의 색이 된다 */
+  doneColors: number[];
 }

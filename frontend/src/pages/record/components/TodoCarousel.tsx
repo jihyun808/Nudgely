@@ -27,13 +27,13 @@ export default function TodoCarousel({
   isToday,
   onCompletionChanged,
 }: TodoCarouselProps) {
-  /** 열려 있는 편집 팝업의 대상. item 이 없으면 추가 모드 */
+  /** 열려 있는 편집 팝업의 대상 (항목을 눌러 연다) */
   const [target, setTarget] = useState<TodoTarget>();
   const { toggleItem, submitItem, deleteItem } = useTodoItems(setTodos, onCompletionChanged);
 
   if (todos.length === 0) {
     return (
-      <p className="rounded-2xl bg-muted-foreground/5 py-10 text-center text-sm text-muted-foreground">
+      <p className="rounded-card border border-line py-10 text-center text-body text-muted-foreground">
         이 날짜에는 할 일이 없어요
       </p>
     );
@@ -47,13 +47,13 @@ export default function TodoCarousel({
       <HorizontalCarousel
         items={todos}
         getKey={(todo) => todo.id}
-        renderItem={(todo) => (
+        renderItem={(todo, index) => (
           <TodoCard
             todo={todo}
+            position={{ index, total: todos.length }}
             isEditable={canEdit(todo)}
             onToggleItem={(item: TodoItem) => void toggleItem(todo, item)}
             onPressItem={(item: TodoItem) => setTarget({ todo, item })}
-            onAddItem={() => setTarget({ todo })}
           />
         )}
       />

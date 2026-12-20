@@ -26,9 +26,9 @@ function isSameDate(a: Date, b: Date) {
 }
 
 /**
- * 월 단위 캘린더.
- * 상단에 'YYYY년 M월'과 이전/다음 달 버튼, 아래에 요일 헤더와 날짜 그리드를 그린다.
- * 그날 완료한 항목만큼 색 원(꽃잎)이 쌓이고, 그 위에 날짜 숫자가 올라간다.
+ * 월 단위 캘린더 (디자인 06).
+ * 왼쪽에 'YYYY년 M월', 오른쪽에 이전/다음 달 버튼, 아래에 요일 헤더와 날짜 그리드를 그린다.
+ * 날짜마다 꽃(완료한 항목만큼 목표 색 꽃잎)이 위에, 숫자가 아래에 놓인다.
  */
 export default function Calendar({ selected, onSelect, marks = [], onMonthChange }: CalendarProps) {
   // 화면에 보여줄 달 (선택 날짜와 별개로 넘겨볼 수 있다)
@@ -60,10 +60,11 @@ export default function Calendar({ selected, onSelect, marks = [], onMonthChange
   }, [visibleMonth]);
 
   /** 날짜로 빠르게 찾기 위한 표 */
-  const marksByDate = useMemo(
-    () => new Map(marks.map((mark) => [mark.date, mark.doneGoalIds])),
+  const colorsByDate = useMemo(
+    () => new Map(marks.map((mark) => [mark.date, mark.doneColors])),
     [marks],
   );
+  const todayKey = formatDateKey(today);
 
   const moveMonth = (offset: number) => {
     setVisibleMonth((prev) => {
@@ -77,15 +78,17 @@ export default function Calendar({ selected, onSelect, marks = [], onMonthChange
     <section>
       {/* 연월 + 이전/다음 달 */}
       <div className="flex items-center justify-between">
-        <StepperButton direction="prev" label="이전 달" onClick={() => moveMonth(-1)} />
-        <h2 aria-live="polite" className="text-lg font-bold">
+        <h2 aria-live="polite" className="text-button font-bold">
           {visibleMonth.getFullYear()}년 {visibleMonth.getMonth() + 1}월
         </h2>
-        <StepperButton direction="next" label="다음 달" onClick={() => moveMonth(1)} />
+        <div className="flex gap-1">
+          <StepperButton direction="prev" label="이전 달" onClick={() => moveMonth(-1)} />
+          <StepperButton direction="next" label="다음 달" onClick={() => moveMonth(1)} />
+        </div>
       </div>
 
       {/* 요일 헤더: 주말도 따로 색을 두지 않는다 (디자인 06) */}
-      <div className="mt-4 grid grid-cols-7 text-center text-xs text-muted-foreground">
+      <div className="mt-4 grid grid-cols-7 text-center text-caption text-muted-foreground">
         {WEEKDAY_HEADERS.map((label) => (
           <span key={label} className="py-1.5">
             {label}
@@ -93,8 +96,8 @@ export default function Calendar({ selected, onSelect, marks = [], onMonthChange
         ))}
       </div>
 
-      {/* 날짜 그리드: 완료 표시(꽃) 위에 날짜가 겹쳐 올라간다 */}
-      <div className="mt-1 grid grid-cols-7 gap-y-1">
+      {/* 날짜 그리드: 꽃 아래에 날짜 */}
+      <div className="mt-2 grid grid-cols-7 gap-y-3">
         {Array.from({ length: leadingBlanks }, (_, i) => (
           <span key={`blank-${i}`} />
         ))}
@@ -106,9 +109,11 @@ export default function Calendar({ selected, onSelect, marks = [], onMonthChange
             <div key={dateKey} className="flex justify-center py-0.5">
               <CalendarDay
                 date={date}
-                doneGoalIds={marksByDate.get(dateKey) ?? []}
+                doneColors={colorsByDate.get(dateKey) ?? []}
                 isSelected={isSameDate(date, selected)}
-                isToday={isSameDate(date, today)}
+                isToday={dateKey === todayKey}
+                // YYYY-MM-DD 문자열은 사전순이 곧 날짜순이다
+                isFuture={dateKey > todayKey}
                 isWiggling={wiggledDate === dateKey}
                 onSelect={() => {
                   onSelect(date);

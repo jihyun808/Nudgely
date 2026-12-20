@@ -4,10 +4,12 @@ import TodoFlower from '@/pages/record/components/TodoFlower';
 
 interface CalendarDayProps {
   date: Date;
-  /** 그날 완료한 항목들이 속한 목표 id (꽃잎이 된다) */
-  doneGoalIds: string[];
+  /** 그날 완료한 항목들의 목표 색 번호 (꽃잎이 된다) */
+  doneColors: number[];
   isSelected: boolean;
   isToday: boolean;
+  /** 오늘보다 뒤인 날. 아직 오지 않아 숫자를 흐리게 둔다 */
+  isFuture: boolean;
   /** 방금 눌러 흔들리는 중인지 */
   isWiggling: boolean;
   onSelect: () => void;
@@ -15,44 +17,41 @@ interface CalendarDayProps {
 }
 
 /**
- * 캘린더의 날짜 한 칸.
- * 완료한 항목만큼 꽃잎이 피고 그 위에 날짜 숫자가 올라간다.
- * 오늘은 회색 원, 선택한 날은 브랜드 링으로 구분한다.
+ * 캘린더의 날짜 한 칸 (디자인 06): 위에 꽃, 아래에 날짜 숫자.
+ * 고른 날(처음엔 오늘)은 숫자를 Ink 원으로 감싸고, 아직 오지 않은 날은 Off 색이다.
  */
 export default function CalendarDay({
   date,
-  doneGoalIds,
+  doneColors,
   isSelected,
   isToday,
+  isFuture,
   isWiggling,
   onSelect,
   onWiggleEnd,
 }: CalendarDayProps) {
-  const hasFlower = doneGoalIds.length > 0;
-
   return (
     <button
       type="button"
       onClick={onSelect}
       onAnimationEnd={onWiggleEnd}
       aria-pressed={isSelected}
-      aria-label={`${date.getMonth() + 1}월 ${date.getDate()}일`}
-      className={cn(
-        'relative flex h-8 w-8 items-center justify-center rounded-full transition-transform',
-        // 오늘은 회색 원, 선택한 날은 얇은 브랜드 테두리로 구분한다
-        // (꽃잎 위에 겹쳐 그려지므로 테두리가 두꺼우면 날짜가 묻힌다)
-        isToday && !isSelected && 'bg-muted-foreground/12',
-        isSelected && 'scale-105 ring-1 ring-primary/90',
-        isWiggling && 'flower-wiggle',
-      )}
+      aria-label={`${date.getMonth() + 1}월 ${date.getDate()}일${isToday ? ' (오늘)' : ''}`}
+      className="flex flex-col items-center gap-1"
     >
-      <TodoFlower doneGoalIds={doneGoalIds} />
+      <span className={cn(isWiggling && 'flower-wiggle')}>
+        <TodoFlower colors={doneColors} />
+      </span>
 
       <span
         className={cn(
-          'relative text-xs text-foreground transition-colors',
-          // 꽃잎 위에서는 굵게 해야 읽힌다
-          (hasFlower || isToday) && 'font-bold',
+          'flex h-7 w-7 items-center justify-center rounded-full text-body transition-colors',
+          isSelected
+            ? 'bg-ink font-bold text-background'
+            : isFuture
+              ? 'text-off'
+              : 'text-foreground',
+          isToday && 'font-bold',
         )}
       >
         {date.getDate()}

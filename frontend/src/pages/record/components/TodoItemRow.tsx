@@ -18,17 +18,20 @@ function CheckIcon() {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={3}
+      strokeWidth={2.6}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-3 w-3 text-primary-foreground"
+      className="h-3.5 w-3.5"
     >
-      <path d="m5 13 4 4L19 7" />
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
     </svg>
   );
 }
 
-/** 투두 카드 안의 항목 한 줄: 체크박스 + 내용 + 태그 */
+/**
+ * 투두 카드 안의 항목 한 줄 (디자인 06, 5.7): 체크 원 + 내용 + 태그.
+ * 체크 전은 Empty 윤곽 원, 체크하면 Ink 로 채운 원 + 흰 ✓.
+ */
 export default function TodoItemRow({
   item,
   isEditable,
@@ -38,16 +41,13 @@ export default function TodoItemRow({
   const { content, isDone, tag } = item;
 
   const checkboxClassName = cn(
-    'flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors',
-    isDone ? 'border-primary bg-primary' : 'border-border bg-background',
+    'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+    isDone ? 'border-ink bg-ink text-background' : 'border-empty bg-background',
   );
-  const contentClassName = cn(
-    'min-w-0 flex-1 truncate text-sm',
-    isDone ? 'text-muted-foreground line-through' : 'text-foreground',
-  );
+  const contentClassName = 'min-w-0 flex-1 truncate text-body text-foreground';
 
   return (
-    <li className="flex items-center gap-2.5 border-b border-border py-2.5 last:border-b-0">
+    <li className="flex items-center gap-3 border-b border-gray-3 py-3.5 last:border-b-0">
       {isEditable ? (
         <button
           type="button"
@@ -84,7 +84,7 @@ export default function TodoItemRow({
       )}
 
       {tag && (
-        <span className="shrink-0 rounded-md bg-primary/10 px-2 py-0.5 text-xs text-foreground">
+        <span className="shrink-0 rounded-full bg-gray-2 px-3 py-1 text-tag font-bold text-muted-foreground">
           {tag}
         </span>
       )}
