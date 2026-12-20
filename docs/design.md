@@ -117,7 +117,22 @@
 
 코드: 12 → `rounded-xl`, 20 → `rounded-card`, 999 → `rounded-full`.
 
-공통 컴포넌트: `Button`(primary · secondary · destructive · outline · kakao, 크기 lg=56), `IconButton`(44 원), `Switch`, `SegmentedTabs`, `PageHeader`, `DetailHeader`, `Modal`, `Input` · `Textarea` · `Select`, `FieldLabel`, `StepperButton`. 화면에서 같은 모양을 새로 만들지 말고 이걸 쓴다.
+공통 컴포넌트 (화면에서 같은 모양을 새로 만들지 말고 이걸 쓴다):
+
+| 컴포넌트 | 쓰임 |
+|---|---|
+| `Button` | primary · secondary · destructive · outline · kakao, 크기 lg=56 |
+| `IconButton` | 44 원형 아이콘 버튼 |
+| `ActionGlyph` | 메인 버튼 글자 왼쪽 ▶ ⏸ ■ 원 |
+| `FixedBottomAction` | 탭바 위(또는 화면 맨 아래) 고정 버튼 자리 |
+| `SectionTitle` | 섹션 제목 + 오른쪽 보조 문구 |
+| `StatGrid` | 구분선 세 칸 통계 카드 |
+| `GoalColorDot` · `GoalColorLabel` · `GoalThumb` | 목표 색 점 · '● 목표 이름' · 목표 사진 칸 |
+| `ChatAvatar` | 목표 색 테두리 아바타 |
+| `GoalColorPickerModal` | 목표 색 8색 고르기 |
+| `MoreMenu` | ⋮ 메뉴 |
+| `icons` | CheckIcon · PlusIcon · ChevronLeftIcon · ChevronRightIcon |
+| `Switch` · `SegmentedTabs` · `PageHeader` · `DetailHeader` · `Modal` · `Input` · `Textarea` · `Select` · `FieldLabel` · `StepperButton` | 이름 그대로 |
 
 ### 3.3 화면 뼈대 (높이)
 
@@ -263,7 +278,12 @@
 
 ---
 
-## 8. 시안에 없는 것
+## 8. 시안에 없는 것 · 예외
 
 - 다크 모드: 시안에 없다. 정하기 전까지 라이트만 맞춘다.
 - 로그인·회원가입, 알림 목록, 설정, 모아보기 화면: 시안에 없다. 위 토큰과 컴포넌트로 맞춘다.
+- 원칙: 시안에 없는 요소는 기능이 있어도 넣지 않는다. 로딩·오류·빈 목록·전송 중 같은 '상태' 표시만 토큰으로 맞춰 둔다.
+- 예외 (정해서 남긴 것):
+  - 집중 다이얼 · 카메라 타이머 숫자는 40px (링 안을 채우는 크기, 글자 크기 여섯 가지 밖)
+  - 목표 설정 맨 아래 '목표 관리' 카드(완료 · 숨기기 · 대화 삭제 · 삭제): 기능이 사라지지 않도록 위 카드와 같은 모양으로 둔다
+  - 설정 · 히스토리 · 라이선스 · 모아보기 · 로그인 화면: 시안이 없어 토큰과 공통 컴포넌트로만 맞춘다
