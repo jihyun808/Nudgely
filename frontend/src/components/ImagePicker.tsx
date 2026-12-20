@@ -1,5 +1,6 @@
 // components/ImagePicker.tsx
 import { useRef, useState } from 'react';
+import { cn } from '@/lib/utils';
 import { showToast } from '@/stores/toastStore';
 import { validateImageFile } from '@/utils/image';
 
@@ -9,13 +10,15 @@ interface ImagePickerProps {
   onChange: (imageUrl?: string) => void;
   /** 스크린리더용 버튼 설명 */
   label: string;
+  /** 있으면 원 오른쪽에 이 글을 두는 가로 배치 (디자인 10 '사진 (선택)') */
+  caption?: string;
 }
 
 /**
  * 원형 이미지 선택기 (채팅방 사진, 프로필 사진에서 함께 쓴다).
  * 고른 파일은 용량·형식·실제 바이트까지 검사한 뒤 미리보기로 보여준다.
  */
-export default function ImagePicker({ imageUrl, onChange, label }: ImagePickerProps) {
+export default function ImagePicker({ imageUrl, onChange, label, caption }: ImagePickerProps) {
   const [error, setError] = useState<string>();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -42,21 +45,37 @@ export default function ImagePicker({ imageUrl, onChange, label }: ImagePickerPr
   };
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      <button
-        type="button"
-        onClick={() => fileInputRef.current?.click()}
-        aria-label={label}
-        className="h-20 w-20 overflow-hidden rounded-full border border-input bg-muted-foreground/5"
-      >
-        {imageUrl ? (
-          <img src={imageUrl} alt="" className="h-full w-full object-cover" />
-        ) : (
-          <span className="flex h-full w-full items-center justify-center text-2xl text-muted-foreground">
-            +
-          </span>
-        )}
-      </button>
+    <div className={caption ? 'flex flex-col gap-2' : 'flex flex-col items-center gap-2'}>
+      <div className="flex items-center gap-4">
+        <button
+          type="button"
+          onClick={() => fileInputRef.current?.click()}
+          aria-label={label}
+          className={cn(
+            'shrink-0 overflow-hidden rounded-full bg-gray-2',
+            caption ? 'h-14 w-14' : 'h-20 w-20',
+          )}
+        >
+          {imageUrl ? (
+            <img src={imageUrl} alt="" className="h-full w-full object-cover" />
+          ) : (
+            <span className="flex h-full w-full items-center justify-center text-muted-foreground">
+              <svg
+                aria-hidden
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.9}
+                strokeLinecap="round"
+                className="h-6 w-6"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </span>
+          )}
+        </button>
+        {caption && <span className="text-body text-muted-foreground">{caption}</span>}
+      </div>
 
       <input
         ref={fileInputRef}
@@ -67,7 +86,7 @@ export default function ImagePicker({ imageUrl, onChange, label }: ImagePickerPr
       />
 
       {error && (
-        <p role="alert" className="text-center text-xs text-destructive">
+        <p role="alert" className="text-caption text-destructive">
           {error}
         </p>
       )}

@@ -5,9 +5,8 @@ import ImagePicker from '@/components/ImagePicker';
 import InputField from '@/components/InputField';
 import Modal from '@/components/Modal';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { cn } from '@/lib/utils';
 import { GOAL_LIMITS, GOAL_PERSONAS, type CreateGoalInput, type GoalPersona } from '@/types/goal';
 
 interface CreateGoalModalProps {
@@ -16,7 +15,7 @@ interface CreateGoalModalProps {
 }
 
 /**
- * 목표(=채팅방) 개설 팝업.
+ * 목표(=채팅방) 개설 팝업 (디자인 10).
  * 채팅 탭의 + 버튼과 홈의 '목표 추가하기'가 같은 팝업을 쓴다.
  * 채팅방 이름(별명) / 사진 / AI 성격 / 목표 이름 / 프롬프트를 받고, 필수값은 채팅방 이름 하나뿐이다.
  */
@@ -54,13 +53,18 @@ export default function CreateGoalModal({ onClose, onCreate }: CreateGoalModalPr
   };
 
   return (
-    <Modal title="새 목표 만들기" onClose={onClose}>
+    <Modal title="목표 개설" onClose={onClose}>
       <form onSubmit={(e) => void handleSubmit(e)}>
-        <div className="mt-4">
-          <ImagePicker imageUrl={imageUrl} onChange={setImageUrl} label="목표 사진 선택" />
+        <div className="mt-5">
+          <ImagePicker
+            imageUrl={imageUrl}
+            onChange={setImageUrl}
+            label="목표 사진 선택"
+            caption="사진 (선택)"
+          />
         </div>
 
-        {/* 목표 이름 (필수) */}
+        {/* 채팅방 이름 (필수) */}
         <InputField
           className="mt-5"
           label="채팅방 이름"
@@ -69,36 +73,52 @@ export default function CreateGoalModal({ onClose, onCreate }: CreateGoalModalPr
           maxLength={GOAL_LIMITS.name}
           value={name}
           onChange={setName}
-          placeholder="예) 스터디 메이트"
+          placeholder="예) 헬스 코치"
           autoFocus
         />
 
-        {/* AI 페르소나 (선택) */}
-        <div className="mt-4 flex flex-col gap-1.5">
-          <Label htmlFor="goal-persona">AI 성격</Label>
-          <Select
-            id="goal-persona"
-            value={persona}
-            onChange={(e) => setPersona(e.target.value as GoalPersona | '')}
+        {/* AI 성격 (선택). 하나만 고르는 칩: 고른 것만 Ink (디자인 10) */}
+        <div className="mt-4">
+          <p id="goal-persona-label" className="text-caption font-medium text-muted-foreground">
+            AI 성격
+          </p>
+          <div
+            role="radiogroup"
+            aria-labelledby="goal-persona-label"
+            className="mt-2 flex flex-wrap gap-2"
           >
-            <option value="">선택 안 함</option>
-            {GOAL_PERSONAS.map(({ value, label }) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </Select>
+            {[{ value: '' as const, label: '선택 안 함' }, ...GOAL_PERSONAS].map(
+              ({ value, label }) => {
+                const isSelected = persona === value;
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => setPersona(value)}
+                    className={cn(
+                      'h-10 rounded-full px-4 text-body font-bold transition-colors',
+                      isSelected ? 'bg-ink text-background' : 'bg-gray-2 text-muted-foreground',
+                    )}
+                  >
+                    {label}
+                  </button>
+                );
+              },
+            )}
+          </div>
         </div>
 
         {/* 목표 이름 (홈·기록 카드 제목으로도 쓰인다) */}
         <InputField
           className="mt-4"
-          label="목표"
+          label="목표 이름"
           showsCount
           maxLength={GOAL_LIMITS.title}
           value={title}
           onChange={setTitle}
-          placeholder="예) UI/UX 디자인 강의 완주"
+          placeholder="예) 매일 헬스장 가기"
         />
 
         {/* 프롬프트 */}
@@ -114,29 +134,35 @@ export default function CreateGoalModal({ onClose, onCreate }: CreateGoalModalPr
             value={prompt}
             maxLength={GOAL_LIMITS.prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            placeholder="AI가 어떤 말투와 역할로 대화하면 좋을지 적어주세요"
+            placeholder="AI에게 바라는 말투 · 역할을 적어요"
             className="h-28 resize-none"
           />
         </div>
 
         {submitError && (
-          <p role="alert" className="mt-4 text-center text-xs text-destructive">
+          <p role="alert" className="mt-4 text-center text-caption text-destructive">
             {submitError}
           </p>
         )}
 
-        <div className="mt-6 flex gap-2">
+        <div className="mt-6 flex gap-3">
           <Button
             type="button"
             variant="secondary"
+            size="lg"
             className="flex-1"
             onClick={onClose}
             disabled={isSubmitting}
           >
             취소
           </Button>
-          <Button type="submit" className="flex-1" disabled={!name.trim() || isSubmitting}>
-            {isSubmitting ? '만드는 중...' : '만들기'}
+          <Button
+            type="submit"
+            size="lg"
+            className="flex-1"
+            disabled={!name.trim() || isSubmitting}
+          >
+            {isSubmitting ? '저장 중...' : '저장'}
           </Button>
         </div>
       </form>

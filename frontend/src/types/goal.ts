@@ -6,10 +6,10 @@
  */
 export type GoalPersona = 'teacher' | 'instructor' | 'friend';
 
-/** 드롭다운에 보여줄 페르소나 목록 */
+/** 고를 수 있는 페르소나 (디자인 10 칩 이름) */
 export const GOAL_PERSONAS: { value: GoalPersona; label: string }[] = [
-  { value: 'teacher', label: '학교/학원 선생님' },
-  { value: 'instructor', label: '1타 강사 정신교육' },
+  { value: 'teacher', label: '선생님' },
+  { value: 'instructor', label: '1타 강사' },
   { value: 'friend', label: '친구' },
 ];
 
