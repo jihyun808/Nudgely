@@ -260,7 +260,12 @@ TOOL_SCHEMAS: list[dict] = [
             ),
             "parameters": {
                 "type": "object",
-                "properties": {"note": {"type": "string", "description": "남길 한 줄. 짧게."}},
+                "properties": {
+                    "note": {
+                        "type": "string",
+                        "description": "규칙 하나를 짧은 한 줄로. '- ' 는 서버가 붙인다.",
+                    }
+                },
                 "required": ["note"],
             },
         },
