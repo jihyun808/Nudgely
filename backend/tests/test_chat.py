@@ -140,14 +140,14 @@ def test_state_snapshot_comes_last_with_records():
         history=[("assistant", "오늘 1강 체크했어!"), ("user", "체크 왜 안 해줘")],
         today=date(2026, 10, 16),
         state=prompts.GoalState(
-            todo_items=[("1강", False)], plan_lines=["15:00~15:30 1강"], is_snoozed=True
+            todo_items=[("1강", False, "ti_1")], plan_lines=["15:00~15:30 1강"], is_snoozed=True
         ),
     )
 
     last = msgs[-1]["content"]
     assert msgs[-1]["role"] == "system"
     assert "2026-10-16(금)" in last
-    assert "1강(안 함)" in last
+    assert "1강(안 함, itemId=ti_1)" in last
     assert "15:00~15:30 1강" in last
     assert "멈춘 상태" in last
 

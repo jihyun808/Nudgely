@@ -312,11 +312,12 @@ async def _dispatch(db: AsyncSession, goal: Goal, name: str, arguments: dict) ->
         return "오늘 남은 시간 동안 이 목표의 선톡을 멈춘다. 내일 다시 켜진다."
 
     if name == "remember":
-        note = _req_text(arguments.get("note"), "note", max_len=100)
-        lines = (goal.memory or "").splitlines()
+        note = _bullet(_req_text(arguments.get("note"), "note", max_len=100))
+        # 사용자가 손으로 쓴 줄도 같이 '- ' 항목으로 맞춘다. 노트는 항목별 목록이다
+        lines = [_bullet(line) for line in (goal.memory or "").splitlines() if line.strip()]
         if note in lines:
-            return "이미 기억하고 있다."
-        memory = "\n".join([*lines, note]).strip()
+            return "이미 장기 노트에 있다."
+        memory = "\n".join([*lines, note])
         if len(memory) > MEMORY_MAX:
             return (
                 f"장기 노트가 가득 찼다({MEMORY_MAX}자). 남기지 못했다. "
@@ -337,6 +338,11 @@ async def _dispatch(db: AsyncSession, goal: Goal, name: str, arguments: dict) ->
         return f"장기 노트에서 {len(lines) - len(kept)}줄을 지웠다."
 
     return f"알 수 없는 도구: {name}"
+
+
+def _bullet(line: str) -> str:
+    """'- 항목' 한 줄로. 모델이 붙인 '-', '•', '*' 는 걷어내고 하나로 맞춘다."""
+    return f"- {line.strip().lstrip('-•*').strip()}"
 
 
 async def dispatch_tool_call(db: AsyncSession, goal: Goal, name: str, arguments: dict) -> str:

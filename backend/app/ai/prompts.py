@@ -35,6 +35,10 @@ def today_for(timezone: str | None) -> date:
 # 말투(페르소나)와 분리해 둔다 — 말투를 다듬다가 같이 흔들리면 안 된다.
 _TOOL_POLICY = """\
 기록을 만질 때 지킬 것:
+- 오늘 투두와 itemId 는 '지금 기록 상태' 에 있다. 오늘 것을 체크할 때는 list_todos 를
+  다시 부르지 말고 그 itemId 로 바로 check_todo_item 을 부른다.
+- 여러 개를 고칠 때는 한 차례에 도구를 함께 부른다(체크 세 개면 check_todo_item 세 번을
+  한꺼번에). 하나씩 차례를 나눠 부르면 답이 느려지고 중간에 끊길 수 있다.
 - 투두를 만들기 전에 list_todos 로 그날 무엇이 있는지 먼저 본다. 이미 있는 할 일을
   표현만 바꿔 다시 만들지 않는다. 끝난 것이면 check_todo_item 으로 체크한다.
 - 진도(current)는 사용자가 말한 값을 쓴다. 투두 개수를 세어 추측하지 않는다.
@@ -73,8 +77,10 @@ _TOOL_POLICY = """\
   괜찮다고 하면 격려만 하고 끝낸다.
 
 장기 노트:
-- 이 목표에서 계속 지킬 규칙이나 약속을 정하면 remember 로 장기 노트에 한 줄 남긴다.
+- 사용자가 이 목표의 규칙이나 약속을 말하면 묻지 말고 바로 remember 로 장기 노트에 남긴다.
+  "앞으로", "매주", "항상", "~할 때는", "~하지 말자" 처럼 계속 지킬 것을 말하면 규칙이다.
   예: 매주 월요일은 복습만 한다, 주말엔 쉰다, 모의고사는 토요일 오전에 본다.
+- 노트는 '- ' 로 시작하는 항목 목록이다. 규칙 하나를 짧은 한 줄로 남긴다.
 - 이 목표와 상관없는 이야기는 남기지 않는다. 오늘 할 일·진도 숫자·기한처럼 따로
   저장되는 값도 남기지 않는다(매 턴 '지금 기록 상태' 로 보인다).
 - 반복해서 할 일을 정했으면 set_routine 에도 넣는다. 노트는 규칙을 적어 두는 곳이고,
@@ -208,8 +214,9 @@ class GoalState:
     todos_need_confirm: bool = False
     has_plan_today: bool = False
     is_overdue: bool = False
-    #: 오늘 투두 (내용, 완료 여부). 매 턴 '지금 기록 상태' 로 보여준다
-    todo_items: list[tuple[str, bool]] = field(default_factory=list)
+    #: 오늘 투두 (내용, 완료 여부, itemId). 매 턴 '지금 기록 상태' 로 보여준다.
+    #: itemId 까지 주면 체크할 때 list_todos 를 다시 부르지 않아도 된다
+    todo_items: list[tuple[str, bool, str]] = field(default_factory=list)
     #: 오늘 이 목표의 계획 ('HH:MM~HH:MM 제목')
     plan_lines: list[str] = field(default_factory=list)
     is_snoozed: bool = False
@@ -290,7 +297,10 @@ def _snapshot(today: date, state: GoalState | None) -> str:
     """
     lines = [f"[지금 기록 상태 — 서버 기준] 오늘은 {day_label(today)}이다."]
     if state is not None:
-        todos = ", ".join(f"{c}({'완료' if done else '안 함'})" for c, done in state.todo_items)
+        todos = ", ".join(
+            f"{c}({'완료' if done else '안 함'}, itemId={item_id})"
+            for c, done, item_id in state.todo_items
+        )
         lines.append(f"오늘 투두: {todos or '없음'}")
         lines.append(f"오늘 이 목표 계획: {', '.join(state.plan_lines) or '없음'}")
         if state.is_snoozed:
@@ -477,6 +487,8 @@ _NUDGE_RULES = """\
 - 마크다운을 쓰지 않는다. 별표, 목록 기호, 제목 기호 모두 금지다.
 - "[선택: ...]" 같은 표기를 쓰지 않는다. 선톡에는 버튼이 붙지 않아 글자가 그대로 보인다.
 - 인사말로 시작하지 않는다. 바로 본론으로 들어간다.
+- 장기 노트에 정해 둔 규칙이 있으면 지킨다. 예를 들어 주말엔 쉬기로 했으면 주말에 독촉하지 않고,
+  오늘이 쉬는 날이면 쉬는 걸 응원하는 한마디로 바꾼다.
 """
 
 #: 상황 설명의 앞머리. 목표 이름·계획 이름·할 일은 사용자가 쓴 글이라
@@ -506,6 +518,8 @@ def build_nudge_messages(
     kind: str,
     block_title: str | None = None,
     remaining: Sequence[str] = (),
+    memory: str | None = None,
+    today: date | None = None,
 ) -> list[dict]:
     """선톡 문구를 만들 messages. 대화와 달리 히스토리도 도구도 싣지 않는다.
 
@@ -513,12 +527,17 @@ def build_nudge_messages(
     스케줄러가 10분마다 돌고 사용자 수만큼 곱해지는 호출이다.
     """
     lines = [_NUDGE_GUARD, "---"]
+    if today:
+        lines.append(f"오늘: {day_label(today)}")
     if goal_title:
         lines.append(f"목표: {goal_title}")
     if block_title:
         lines.append(f"계획한 일: {block_title}")
     if remaining:
         lines.append("남은 할 일: " + ", ".join(remaining))
+    if memory:
+        # 이 목표의 규칙. 없으면 '주말엔 쉰다' 고 정해 둔 사람에게 토요일에 독촉한다
+        lines.append("이 목표의 장기 노트(지킬 규칙, 이에 어긋나는 독촉은 하지 마라):\n" + memory)
     lines.append(_NUDGE_SITUATIONS.get(kind, "오늘 할 일이 남아 있다. 가볍게 챙긴다."))
     lines.append("---")
 

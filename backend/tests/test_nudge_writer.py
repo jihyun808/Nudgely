@@ -129,3 +129,20 @@ async def test_generate_rejects_an_empty_answer(monkeypatch):
 async def test_template_is_the_floor(monkeypatch):
     """생성이 죽어도 선톡은 나가야 한다 — nudge_service 가 이걸로 떨어진다."""
     assert "1-1 수업" in await default_writer(_ctx())
+
+
+def test_nudge_sees_long_term_note_and_weekday():
+    """'주말엔 쉰다' 를 지키려면 노트와 오늘 요일을 함께 알아야 한다."""
+    from datetime import date
+
+    messages = build_nudge_messages(
+        persona="friend",
+        goal_title="헬스",
+        kind="no_todo",
+        memory="- 주말엔 쉰다",
+        today=date(2026, 10, 24),
+    )
+
+    situation = messages[-1]["content"]
+    assert "- 주말엔 쉰다" in situation
+    assert "2026-10-24(토)" in situation

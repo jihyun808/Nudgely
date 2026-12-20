@@ -459,7 +459,7 @@ async def _goal_state(db: AsyncSession, goal: Goal, today: date) -> GoalState:
         is_overdue=goal.due_date is not None
         and goal.due_date < today
         and goal.completed_at is None,
-        todo_items=[(i.content, i.is_done) for i in todo.items] if todo else [],
+        todo_items=[(i.content, i.is_done, i.id) for i in todo.items] if todo else [],
         plan_lines=[plan_line(b.start_minutes, b.duration_minutes, b.title) for b in plans],
         memory=goal.memory,
         is_snoozed=goal.nudge_snoozed_until is not None

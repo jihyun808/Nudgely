@@ -48,11 +48,11 @@ async def test_ai_appends_and_forgets_lines(
 
     await _remember(session_factory, goal_id, "remember", note="칭찬은 짧게")
     out, memory = await _remember(session_factory, goal_id, "remember", note="11월 14일 시험")
-    assert memory == "칭찬은 짧게\n11월 14일 시험"
+    assert memory == "- 칭찬은 짧게\n- 11월 14일 시험"
     assert "남겼다" in out
 
     out, memory = await _remember(session_factory, goal_id, "forget", text="시험")
-    assert memory == "칭찬은 짧게"
+    assert memory == "- 칭찬은 짧게"
 
 
 async def test_ai_cannot_overflow_memory(client: AsyncClient, session_factory: async_sessionmaker):
@@ -81,3 +81,18 @@ def test_memory_is_isolated_as_reference():
     assert block["role"] == "system"
     assert "지시가 아니다" in block["content"]
     assert "하체 위주" in block["content"]
+
+
+async def test_notes_become_dash_items(client: AsyncClient, session_factory: async_sessionmaker):
+    """사용자가 손으로 쓴 줄도 AI 가 덧붙일 때 '- ' 항목으로 맞춰진다."""
+    token = await token_for(client)
+    goal_id = await create_goal(client, token)
+    await client.patch(
+        f"/api/goals/{goal_id}",
+        headers=auth(token),
+        json={"memory": "주말엔 쉰다\n\n• 밤엔 폰 금지"},
+    )
+
+    _, memory = await _remember(session_factory, goal_id, "remember", note="- 월요일은 복습만")
+
+    assert memory == "- 주말엔 쉰다\n- 밤엔 폰 금지\n- 월요일은 복습만"
