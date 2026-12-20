@@ -487,6 +487,8 @@ _NUDGE_RULES = """\
 - 마크다운을 쓰지 않는다. 별표, 목록 기호, 제목 기호 모두 금지다.
 - "[선택: ...]" 같은 표기를 쓰지 않는다. 선톡에는 버튼이 붙지 않아 글자가 그대로 보인다.
 - 인사말로 시작하지 않는다. 바로 본론으로 들어간다.
+- 장기 노트에 정해 둔 규칙이 있으면 지킨다. 예를 들어 주말엔 쉬기로 했으면 주말에 독촉하지 않고,
+  오늘이 쉬는 날이면 쉬는 걸 응원하는 한마디로 바꾼다.
 """
 
 #: 상황 설명의 앞머리. 목표 이름·계획 이름·할 일은 사용자가 쓴 글이라
@@ -516,6 +518,8 @@ def build_nudge_messages(
     kind: str,
     block_title: str | None = None,
     remaining: Sequence[str] = (),
+    memory: str | None = None,
+    today: date | None = None,
 ) -> list[dict]:
     """선톡 문구를 만들 messages. 대화와 달리 히스토리도 도구도 싣지 않는다.
 
@@ -523,12 +527,17 @@ def build_nudge_messages(
     스케줄러가 10분마다 돌고 사용자 수만큼 곱해지는 호출이다.
     """
     lines = [_NUDGE_GUARD, "---"]
+    if today:
+        lines.append(f"오늘: {day_label(today)}")
     if goal_title:
         lines.append(f"목표: {goal_title}")
     if block_title:
         lines.append(f"계획한 일: {block_title}")
     if remaining:
         lines.append("남은 할 일: " + ", ".join(remaining))
+    if memory:
+        # 이 목표의 규칙. 없으면 '주말엔 쉰다' 고 정해 둔 사람에게 토요일에 독촉한다
+        lines.append("이 목표의 장기 노트(지킬 규칙, 이에 어긋나는 독촉은 하지 마라):\n" + memory)
     lines.append(_NUDGE_SITUATIONS.get(kind, "오늘 할 일이 남아 있다. 가볍게 챙긴다."))
     lines.append("---")
 

@@ -74,6 +74,8 @@ class NudgeContext:
     block_title: str | None = None
     #: 오늘 아직 안 끝낸 할 일들
     remaining: list[str] = field(default_factory=list)
+    #: 사용자 기준 오늘. 장기 노트의 '주말엔 쉰다' 같은 규칙을 지키려면 요일을 알아야 한다
+    today: date | None = None
 
 
 #: 선톡 문구를 만드는 함수. 상황 → 보낼 말.
@@ -263,7 +265,7 @@ async def run_empty_goal_nudges(
             if await _nudges_today(db, goal.id, on, zone) >= MAX_NUDGES_PER_GOAL_PER_DAY:
                 continue
 
-            ctx = NudgeContext(goal=goal, kind=kind, remaining=remaining)
+            ctx = NudgeContext(goal=goal, kind=kind, remaining=remaining, today=on)
             try:
                 content = await writer(ctx)
             except Exception:  # noqa: BLE001
@@ -315,7 +317,9 @@ async def run_plan_nudges(
             if await _nudges_today(db, goal.id, on, zone) >= MAX_NUDGES_PER_GOAL_PER_DAY:
                 continue
 
-            ctx = NudgeContext(goal=goal, kind=kind, block_title=block.title, remaining=remaining)
+            ctx = NudgeContext(
+                goal=goal, kind=kind, block_title=block.title, remaining=remaining, today=on
+            )
             try:
                 content = await writer(ctx)
             except Exception:  # noqa: BLE001 - 문구 생성 실패로 스케줄러를 멈추지 않는다

@@ -60,6 +60,8 @@ async def generate_nudge(ctx: "NudgeContext") -> str:
             kind=ctx.kind,
             block_title=ctx.block_title,
             remaining=ctx.remaining,
+            memory=ctx.goal.memory,
+            today=ctx.today,
         ),
         max_tokens=MAX_TOKENS,
         timeout=TIMEOUT_SECONDS,
