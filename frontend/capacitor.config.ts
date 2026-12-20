@@ -16,7 +16,7 @@ const config: CapacitorConfig = {
   webDir: 'dist',
 
   // 웹뷰가 뜨기 전 흰 화면 대신 앱 배경색을 보여준다
-  backgroundColor: '#ffffff',
+  backgroundColor: '#82E7D5',
 
   ios: {
     // 노치·홈 인디케이터 영역은 CSS 의 safe-area 변수로 직접 다룬다.

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import logo from '@/assets/logo.png';
 import { Button } from '@/components/ui/button';
 import { isSocialLoginReady, startSocialLogin } from '@/lib/oauth';
 import { showToast } from '@/stores/toastStore';
@@ -22,6 +23,8 @@ export default function Landing() {
       {/* 그 아래로 이어지는 둥근 흰색 시트 */}
       <div className="flex-1 rounded-t-[2rem] bg-background px-6 pt-14 pb-10">
         <div className="text-center">
+          {/* 흰 바탕에는 그라데이션 로고를 쓴다(민트 단색은 대비가 약하다) */}
+          <img src={logo} alt="Nudgely" className="mx-auto mb-8 h-12 w-auto" />
           <h1 className="text-2xl font-bold">이제는 공부도 AI와 함께!</h1>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             밀착형 AI Buddy와
