@@ -14,7 +14,7 @@ export default function ConsentModal({ onAgree, onClose }: ConsentModalProps) {
 
   return (
     <Modal title="카메라로 집중을 인증할까요?" onClose={onClose}>
-      <ul className="mt-1 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
+      <ul className="mt-2 space-y-2.5 text-body text-muted-foreground">
         <li>• 자리에 있는지, 졸고 있지는 않은지 체크하고 알림을 줍니다.</li>
         <li>• 영상은 기기에 저장되지 않아요.</li>
       </ul>
@@ -28,7 +28,7 @@ export default function ConsentModal({ onAgree, onClose }: ConsentModalProps) {
         </Button>
       </div>
 
-      <label className="mt-3 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+      <label className="mt-3 flex items-center justify-center gap-2 text-caption text-muted-foreground">
         <input
           type="checkbox"
           checked={skipNext}

@@ -1,5 +1,7 @@
 // pages/verify/Verify.tsx
 import { useEffect, useState } from 'react';
+import ActionGlyph from '@/components/ActionGlyph';
+import FixedBottomAction from '@/components/FixedBottomAction';
 import Modal from '@/components/Modal';
 import { Button } from '@/components/ui/button';
 import FocusGoalPicker from '@/pages/focus/components/FocusGoalPicker';
@@ -32,7 +34,7 @@ interface CameraVerifyProps {
   onLiveChange?: (isLive: boolean) => void;
 }
 
-/** 카메라 집중 인증. 집중 탭 안에서 '카메라' 를 고르면 보인다 */
+/** 카메라 집중 인증 (디자인 05). 집중 탭 안에서 '카메라' 를 고르면 보인다 */
 export default function CameraVerify({ onLiveChange }: CameraVerifyProps) {
   const [goalId, setGoalId] = useState<string>();
   const [isConsentOpen, setIsConsentOpen] = useState(false);
@@ -58,62 +60,71 @@ export default function CameraVerify({ onLiveChange }: CameraVerifyProps) {
   }, [isLive, onLiveChange]);
 
   return (
-    <div className="mt-4">
-      <FocusGoalPicker value={goalId} onChange={setGoalId} disabled={isLive} />
+    <div>
+      <FocusGoalPicker value={goalId} onChange={setGoalId} disabled={isLive} className="mt-6" />
 
       {error && (
-        <p role="alert" className="mt-3 text-center text-xs text-destructive">
+        <p role="alert" className="mt-3 text-center text-caption text-destructive">
           {error}
         </p>
       )}
 
-      <div className="relative mt-4 overflow-hidden rounded-2xl bg-foreground/90">
+      {/* 카메라 카드: 꺼져 있을 때는 짙은 그라데이션, 켜지면 영상이 덮는다 */}
+      <div className="relative mt-4 overflow-hidden rounded-card bg-gradient-to-b from-sub to-ink">
         <video
           ref={videoRef}
           muted
           playsInline
           // 거울처럼 보여야 자기 모습으로 읽힌다
-          className="aspect-[3/4] w-full scale-x-[-1] object-cover"
+          className="aspect-[4/5] w-full scale-x-[-1] object-cover"
         />
 
         {phase === 'running' && (
-          <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-foreground/55 px-2.5 py-1 backdrop-blur-sm">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-destructive" />
-            <span className="text-xs font-medium text-background">인증 중</span>
+          <div className="absolute top-4 left-4 flex items-center gap-2 rounded-full bg-ink/70 px-3 py-1.5 backdrop-blur-sm">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-alert" />
+            <span className="text-caption font-bold text-background">인증 중</span>
           </div>
         )}
 
         {phase === 'running' && (isCalibrating || notice) && (
-          <div className="absolute top-3 right-3 rounded-full bg-foreground/55 px-2.5 py-1 text-xs text-background backdrop-blur-sm">
+          <div className="absolute top-4 right-4 rounded-full bg-ink/70 px-3 py-1.5 text-caption font-bold text-background backdrop-blur-sm">
             {isCalibrating ? '자세를 익히는 중' : notice}
           </div>
         )}
 
         {!isLive && (
-          <div className="absolute inset-0 flex items-center justify-center text-sm text-background/70">
+          <div className="absolute inset-0 flex items-center justify-center text-body text-background/70">
             시작하면 카메라가 켜져요
           </div>
         )}
 
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/70 to-transparent pt-10 pb-4">
-          <p className="text-center text-4xl font-bold text-background tabular-nums">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent px-5 pt-10 pb-5">
+          {/* 카메라 위 타이머만 글자 크기 예외 (시안 05) */}
+          <p className="text-[2.5rem] leading-none font-bold tracking-[-0.02em] text-background tabular-nums">
             {formatClock(seconds)}
           </p>
 
-          {session && isScored && (
-            <div className="mt-1.5 flex justify-center gap-4 text-xs text-background/80">
+          {phase === 'running' && (
+            <div className="mt-3 flex gap-5 text-caption text-background/70">
               <span>
-                집중 <span className="font-bold text-background">{session.focusScore}%</span>
+                집중 점수{' '}
+                <span className="font-bold text-background">
+                  {session && isScored ? `${session.focusScore}%` : '—'}
+                </span>
               </span>
-              {session.awayCount > 0 && <span>자리 비움 {session.awayCount}회</span>}
+              <span>
+                자리 비움{' '}
+                <span className="font-bold text-background">{session?.awayCount ?? 0}회</span>
+              </span>
             </div>
           )}
         </div>
       </div>
 
-      <div className="mt-6">
+      <FixedBottomAction>
         {phase === 'running' ? (
-          <Button variant="secondary" size="lg" className="w-full" onClick={() => void stop()}>
+          <Button size="lg" className="w-full" onClick={() => void stop()}>
+            <ActionGlyph kind="stop" />
             집중 끝내기
           </Button>
         ) : (
@@ -123,14 +134,15 @@ export default function CameraVerify({ onLiveChange }: CameraVerifyProps) {
             disabled={phase === 'preparing'}
             onClick={() => (readSkipConsent() ? void start() : setIsConsentOpen(true))}
           >
-            {phase === 'preparing' ? '카메라 켜는 중...' : '집중 시작'}
+            {phase !== 'preparing' && <ActionGlyph kind="play" />}
+            {phase === 'preparing' ? '카메라 켜는 중...' : '집중 시작하기'}
           </Button>
         )}
-      </div>
+      </FixedBottomAction>
 
       {wasInterrupted && (
         <Modal title="기록이 멈췄어요" onClose={dismissInterrupted}>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 text-body text-muted-foreground">
             기록 중 10초 이상 앱을 종료해서 기록이 중단됐어요.
           </p>
           <Button className="mt-5 w-full" onClick={dismissInterrupted}>
