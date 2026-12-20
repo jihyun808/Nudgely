@@ -61,6 +61,18 @@ export function formatDateDot(isoDate: string) {
   return `${date.getFullYear()}. ${date.getMonth() + 1}. ${date.getDate()}.`;
 }
 
+/** 연도 없는 날짜 표기. 예: '10. 15.' */
+export function formatMonthDayDot(isoDate: string) {
+  const date = new Date(isoDate);
+  if (Number.isNaN(date.getTime())) return '';
+  return `${date.getMonth() + 1}. ${date.getDate()}.`;
+}
+
+/** 홈 제목 아래 날짜. 예: '10월 28일 수요일' */
+export function formatTodayLabel(date: Date = new Date()) {
+  return `${date.getMonth() + 1}월 ${date.getDate()}일 ${WEEKDAY_LABELS[date.getDay()]}`;
+}
+
 /** 알림 목록에 붙는 시각. '방금' → 'n분 전' → 'n시간 전' → 'n일 전' */
 export function formatNotificationTime(isoDate: string, now: Date = new Date()) {
   const date = new Date(isoDate);

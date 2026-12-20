@@ -6,7 +6,9 @@ import { fetchHomePreviews, fetchNotifications } from '@/api/home';
 import { fetchGoals } from '@/api/goal';
 import Skeleton from '@/components/Skeleton';
 import ErrorRetry from '@/components/ErrorRetry';
+import FixedBottomAction from '@/components/FixedBottomAction';
 import PageHeader from '@/components/PageHeader';
+import SectionTitle from '@/components/SectionTitle';
 import { Button } from '@/components/ui/button';
 import FocusSummary from '@/pages/home/components/FocusSummary';
 import GoalList from '@/pages/home/components/GoalList';
@@ -19,6 +21,7 @@ import type { Goal } from '@/types/goal';
 import type { FocusSummary as FocusSummaryData } from '@/types/focus';
 import type { HomePreview } from '@/types/home';
 import type { AppNotification } from '@/types/notification';
+import { formatTodayLabel } from '@/utils/date';
 
 interface HomeData {
   previews: HomePreview[];
@@ -42,8 +45,8 @@ const EMPTY: HomeData = {
 };
 
 /**
- * 홈 화면.
- * 헤더(+알림) / 안 읽은 메시지 미리보기 / 오늘의 집중 / 집중 시작 CTA / 진행 중인 목표.
+ * 홈 화면 (디자인 01).
+ * 헤더(오늘 + 날짜, 알림) / 선톡 미리보기 / 오늘의 집중 / 진행 중 목표 / 탭바 위에 고정된 집중 시작.
  */
 export default function Home() {
   const setNotifications = useNotificationStore((state) => state.setNotifications);
@@ -116,13 +119,13 @@ export default function Home() {
 
   return (
     <div>
-      <PageHeader title="Daily Log" action={<NotificationBell />} />
+      <PageHeader title="오늘" subtitle={formatTodayLabel()} action={<NotificationBell />} />
 
       {isLoading ? (
         <div className="mt-4 space-y-3">
-          <Skeleton className="h-30" />
-          <Skeleton className="h-30" />
-          <Skeleton className="h-12" />
+          <Skeleton className="h-22" />
+          <Skeleton className="h-28" />
+          <Skeleton className="h-22" />
         </div>
       ) : hasError ? (
         <ErrorRetry message="홈 정보를 불러오지 못했어요" onRetry={reload} />
@@ -132,36 +135,37 @@ export default function Home() {
             <PreviewSwiper previews={previews} onOpen={handleOpenPreview} />
           </div>
 
-          <section className="mt-6">
-            <h2 className="mb-2.5 text-sm font-bold">오늘의 집중</h2>
+          <section className="mt-8">
+            <SectionTitle title="오늘의 집중" aside="오늘 기준" />
             <FocusSummary
               focusedSeconds={focus.focusedSeconds}
               targetMinutes={focus.targetMinutes}
               streakDays={focus.streakDays}
-              isBestStreak={focus.isBestStreak}
             />
           </section>
 
-          <Button size="lg" className="mt-6 w-full" onClick={() => navigate('/focus')}>
-            <span
-              aria-hidden
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-foreground/20"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
-                <path d="M8 5.5v13l11-6.5z" />
-              </svg>
-            </span>
-            집중 시작하기
-          </Button>
-
-          <section className="mt-6">
-            <h2 className="mb-2.5 text-sm font-bold">진행 중인 목표</h2>
+          <section className="mt-8">
+            <SectionTitle title="진행 중 목표" aside={`${goals.length}개`} />
             <GoalList
               goals={goals}
               onAddGoal={handleAddGoal}
               onOpenGoal={(goal) => navigate(`/chat/${goal.id}`)}
             />
           </section>
+
+          <FixedBottomAction>
+            <Button size="lg" className="w-full" onClick={() => navigate('/focus')}>
+              <span
+                aria-hidden
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-ink/10"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
+                  <path d="M8 5.5v13l11-6.5z" />
+                </svg>
+              </span>
+              집중 시작하기
+            </Button>
+          </FixedBottomAction>
         </>
       )}
     </div>

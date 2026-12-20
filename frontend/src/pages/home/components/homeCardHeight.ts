@@ -1,7 +1,4 @@
 // pages/home/components/homeCardHeight.ts
 
-/** 최상단 미리보기 카드 높이 */
-export const PREVIEW_CARD_HEIGHT = 'h-30';
-
-/** 진행 중인 목표 카드 / 목표 추가하기 카드가 함께 쓰는 높이 */
-export const GOAL_CARD_HEIGHT = 'h-26';
+/** 최상단 미리보기 카드 높이. 카드와 '모두 확인했어요' 자리가 같은 높이라 넘겨도 아래가 흔들리지 않는다 */
+export const PREVIEW_CARD_HEIGHT = 'h-22';

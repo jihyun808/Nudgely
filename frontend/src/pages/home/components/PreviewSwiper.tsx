@@ -55,7 +55,7 @@ export default function PreviewSwiper({ previews, onOpen }: PreviewSwiperProps) 
     return (
       <p
         className={cn(
-          'flex items-center justify-center rounded-2xl bg-muted-foreground/5 text-sm text-muted-foreground',
+          'flex items-center justify-center rounded-card bg-gray-2 text-body text-muted-foreground',
           PREVIEW_CARD_HEIGHT,
         )}
       >

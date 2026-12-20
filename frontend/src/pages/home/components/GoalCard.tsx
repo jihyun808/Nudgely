@@ -1,8 +1,7 @@
 // pages/home/components/GoalCard.tsx
-import { cn } from '@/lib/utils';
-import { GOAL_CARD_HEIGHT } from '@/pages/home/components/homeCardHeight';
 import type { Goal } from '@/types/goal';
-import { formatDateDot } from '@/utils/date';
+import { formatMonthDayDot } from '@/utils/date';
+import { goalColor } from '@/utils/goalColor';
 import { progressPercent } from '@/utils/progress';
 
 interface GoalCardProps {
@@ -11,63 +10,58 @@ interface GoalCardProps {
   onClick: () => void;
 }
 
+/** 카드 아래 한 줄: 언제부터 진행 중인지 · 진행률. 둘 다 없으면 막 시작한 목표다 */
+function summaryOf({ startedAt, progress }: Goal) {
+  const parts: string[] = [];
+  if (startedAt) parts.push(`${formatMonthDayDot(startedAt)}부터 진행 중`);
+  // 모아보기 진도 탭과 같은 함수를 쓴다(두 화면 숫자가 갈라지지 않게)
+  if (progress) parts.push(`진행률 ${progressPercent(progress)}%`);
+  return parts.length > 0 ? parts.join(' · ') : '이제 막 시작했어요';
+}
+
 /**
- * 진행 중인 목표 카드.
- * 목표 이름이 가장 굵고, 기한이 있을 때만 D-day 배지를 붙인다.
- * 진도가 정해지지 않은 목표는 진행률 대신 언제부터 진행 중인지 알려준다.
+ * 진행 중인 목표 카드 (디자인 01).
+ * [사진 칸] ● 목표 이름 + D-day 배지, 아래에 진행 요약 한 줄.
+ * 점 색은 목표 색이고, 사진이 없으면 채팅방 이름 앞 두 글자를 넣는다.
  */
 export default function GoalCard({ goal, onClick }: GoalCardProps) {
-  const { name, title, startedAt, remainingDays, progress } = goal;
-  // 모아보기 진도 탭과 같은 함수를 쓴다(두 화면 숫자가 갈라지지 않게)
-  const percent = progressPercent(progress);
+  const { name, title, imageUrl, color, remainingDays } = goal;
 
   return (
     <button
       type="button"
       onClick={onClick}
-      className={cn(
-        'flex w-full flex-col justify-center rounded-2xl border border-border bg-background px-4 text-left transition-colors active:bg-muted-foreground/5',
-        GOAL_CARD_HEIGHT,
-      )}
+      className="flex w-full items-center gap-4 rounded-card border border-line bg-background p-5 text-left transition-colors active:bg-gray-1"
     >
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="min-w-0 text-base font-bold">{title ?? name}</h3>
-        {remainingDays !== undefined && (
-          <span className="shrink-0 rounded-md bg-primary/10 px-2 py-0.5 text-xs font-semibold text-foreground">
-            D-{remainingDays}
-          </span>
+      <span
+        aria-hidden
+        className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gray-2 text-caption font-bold text-muted-foreground"
+      >
+        {imageUrl ? (
+          <img src={imageUrl} alt="" className="h-full w-full object-cover" />
+        ) : (
+          name.slice(0, 2)
         )}
-      </div>
+      </span>
 
-      {progress ? (
-        <>
-          <div
-            role="progressbar"
-            aria-valuenow={percent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`${title ?? name} 진행률`}
-            className="mt-3 h-2 overflow-hidden rounded-full bg-muted-foreground/10"
-          >
-            <div
-              className="h-full rounded-full bg-primary transition-[width] duration-500"
-              style={{ width: `${percent}%` }}
-            />
-          </div>
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-2">
+          <span
+            aria-hidden
+            className="h-3 w-3 shrink-0 rounded-full"
+            style={{ backgroundColor: goalColor(color) }}
+          />
+          <span className="truncate text-body leading-5 font-bold">{title ?? name}</span>
+        </span>
+        <span className="mt-1.5 block truncate text-caption text-muted-foreground">
+          {summaryOf(goal)}
+        </span>
+      </span>
 
-          <div className="mt-2 flex items-baseline justify-between">
-            <span className="text-xs text-muted-foreground">
-              {progress.current} / {progress.total}
-              {progress.unit} 완료
-            </span>
-            <span className="text-sm font-bold text-foreground">{percent}%</span>
-          </div>
-        </>
-      ) : (
-        // 진도를 셀 기준이 없는 목표는 진행 기간으로 대신 알려준다
-        <p className="mt-3 text-xs text-muted-foreground">
-          {startedAt ? `${formatDateDot(startedAt)}부터 진행 중이에요` : '이제 막 시작했어요'}
-        </p>
+      {remainingDays !== undefined && (
+        <span className="shrink-0 self-start rounded-full bg-gray-2 px-3 py-1 text-tag font-bold">
+          D-{remainingDays}
+        </span>
       )}
     </button>
   );

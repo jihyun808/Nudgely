@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { markNotificationsAsRead } from '@/api/home';
+import IconButton from '@/components/IconButton';
 import NotificationList from '@/pages/home/components/NotificationList';
 import { useNotificationStore } from '@/stores/notificationStore';
 import type { AppNotification } from '@/types/notification';
@@ -62,32 +63,31 @@ export default function NotificationBell() {
 
   return (
     <div ref={containerRef} className="relative">
-      <button
-        type="button"
+      <IconButton
+        label={hasUnread ? '읽지 않은 알림 보기' : '알림 보기'}
         onClick={() => (isOpen ? close() : setIsOpen(true))}
-        aria-label={hasUnread ? '읽지 않은 알림 보기' : '알림 보기'}
         aria-expanded={isOpen}
-        className="relative flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors active:bg-muted-foreground/10"
+        className="relative"
       >
         <svg
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth={1.8}
+          strokeWidth={1.9}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="h-5 w-5"
+          className="h-6 w-6"
         >
           <path d="M18 8a6 6 0 0 0-12 0c0 6-2 7-2 7h16s-2-1-2-7" />
           <path d="M10.5 20a2 2 0 0 0 3 0" />
         </svg>
 
         {hasUnread && (
-          <span className="absolute top-1.5 right-1.5 h-2.5 w-2.5 rounded-full bg-destructive ring-2 ring-background">
+          <span className="absolute top-2 right-2 h-2.5 w-2.5 rounded-full bg-alert ring-2 ring-background">
             <span className="sr-only">읽지 않은 알림 있음</span>
           </span>
         )}
-      </button>
+      </IconButton>
 
       {isOpen && (
         <div className="absolute top-full right-0 z-30 mt-2.5 w-[19rem] max-w-[calc(100vw-3rem)]">
