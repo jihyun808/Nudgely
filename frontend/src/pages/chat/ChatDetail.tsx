@@ -4,8 +4,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import CelebrationOverlay from '@/components/CelebrationOverlay';
 import ChatAvatar from '@/components/ChatAvatar';
 import GoalColorLabel from '@/components/GoalColorLabel';
-import IconButton from '@/components/IconButton';
 import ImageViewer from '@/components/ImageViewer';
+import MoreMenu from '@/components/MoreMenu';
 import { Button } from '@/components/ui/button';
 import DetailHeader from '@/components/DetailHeader';
 import ChatInputBar from '@/pages/chat/components/ChatInputBar';
@@ -15,7 +15,7 @@ import { useChatRoom } from '@/pages/chat/useChatRoom';
 
 /**
  * 채팅방 상세.
- * 헤더(뒤로가기/이름/모아보기) + 말풍선 목록 + 하단 입력 바.
+ * 헤더(뒤로가기/이름/⋮ 메뉴) + 말풍선 목록 + 하단 입력 바.
  * 데이터와 전송 동작은 useChatRoom이 담당한다.
  */
 export default function ChatDetail() {
@@ -66,21 +66,12 @@ export default function ChatDetail() {
         onBack={() => navigate('/chat')}
         className="px-5"
         action={
-          <IconButton label="모아보기" onClick={() => navigate(`/chat/${goalId}/archive`)}>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.9}
-              strokeLinejoin="round"
-              className="h-5 w-5"
-            >
-              <rect x="4" y="4" width="7" height="7" rx="1.5" />
-              <rect x="13" y="4" width="7" height="7" rx="1.5" />
-              <rect x="4" y="13" width="7" height="7" rx="1.5" />
-              <rect x="13" y="13" width="7" height="7" rx="1.5" />
-            </svg>
-          </IconButton>
+          <MoreMenu
+            items={[
+              { label: '모아보기', onSelect: () => navigate(`/chat/${goalId}/archive`) },
+              { label: '목표 설정', onSelect: () => navigate(`/chat/${goalId}/settings`) },
+            ]}
+          />
         }
       />
 
