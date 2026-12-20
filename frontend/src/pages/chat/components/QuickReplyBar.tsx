@@ -19,14 +19,15 @@ export default function QuickReplyBar({ replies, onPick, disabled }: QuickReplyB
   if (replies.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap gap-2 px-3 pb-2">
+    <div className="flex flex-wrap gap-2 px-5 pb-3">
       {replies.map((reply) => (
         <button
           key={reply}
           type="button"
           disabled={disabled}
           onClick={() => onPick(reply)}
-          className="rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors active:bg-primary/20 disabled:opacity-50"
+          // 선택지 칩 (디자인 5.5). 높이 40 알약
+          className="h-10 rounded-full bg-gray-2 px-5 text-body font-medium text-foreground transition-colors active:bg-primary disabled:opacity-50"
         >
           {reply}
         </button>

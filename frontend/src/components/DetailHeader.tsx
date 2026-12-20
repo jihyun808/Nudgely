@@ -6,8 +6,10 @@ import { cn } from '@/lib/utils';
 
 interface DetailHeaderProps {
   title: string;
-  /** 제목 아래 작은 보조 문구 */
-  subtitle?: string;
+  /** 제목 아래 작은 보조 문구. 목표 색 점을 붙일 수 있게 노드도 받는다 */
+  subtitle?: ReactNode;
+  /** 뒤로 버튼과 제목 사이 (채팅방 아바타) */
+  leading?: ReactNode;
   /** 오른쪽에 붙는 액션 버튼 */
   action?: ReactNode;
   /** 뒤로가기 동작. 기본은 이전 화면으로 */
@@ -22,6 +24,7 @@ interface DetailHeaderProps {
 export default function DetailHeader({
   title,
   subtitle,
+  leading,
   action,
   onBack,
   className,
@@ -44,9 +47,13 @@ export default function DetailHeader({
         </svg>
       </IconButton>
 
+      {leading}
+
       <div className="min-w-0 flex-1">
         <h1 className="truncate text-button font-bold">{title}</h1>
-        {subtitle && <p className="truncate text-caption text-muted-foreground">{subtitle}</p>}
+        {subtitle && (
+          <div className="mt-0.5 truncate text-caption text-muted-foreground">{subtitle}</div>
+        )}
       </div>
 
       {action}

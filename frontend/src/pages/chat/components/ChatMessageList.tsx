@@ -55,14 +55,16 @@ export default function ChatMessageList({
     <div
       ref={listRef}
       onScroll={onScroll}
-      className="scroll-touch flex-1 space-y-2 overflow-y-auto bg-muted-foreground/5 px-3 py-3"
+      className="scroll-touch flex-1 space-y-2 overflow-y-auto bg-background px-5 py-3"
     >
       {isLoadingOlder && (
-        <p className="py-2 text-center text-xs text-muted-foreground">이전 대화를 불러오는 중...</p>
+        <p className="py-2 text-center text-caption text-muted-foreground">
+          이전 대화를 불러오는 중...
+        </p>
       )}
 
       {items.length === 0 && !isReplying && (
-        <p className="mt-20 text-center text-sm text-muted-foreground">
+        <p className="mt-20 text-center text-body text-muted-foreground">
           첫 메시지를 보내 대화를 시작해보세요
         </p>
       )}
@@ -83,7 +85,7 @@ export default function ChatMessageList({
       ))}
 
       {isReplying && (
-        <p className="pl-10 text-xs text-muted-foreground" aria-live="polite">
+        <p className="pl-10 text-caption text-muted-foreground" aria-live="polite">
           {goal.name}님이 입력 중...
         </p>
       )}

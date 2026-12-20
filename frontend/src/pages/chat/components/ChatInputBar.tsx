@@ -1,5 +1,6 @@
 // pages/chat/components/ChatInputBar.tsx
 import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
+import IconButton from '@/components/IconButton';
 import { MESSAGE_MAX_LENGTH } from '@/types/chat';
 import { ATTACHMENT_ACCEPT, validateAttachmentFile } from '@/utils/file';
 
@@ -108,33 +109,30 @@ export default function ChatInputBar({ goalId, onSend, onAttach, disabled }: Cha
 
   return (
     // pb: 입력창이 iOS 홈 인디케이터에 걸치지 않게 안전 영역만큼 띄운다
-    <footer className="pb-safe shrink-0 border-t border-border bg-background px-3 pt-2.5">
+    <footer className="pb-safe shrink-0 border-t border-line bg-background px-5 pt-3">
       {fileError && (
-        <p role="alert" className="mb-1.5 px-1 text-xs text-destructive">
+        <p role="alert" className="mb-1.5 px-1 text-caption text-destructive">
           {fileError}
         </p>
       )}
 
       <div className="flex items-end gap-2">
-        <button
-          type="button"
+        <IconButton
+          label="파일 첨부"
           onClick={() => fileInputRef.current?.click()}
           disabled={disabled}
-          aria-label="파일 첨부"
-          className="flex h-10 w-9 shrink-0 items-center justify-center text-muted-foreground transition-colors active:text-foreground disabled:opacity-50"
         >
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth={2}
+            strokeWidth={1.9}
             strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-5 w-5"
+            className="h-6 w-6"
           >
-            <path d="M21.4 11.1 12 20.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.6-7.6" />
+            <path d="M12 5v14M5 12h14" />
           </svg>
-        </button>
+        </IconButton>
         <input
           ref={fileInputRef}
           type="file"
@@ -152,9 +150,9 @@ export default function ChatInputBar({ goalId, onSend, onAttach, disabled }: Cha
           maxLength={MESSAGE_MAX_LENGTH}
           // 폰 키보드의 Enter 자리에 '보내기' 대신 줄바꿈 키가 보이게 한다
           enterKeyHint="enter"
-          placeholder="메시지 입력..."
+          placeholder="메시지를 입력하세요"
           aria-label="메시지 입력"
-          className="max-h-30 min-h-10 flex-1 resize-none rounded-2xl bg-muted-foreground/8 px-4 py-2.5 text-sm leading-snug placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="max-h-30 min-h-11 flex-1 resize-none rounded-3xl bg-gray-2 px-5 py-2.5 text-body placeholder:text-off focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
         />
 
         <button
@@ -162,10 +160,18 @@ export default function ChatInputBar({ goalId, onSend, onAttach, disabled }: Cha
           onClick={handleSend}
           disabled={!canSend}
           aria-label="메시지 보내기"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors active:bg-primary/90 disabled:opacity-40"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors active:bg-primary/85 disabled:opacity-40"
         >
-          <svg viewBox="0 0 24 24" fill="currentColor" className="h-4.5 w-4.5">
-            <path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8Z" />
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-6 w-6"
+          >
+            <path d="M12 19V5M6 11l6-6 6 6" />
           </svg>
         </button>
       </div>

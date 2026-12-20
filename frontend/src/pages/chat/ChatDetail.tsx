@@ -2,6 +2,9 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import CelebrationOverlay from '@/components/CelebrationOverlay';
+import ChatAvatar from '@/components/ChatAvatar';
+import GoalColorLabel from '@/components/GoalColorLabel';
+import IconButton from '@/components/IconButton';
 import ImageViewer from '@/components/ImageViewer';
 import { Button } from '@/components/ui/button';
 import DetailHeader from '@/components/DetailHeader';
@@ -25,7 +28,7 @@ export default function ChatDetail() {
 
   if (chat.isLoading) {
     return (
-      <div className="flex h-dvh items-center justify-center text-sm text-muted-foreground">
+      <div className="flex h-dvh items-center justify-center text-body text-muted-foreground">
         불러오는 중...
       </div>
     );
@@ -34,7 +37,7 @@ export default function ChatDetail() {
   if (chat.hasError || !chat.goal) {
     return (
       <div className="flex h-dvh flex-col items-center justify-center gap-3">
-        <p className="text-sm text-muted-foreground">채팅방을 불러오지 못했어요</p>
+        <p className="text-body text-muted-foreground">채팅방을 불러오지 못했어요</p>
         <div className="flex gap-2">
           <Button variant="secondary" size="sm" onClick={() => navigate('/chat')}>
             목록으로
@@ -52,23 +55,32 @@ export default function ChatDetail() {
     <div className="kb-pad mx-auto flex h-dvh max-w-md flex-col bg-background pt-[env(safe-area-inset-top)]">
       <DetailHeader
         title={chat.goal.name}
-        subtitle={chat.goal.title}
+        subtitle={
+          chat.goal.title && (
+            <GoalColorLabel color={chat.goal.color}>{chat.goal.title}</GoalColorLabel>
+          )
+        }
+        leading={
+          <ChatAvatar name={chat.goal.name} imageUrl={chat.goal.imageUrl} color={chat.goal.color} />
+        }
         onBack={() => navigate('/chat')}
-        className="px-3"
+        className="px-5"
         action={
-          <button
-            type="button"
-            onClick={() => navigate(`/chat/${goalId}/archive`)}
-            aria-label="모아보기"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-foreground transition-colors active:bg-primary/20"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+          <IconButton label="모아보기" onClick={() => navigate(`/chat/${goalId}/archive`)}>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.9}
+              strokeLinejoin="round"
+              className="h-5 w-5"
+            >
               <rect x="4" y="4" width="7" height="7" rx="1.5" />
               <rect x="13" y="4" width="7" height="7" rx="1.5" />
               <rect x="4" y="13" width="7" height="7" rx="1.5" />
               <rect x="13" y="13" width="7" height="7" rx="1.5" />
             </svg>
-          </button>
+          </IconButton>
         }
       />
 

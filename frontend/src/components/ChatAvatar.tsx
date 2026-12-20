@@ -1,43 +1,45 @@
 // components/ChatAvatar.tsx
 import { cn } from '@/lib/utils';
-
-/** 이미지가 없는 채팅방에 쓰는 기본 아바타 색 조합 */
-const AVATAR_COLORS = [
-  'bg-[#DCEFE4] text-[#3F6B52]',
-  'bg-[#FBE7C8] text-[#8A6534]',
-  'bg-[#E4E2F7] text-[#544C8C]',
-  'bg-[#FADEDE] text-[#8C4C4C]',
-  'bg-[#D9E8FA] text-[#3C5F8A]',
-] as const;
-
-/** 같은 채팅방이면 항상 같은 색이 나오도록 이름으로 색을 고정한다 */
-function pickAvatarColor(name: string) {
-  const sum = [...name].reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  return AVATAR_COLORS[sum % AVATAR_COLORS.length];
-}
+import { goalColor } from '@/utils/goalColor';
 
 const SIZE_CLASS = {
-  sm: 'h-8 w-8 text-xs',
-  md: 'h-12 w-12 text-sm',
+  sm: 'h-8 w-8 text-tag',
+  md: 'h-12 w-12 text-caption',
+  lg: 'h-16 w-16 text-body',
 } as const;
 
 interface ChatAvatarProps {
   /** 아바타에 표시할 이름 (이미지가 없을 때 앞 두 글자를 쓴다) */
   name: string;
   imageUrl?: string;
-  /** sm: 채팅 말풍선 옆, md: 채팅 목록 */
+  /** 목표 색 번호. 있으면 그 색 테두리를 두른다 (채팅 목록·채팅방 헤더) */
+  color?: number;
+  /** sm: 말풍선 옆, md: 채팅방 헤더, lg: 채팅 목록 */
   size?: keyof typeof SIZE_CLASS;
   className?: string;
 }
 
-/** 채팅 목록·말풍선에서 함께 쓰는 프로필 아바타 */
-export default function ChatAvatar({ name, imageUrl, size = 'md', className }: ChatAvatarProps) {
+/**
+ * 채팅 목록·채팅방·말풍선에서 함께 쓰는 프로필 아바타 (디자인 02·03).
+ * 사진이 없으면 Gray 2 원 안에 이름 앞 두 글자를 Sub 색으로 넣는다.
+ */
+export default function ChatAvatar({
+  name,
+  imageUrl,
+  color,
+  size = 'md',
+  className,
+}: ChatAvatarProps) {
+  const ring = color !== undefined && 'border-[3px]';
+  const ringStyle = color !== undefined ? { borderColor: goalColor(color) } : undefined;
+
   if (imageUrl) {
     return (
       <img
         src={imageUrl}
         alt=""
-        className={cn('shrink-0 rounded-full object-cover', SIZE_CLASS[size], className)}
+        style={ringStyle}
+        className={cn('shrink-0 rounded-full object-cover', SIZE_CLASS[size], ring, className)}
       />
     );
   }
@@ -45,10 +47,11 @@ export default function ChatAvatar({ name, imageUrl, size = 'md', className }: C
   return (
     <span
       aria-hidden
+      style={ringStyle}
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-full font-semibold',
+        'flex shrink-0 items-center justify-center rounded-full bg-gray-2 font-bold text-muted-foreground',
         SIZE_CLASS[size],
-        pickAvatarColor(name),
+        ring,
         className,
       )}
     >

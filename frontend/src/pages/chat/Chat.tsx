@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { createGoal, fetchGoals } from '@/api/goal';
 import CreateGoalModal from '@/components/CreateGoalModal';
 import ErrorRetry from '@/components/ErrorRetry';
+import IconButton from '@/components/IconButton';
 import { useCachedQuery } from '@/lib/useCachedQuery';
 import PageHeader from '@/components/PageHeader';
 import ChatListItem from '@/pages/chat/components/ChatListItem';
@@ -70,23 +71,18 @@ export default function Chat() {
       <PageHeader
         title="채팅"
         action={
-          <button
-            type="button"
-            onClick={() => setIsCreateOpen(true)}
-            aria-label="새 목표 만들기"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-muted-foreground/10 text-muted-foreground transition-colors active:bg-muted-foreground/20"
-          >
+          <IconButton label="새 목표 만들기" onClick={() => setIsCreateOpen(true)}>
             <svg
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth={2}
+              strokeWidth={1.9}
               strokeLinecap="round"
-              className="h-5 w-5"
+              className="h-6 w-6"
             >
               <path d="M12 5v14M5 12h14" />
             </svg>
-          </button>
+          </IconButton>
         }
       />
 
@@ -96,10 +92,10 @@ export default function Chat() {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth={2}
+          strokeWidth={1.9}
           strokeLinecap="round"
           aria-hidden
-          className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute top-1/2 left-5 h-5 w-5 -translate-y-1/2 text-muted-foreground"
         >
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
@@ -110,14 +106,14 @@ export default function Chat() {
           onChange={(e) => setKeyword(e.target.value)}
           placeholder="채팅방 검색"
           aria-label="채팅방 검색"
-          className="h-11 w-full rounded-xl bg-muted-foreground/8 pr-4 pl-10 text-sm placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="h-12 w-full rounded-full bg-gray-2 pr-5 pl-12 text-body placeholder:text-off focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
         />
       </div>
 
-      {/* 목록: Layout의 좌우 여백을 -mx-5로 상쇄해 구분선을 화면 끝까지 잇는다 */}
+      {/* 목록: Layout의 좌우 여백을 -mx-5로 상쇄해 구분선을 화면 끝까지 잇는다 (디자인 02) */}
       {isLoading ? (
         <div
-          className="-mx-5 mt-4 divide-y divide-border border-t border-border"
+          className="-mx-5 mt-3 divide-y divide-gray-3"
           aria-busy="true"
           aria-label="채팅 목록을 불러오는 중"
         >
@@ -128,7 +124,7 @@ export default function Chat() {
       ) : hasError ? (
         <ErrorRetry message="채팅 목록을 불러오지 못했어요" onRetry={reload} />
       ) : visibleGoals.length > 0 ? (
-        <ul className="-mx-5 mt-4 divide-y divide-border border-t border-border">
+        <ul className="-mx-5 mt-3 divide-y divide-gray-3">
           {visibleGoals.map((goal) => (
             <li key={goal.id}>
               <ChatListItem goal={goal} onClick={handleOpenGoal} />
@@ -136,7 +132,7 @@ export default function Chat() {
           ))}
         </ul>
       ) : (
-        <p className="mt-20 text-center text-sm text-muted-foreground">
+        <p className="mt-20 text-center text-body text-muted-foreground">
           {keyword.trim() ? '검색 결과가 없어요' : '아직 목표가 없어요'}
         </p>
       )}

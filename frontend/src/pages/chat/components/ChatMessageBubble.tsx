@@ -29,7 +29,7 @@ interface ChatMessageBubbleProps {
 function FileContent({ name, caption, url }: { name: string; caption?: string; url?: string }) {
   return (
     <span className="flex items-center gap-2.5">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-foreground">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-2 text-foreground">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -44,8 +44,10 @@ function FileContent({ name, caption, url }: { name: string; caption?: string; u
         </svg>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-semibold text-foreground">{name}</span>
-        {caption && <span className="block truncate text-xs text-muted-foreground">{caption}</span>}
+        <span className="block truncate text-body leading-5 font-bold text-foreground">{name}</span>
+        {caption && (
+          <span className="block truncate text-caption text-muted-foreground">{caption}</span>
+        )}
       </span>
 
       {url && (
@@ -55,7 +57,7 @@ function FileContent({ name, caption, url }: { name: string; caption?: string; u
           target="_blank"
           rel="noreferrer"
           aria-label={`${name} 내려받기`}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors active:bg-muted-foreground/10"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors active:bg-gray-2"
         >
           <svg
             viewBox="0 0 24 24"
@@ -78,8 +80,8 @@ function FileContent({ name, caption, url }: { name: string; caption?: string; u
 }
 
 /**
- * 채팅 말풍선.
- * 내 메시지는 오른쪽 + 브랜드 색, 상대(AI) 메시지는 왼쪽 + 흰색.
+ * 채팅 말풍선 (디자인 03).
+ * 내 메시지는 오른쪽 + Ink 바탕 흰 글자, 상대(AI) 메시지는 왼쪽 + 흰 바탕 테두리.
  * 시각은 카카오톡처럼 말풍선 바깥쪽(내 것은 왼쪽, 상대 것은 오른쪽) 아래에 붙는다.
  */
 export default function ChatMessageBubble({
@@ -98,7 +100,7 @@ export default function ChatMessageBubble({
   const imageUrl = file && file.url && isImageFile(file.name) ? file.url : undefined;
 
   const timeLabel = (
-    <span className="shrink-0 pb-0.5 text-[11px] leading-none text-muted-foreground">
+    <span className="shrink-0 pb-0.5 text-tag text-off">
       {status === 'sending' ? '전송 중' : showTime ? formatMessageTime(createdAt) : ''}
     </span>
   );
@@ -108,7 +110,7 @@ export default function ChatMessageBubble({
       type="button"
       onClick={() => onOpenImage?.(imageUrl, file!.name)}
       className={cn(
-        'max-w-full overflow-hidden rounded-2xl border border-border bg-background',
+        'max-w-full overflow-hidden rounded-card border border-line bg-background',
         status === 'sending' && 'opacity-60',
       )}
     >
@@ -124,11 +126,11 @@ export default function ChatMessageBubble({
       // 앱에서는 글자 선택을 전역으로 막아 뒀다. 말풍선은 예외 — 복사할 수 있어야 한다
       data-selectable
       className={cn(
-        'max-w-full rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed break-words whitespace-pre-wrap',
-        // 파일 카드는 양쪽 모두 흰 배경, 일반 텍스트는 내 것만 브랜드 색
+        'max-w-full rounded-card px-4 py-3 text-body break-words whitespace-pre-wrap',
+        // 파일 카드는 양쪽 모두 흰 배경, 일반 텍스트는 내 것만 Ink
         file || !isMine
-          ? 'border border-border bg-background text-foreground'
-          : 'bg-primary text-primary-foreground',
+          ? 'border border-line bg-background text-foreground'
+          : 'bg-ink text-background',
         status === 'sending' && 'opacity-60',
         isFailed && 'opacity-60',
       )}
@@ -149,7 +151,7 @@ export default function ChatMessageBubble({
 
       <div className={cn('flex max-w-[78%] flex-col', isMine ? 'items-end' : 'items-start')}>
         {!isMine && showSender && (
-          <span className="mb-1 text-xs text-muted-foreground">{senderName}</span>
+          <span className="mb-1.5 text-caption text-muted-foreground">{senderName}</span>
         )}
         <div className="flex max-w-full items-end gap-1.5">
           {isMine && timeLabel}
@@ -160,7 +162,7 @@ export default function ChatMessageBubble({
           <button
             type="button"
             onClick={() => onRetry?.(message)}
-            className="mt-1 text-[11px] text-destructive underline"
+            className="mt-1 text-tag font-medium text-destructive underline"
           >
             전송 실패 · 다시 시도
           </button>
