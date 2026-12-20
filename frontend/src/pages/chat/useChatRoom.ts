@@ -24,8 +24,6 @@ export function useChatRoom(goalId: string) {
   const [isReplying, setIsReplying] = useState(false);
   /** 내 메시지를 보내는 중(서버가 받아주기 전). 입력창을 잠그는 데 쓴다 */
   const [isSending, setIsSending] = useState(false);
-  /** AI 가 물은 보기들. 입력창 위 버튼으로 뜬다 */
-  const [quickReplies, setQuickReplies] = useState<string[]>([]);
   /** 방금 이 대화에서 목표를 완주했는지. 축하 연출을 한 번 띄우고 내린다 */
   const [hasJustCompleted, setHasJustCompleted] = useState(false);
   /** 다음(더 과거) 페이지 커서. null이면 더 불러올 과거가 없다 */
@@ -49,9 +47,6 @@ export function useChatRoom(goalId: string) {
         // 응답은 최신 → 과거 순이므로 뒤집어 오래된 것부터 그린다
         setMessages([...page.messages].reverse());
         setNextCursor(page.nextCursor);
-        setHasError(false);
-        // 이전 방에서 뜬 선택 버튼이 남아 있으면 엉뚱한 방에 그 답이 전송된다
-        setQuickReplies([]);
         setHasError(false);
         // 방에 들어오면 읽음 처리. 실패해도 화면에는 영향이 없다
         void markGoalAsRead(goalId).catch(() => {});
@@ -138,10 +133,20 @@ export function useChatRoom(goalId: string) {
         : undefined,
       status: 'sending',
     };
-    setMessages((prev) => [...prev, myMessage]);
+    // 보기를 눌렀든 직접 썼든 답한 것이다. 아직 답하지 않은 보기를 닫는다
+    // (고른 보기는 민트로 남고 나머지는 흐려진다)
+    setMessages((prev) => [
+      ...prev.map((m) =>
+        m.quickReplies && m.pickedReply === undefined
+          ? {
+              ...m,
+              pickedReply: m.quickReplies.includes(myMessage.content) ? myMessage.content : null,
+            }
+          : m,
+      ),
+      myMessage,
+    ]);
     setIsSending(true);
-    // 보기를 눌렀든 직접 썼든, 답한 순간 버튼은 내린다
-    setQuickReplies([]);
 
     // 내 말이 '전송 중' 인 동안에는 상대가 입력할 수 없다.
     // 서버가 받아준 뒤에야(message_start) 전송 중을 걷고 '입력 중...' 으로 넘어간다.
@@ -164,9 +169,14 @@ export function useChatRoom(goalId: string) {
       );
       pendingFilesRef.current.delete(localId);
       // 확정 처리는 handleAccepted 에서 이미 했다. 여기서는 답만 붙인다
-      // (말이 길면 서버가 여러 말풍선으로 나눠 준다)
-      setMessages((prev) => [...prev, ...replies]);
-      setQuickReplies(asked);
+      // (말이 길면 서버가 여러 말풍선으로 나눠 준다). 보기는 마지막 말풍선 아래에 붙인다
+      const lastIndex = replies.length - 1;
+      setMessages((prev) => [
+        ...prev,
+        ...replies.map((reply, index) =>
+          index === lastIndex && asked.length > 0 ? { ...reply, quickReplies: asked } : reply,
+        ),
+      ]);
       if (warning) showToast(warning, { variant: 'warning' });
 
       // 방에서 보고 있는 중에 온 답이니 읽음으로 찍는다.
@@ -222,7 +232,6 @@ export function useChatRoom(goalId: string) {
     hasError,
     isReplying,
     isSending,
-    quickReplies,
     isLoadingOlder,
     listRef,
     bottomRef,

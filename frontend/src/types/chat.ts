@@ -26,6 +26,13 @@ export interface ChatMessage {
    * sending: 낙관적으로 먼저 그려둔 상태, failed: 전송 실패(재시도 가능)
    */
   status?: 'sending' | 'failed';
+  /**
+   * AI 가 물은 보기 (화면 전용). 서버는 응답 끝에 한 번만 주고 저장하지 않아서,
+   * 그 답의 마지막 말풍선에 붙여 두고 바로 아래에 칩으로 그린다.
+   */
+  quickReplies?: string[];
+  /** 보기에 답한 뒤 고른 것. 직접 써서 답했으면 null, 아직 답하지 않았으면 undefined */
+  pickedReply?: string | null;
 }
 
 /** 메시지 입력 최대 길이 */

@@ -2,6 +2,7 @@
 import { useMemo, type RefObject } from 'react';
 import ChatDateDivider from '@/pages/chat/components/ChatDateDivider';
 import ChatMessageBubble from '@/pages/chat/components/ChatMessageBubble';
+import QuickReplyChips from '@/pages/chat/components/QuickReplyChips';
 import type { ChatMessage } from '@/types/chat';
 import type { GoalDetail } from '@/types/goal';
 import { isSameDay, isSameMinute } from '@/utils/date';
@@ -16,6 +17,10 @@ interface ChatMessageListProps {
   onScroll: () => void;
   onRetry: (message: ChatMessage) => void;
   onOpenImage: (src: string, name: string) => void;
+  /** 보기 칩을 눌렀을 때. 그 글자를 그대로 보낸다 */
+  onPickReply: (reply: string) => void;
+  /** 전송·답 대기 중에는 보기도 누를 수 없다 */
+  isInputLocked: boolean;
 }
 
 /**
@@ -33,6 +38,8 @@ export default function ChatMessageList({
   onScroll,
   onRetry,
   onOpenImage,
+  onPickReply,
+  isInputLocked,
 }: ChatMessageListProps) {
   const items = useMemo(
     () =>
@@ -81,6 +88,14 @@ export default function ChatMessageList({
             onRetry={onRetry}
             onOpenImage={onOpenImage}
           />
+          {message.quickReplies && (
+            <QuickReplyChips
+              replies={message.quickReplies}
+              picked={message.pickedReply}
+              onPick={onPickReply}
+              disabled={isInputLocked}
+            />
+          )}
         </div>
       ))}
 
