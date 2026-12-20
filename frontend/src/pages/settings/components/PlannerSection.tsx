@@ -27,7 +27,7 @@ export default function PlannerSection({ planner, onChange }: PlannerSectionProp
               max={PLANNER_HOUR_RANGE.max - 1}
               label="플래너 시작 시각"
             />
-            <span className="text-sm text-muted-foreground">~</span>
+            <span className="text-body text-muted-foreground">~</span>
             <HourSelect
               value={planner.endHour}
               onChange={(endHour) =>

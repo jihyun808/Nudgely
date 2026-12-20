@@ -68,7 +68,7 @@ export default function PasswordChangeModal({
             <button
               type="button"
               onClick={onForgotPassword}
-              className="text-xs text-foreground underline"
+              className="text-caption text-foreground underline"
             >
               비밀번호를 잊었어요
             </button>
@@ -84,7 +84,7 @@ export default function PasswordChangeModal({
             placeholder={`${MIN_PASSWORD_LENGTH}자 이상`}
           />
           {isTooShort && (
-            <p className="mt-1.5 text-xs text-destructive">
+            <p className="mt-1.5 text-caption text-destructive">
               {MIN_PASSWORD_LENGTH}자 이상 입력해주세요.
             </p>
           )}
@@ -98,12 +98,12 @@ export default function PasswordChangeModal({
             onChange={setConfirm}
           />
           {isMismatched && (
-            <p className="mt-1.5 text-xs text-destructive">비밀번호가 일치하지 않아요.</p>
+            <p className="mt-1.5 text-caption text-destructive">비밀번호가 일치하지 않아요.</p>
           )}
         </div>
 
         {error && (
-          <p role="alert" className="mt-4 text-center text-xs text-destructive">
+          <p role="alert" className="mt-4 text-center text-caption text-destructive">
             {error}
           </p>
         )}

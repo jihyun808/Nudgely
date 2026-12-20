@@ -47,42 +47,42 @@ export default function ProgressSummaryCard({ progress, spentDays }: ProgressSum
   }, [isCompleted]);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-background p-4">
+    <div className="relative overflow-hidden rounded-card border border-line bg-background p-4">
       {isCelebrating && <ConfettiBurst particleCount={60} />}
 
       <div className="relative flex items-center gap-4">
         <CircularProgress percent={percent} />
 
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1 text-base font-bold">
+          <p className="flex items-center gap-1 text-body font-bold">
             <span aria-hidden>{isCompleted ? '🏆' : '⚡'}</span>
             <span className="truncate">{goalTitle}</span>
           </p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
+          <p className="mt-0.5 text-caption text-muted-foreground">
             {isCompleted
               ? `${formatDateDot(startedAt)} ~ ${formatDateDot(completedAt!)} · ${spentDays}일 만에 완주!`
               : `${formatDateDot(startedAt)} 시작 · ${spentDays}일째 달리는 중`}
           </p>
 
           {amountLabel && (
-            <p className="mt-1 text-xs font-semibold text-foreground">{amountLabel}</p>
+            <p className="mt-1 text-caption font-bold text-foreground">{amountLabel}</p>
           )}
 
           {/* 마일스톤 단계별 개수 (진행률과는 다른 기준) */}
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-tag text-muted-foreground">
             <span className="flex items-center gap-1">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
               완료 {doneCount}
             </span>
             {currentCount > 0 && (
               <span className="flex items-center gap-1">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#F2B441]" />
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-goal-8" />
                 진행 중 {currentCount}
               </span>
             )}
             {upcomingCount > 0 && (
               <span className="flex items-center gap-1">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-muted-foreground/40" />
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-empty" />
                 예정 {upcomingCount}
               </span>
             )}

@@ -35,11 +35,11 @@ export default function ProgressStats({ progress }: ProgressStatsProps) {
   if (stats.length === 0) return null;
 
   return (
-    <div className="relative mt-4 grid grid-cols-3 gap-2 border-t border-border pt-3 text-center">
+    <div className="relative mt-4 grid grid-cols-3 gap-2 border-t border-line pt-3 text-center">
       {stats.map(({ label, value }) => (
         <div key={label}>
-          <p className="text-sm font-bold">{value}</p>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">{label}</p>
+          <p className="text-body font-bold">{value}</p>
+          <p className="mt-0.5 text-tag text-muted-foreground">{label}</p>
         </div>
       ))}
     </div>

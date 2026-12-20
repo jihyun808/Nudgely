@@ -23,9 +23,9 @@ function Check({ checked, onToggle, children }: CheckProps) {
         type="checkbox"
         checked={checked}
         onChange={onToggle}
-        className="size-4 shrink-0 accent-primary"
+        className="size-4 shrink-0 accent-ink"
       />
-      <span className="min-w-0 flex-1 text-sm">{children}</span>
+      <span className="min-w-0 flex-1 text-body">{children}</span>
     </label>
   );
 }
@@ -51,10 +51,10 @@ export default function ConsentChecks({ value, onChange }: ConsentChecksProps) {
   return (
     <div className="mt-6">
       <Check checked={isAllChecked} onToggle={toggleAll}>
-        <span className="font-semibold">전체 동의</span>
+        <span className="font-bold">전체 동의</span>
       </Check>
 
-      <div className="mt-1 border-t border-border pt-1 pl-1">
+      <div className="mt-1 border-t border-line pt-1 pl-1">
         {ITEMS.map(({ key, label, required, url }) => (
           <Check
             key={key}
@@ -70,7 +70,7 @@ export default function ConsentChecks({ value, onChange }: ConsentChecksProps) {
                 rel="noreferrer"
                 // 라벨 안의 링크다. 누르면 체크까지 토글되지 않게 막는다
                 onClick={(event) => event.stopPropagation()}
-                className="ml-1 text-xs text-foreground underline underline-offset-2"
+                className="ml-1 text-caption text-foreground underline underline-offset-2"
               >
                 보기
               </a>

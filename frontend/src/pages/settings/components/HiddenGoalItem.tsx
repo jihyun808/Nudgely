@@ -15,8 +15,8 @@ export default function HiddenGoalItem({ goal, onUnhide }: HiddenGoalItemProps) 
     <div className="flex items-center gap-3 px-4 py-3">
       <ChatAvatar name={goal.name} imageUrl={goal.imageUrl} size="sm" />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold">{goal.name}</p>
-        <p className="truncate text-xs text-muted-foreground">
+        <p className="truncate text-body font-bold">{goal.name}</p>
+        <p className="truncate text-caption text-muted-foreground">
           마지막 대화 {formatChatTime(goal.lastMessageAt)}
         </p>
       </div>

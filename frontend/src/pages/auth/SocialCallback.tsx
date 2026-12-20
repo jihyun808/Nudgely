@@ -53,7 +53,7 @@ export default function SocialCallback() {
     <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6">
       {error ? (
         <>
-          <p className="text-sm text-muted-foreground">{error}</p>
+          <p className="text-body text-muted-foreground">{error}</p>
           <Button
             variant="secondary"
             size="sm"
@@ -63,7 +63,7 @@ export default function SocialCallback() {
           </Button>
         </>
       ) : (
-        <p className="text-sm text-muted-foreground">로그인 중이에요...</p>
+        <p className="text-body text-muted-foreground">로그인 중이에요...</p>
       )}
     </div>
   );

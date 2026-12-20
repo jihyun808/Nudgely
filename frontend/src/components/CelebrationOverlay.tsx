@@ -47,11 +47,11 @@ export default function CelebrationOverlay({
 
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-sm rounded-2xl bg-background p-6 text-center shadow-xl"
+        className="relative w-full max-w-sm rounded-card bg-background p-6 text-center shadow-xl"
       >
         <p className="text-4xl">{emoji}</p>
-        <h2 className="mt-3 text-lg font-bold">{title}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+        <h2 className="mt-3 text-button font-bold">{title}</h2>
+        <p className="mt-2 text-body text-muted-foreground">{description}</p>
         <Button className="mt-6 w-full" onClick={onClose}>
           확인
         </Button>

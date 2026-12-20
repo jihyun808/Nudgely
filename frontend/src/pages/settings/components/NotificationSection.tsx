@@ -86,7 +86,7 @@ export default function NotificationSection({
                 max={23}
                 label="방해 금지 시작 시각"
               />
-              <span className="text-sm text-muted-foreground">~</span>
+              <span className="text-body text-muted-foreground">~</span>
               <HourSelect
                 value={doNotDisturb.endHour}
                 onChange={(endHour) => onChangeDoNotDisturb({ ...doNotDisturb, endHour })}

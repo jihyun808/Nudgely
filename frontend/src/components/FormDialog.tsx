@@ -60,7 +60,7 @@ export default function FormDialog({
       {children}
 
       {error && (
-        <p role="alert" className="mt-3 text-center text-xs text-destructive">
+        <p role="alert" className="mt-3 text-center text-caption text-destructive">
           {error}
         </p>
       )}
@@ -86,7 +86,7 @@ export default function FormDialog({
           type="button"
           disabled={isSubmitting}
           onClick={() => void run(onDelete, '삭제하지 못했어요. 다시 시도해주세요.')}
-          className="mt-4 w-full text-center text-xs text-muted-foreground underline underline-offset-2 disabled:opacity-50"
+          className="mt-4 w-full text-center text-caption text-muted-foreground underline underline-offset-2 disabled:opacity-50"
         >
           {deleteLabel}
         </button>

@@ -45,7 +45,7 @@ export default function CircularProgress({
             fill="none"
             stroke="currentColor"
             strokeWidth={strokeWidth}
-            className="text-muted-foreground/15"
+            className="text-gray-2"
           />
           <circle
             cx={size / 2}
@@ -61,7 +61,7 @@ export default function CircularProgress({
           />
         </g>
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center text-sm font-bold text-foreground">
+      <span className="absolute inset-0 flex items-center justify-center text-body font-bold text-foreground">
         {label ?? `${percent}%`}
       </span>
     </div>

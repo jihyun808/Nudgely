@@ -10,8 +10,8 @@ interface SettingsSectionProps {
 export default function SettingsSection({ title, children }: SettingsSectionProps) {
   return (
     <section className="mt-6">
-      <h2 className="mb-2 text-sm font-bold">{title}</h2>
-      <div className="divide-y divide-border rounded-2xl border border-border bg-background">
+      <h2 className="mb-3 text-button font-bold">{title}</h2>
+      <div className="divide-y divide-gray-3 rounded-card border border-line bg-background">
         {children}
       </div>
     </section>

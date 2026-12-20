@@ -64,7 +64,7 @@ export default function ImageViewer({ src, alt, fileName, onClose }: ImageViewer
         src={src}
         alt={alt ?? ''}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-full max-w-full rounded-lg object-contain"
+        className="max-h-full max-w-full rounded-xl object-contain"
       />
 
       {/* 하단: 파일명 + 다운로드. 여기를 눌러도 뷰어가 닫히지 않게 한다 */}
@@ -73,7 +73,7 @@ export default function ImageViewer({ src, alt, fileName, onClose }: ImageViewer
         className="absolute inset-x-0 bottom-6 flex flex-col items-center gap-3 px-4"
       >
         {alt && (
-          <p className="max-w-[80%] truncate text-center text-xs text-background/80">{alt}</p>
+          <p className="max-w-[80%] truncate text-center text-caption text-background/80">{alt}</p>
         )}
 
         {fileName && (
@@ -82,7 +82,7 @@ export default function ImageViewer({ src, alt, fileName, onClose }: ImageViewer
             download={fileName}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1.5 rounded-full bg-background/15 px-4 py-2 text-sm font-medium text-background transition-colors active:bg-background/25"
+            className="flex items-center gap-1.5 rounded-full bg-background/15 px-4 py-2 text-body font-medium text-background transition-colors active:bg-background/25"
           >
             <svg
               viewBox="0 0 24 24"

@@ -8,8 +8,8 @@ import { useToastStore, type Toast } from '@/stores/toastStore';
 const VARIANT_STYLES = {
   // 배경은 반투명이 아닌 색으로 둔다 (투명하면 뒤 글자가 비친다)
   info: 'bg-tint-20 border-primary/40 text-foreground',
-  success: 'bg-[#EAF7F0] border-[#1E9E5A]/30 text-[#177A46]',
-  warning: 'bg-[#FDF2E9] border-[#D9622B]/30 text-[#B04E1F]',
+  success: 'bg-tint-20 border-primary/40 text-foreground',
+  warning: 'bg-background border-alert/40 text-foreground',
 } as const;
 
 /** 토스트 한 개. 정해진 시간이 지나면 스스로 사라진다 */
@@ -24,12 +24,12 @@ function ToastItem({ toast }: { toast: Toast }) {
   return (
     <div
       className={cn(
-        'panel-enter-top pointer-events-auto flex items-center gap-2.5 rounded-2xl border px-3.5 py-3 shadow-sm',
+        'panel-enter-top pointer-events-auto flex items-center gap-2.5 rounded-card border px-3.5 py-3 shadow-sm',
         VARIANT_STYLES[toast.variant],
       )}
     >
       <ToastIcon variant={toast.variant} />
-      <p className="min-w-0 flex-1 text-sm font-medium">{toast.message}</p>
+      <p className="min-w-0 flex-1 text-body font-medium">{toast.message}</p>
 
       <button
         type="button"

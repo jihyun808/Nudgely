@@ -167,7 +167,7 @@ export default function PlannerTimeline({
                         ? `${formatTime(minute)} ${record.title} 수정`
                         : `${formatTime(minute)} 기록 추가`
                     }
-                    className="flex h-7 items-center justify-center rounded-lg"
+                    className="flex h-7 items-center justify-center rounded-xl"
                     style={{ backgroundColor: slotBackground(slot) }}
                   >
                     <SlotMark slot={slot} />

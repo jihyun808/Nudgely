@@ -32,7 +32,7 @@ export default function SettingsRow({
       <span className="min-w-0 flex-1">
         <span
           className={cn(
-            'block text-sm',
+            'block text-body',
             isDestructive ? 'text-destructive' : 'text-foreground',
             disabled && 'opacity-40',
           )}
@@ -40,14 +40,17 @@ export default function SettingsRow({
           {label}
         </span>
         {description && (
-          <span className="mt-0.5 block text-xs text-muted-foreground">{description}</span>
+          <span className="mt-0.5 block text-caption text-muted-foreground">{description}</span>
         )}
       </span>
       {control}
     </>
   );
 
-  const className = cn('flex w-full items-center gap-3 px-4 py-3.5 text-left', isNested && 'pl-8');
+  const className = cn(
+    'flex min-h-14 w-full items-center gap-3 px-5 py-3 text-left',
+    isNested && 'pl-9',
+  );
 
   if (!onClick) return <div className={className}>{content}</div>;
 
@@ -56,7 +59,7 @@ export default function SettingsRow({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={cn(className, 'transition-colors active:bg-muted-foreground/5')}
+      className={cn(className, 'transition-colors active:bg-gray-1')}
     >
       {content}
     </button>

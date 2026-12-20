@@ -94,9 +94,9 @@ export default function NotificationBell() {
           {/* 위쪽으로 삐죽 나온 말풍선 꼭지 */}
           <span
             aria-hidden
-            className="absolute -top-1.5 right-4 h-3 w-3 rotate-45 border-t border-l border-border bg-background"
+            className="absolute -top-1.5 right-4 h-3 w-3 rotate-45 border-t border-l border-line bg-background"
           />
-          <div className="scroll-touch max-h-96 overflow-y-auto border border-border bg-background shadow-lg">
+          <div className="scroll-touch max-h-96 overflow-y-auto rounded-xl border border-line bg-background shadow-lg">
             <NotificationList notifications={notifications} onSelect={handleSelect} />
           </div>
         </div>

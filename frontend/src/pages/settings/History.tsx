@@ -69,9 +69,9 @@ export default function History() {
           }}
         />
       ) : goals.length === 0 ? (
-        <p className="mt-20 text-center text-sm text-muted-foreground">숨긴 채팅방이 없어요</p>
+        <p className="mt-20 text-center text-body text-muted-foreground">숨긴 채팅방이 없어요</p>
       ) : (
-        <ul className="mt-6 divide-y divide-border rounded-2xl border border-border">
+        <ul className="mt-6 divide-y divide-gray-3 rounded-card border border-line">
           {goals.map((goal) => (
             <li key={goal.id}>
               <HiddenGoalItem goal={goal} onUnhide={(target) => void handleUnhide(target)} />

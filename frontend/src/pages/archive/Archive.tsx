@@ -7,6 +7,7 @@ import Skeleton from '@/components/Skeleton';
 import DetailHeader from '@/components/DetailHeader';
 import ErrorRetry from '@/components/ErrorRetry';
 import GearIcon from '@/components/GearIcon';
+import IconButton from '@/components/IconButton';
 import SegmentedTabs from '@/components/SegmentedTabs';
 import FileGrid from '@/pages/archive/components/FileGrid';
 import ImageGrid from '@/pages/archive/components/ImageGrid';
@@ -82,18 +83,13 @@ export default function Archive() {
         subtitle={goal ? `${goal.name}와의 학습 기록` : undefined}
         className="-mx-5 px-5"
         action={
-          <button
-            type="button"
-            onClick={() => navigate(`/chat/${goalId}/settings`)}
-            aria-label="목표 설정"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors active:bg-muted-foreground/10"
-          >
+          <IconButton label="목표 설정" onClick={() => navigate(`/chat/${goalId}/settings`)}>
             <GearIcon />
-          </button>
+          </IconButton>
         }
       />
 
-      <SegmentedTabs items={TABS} value={tab} onChange={setTab} className="mt-4" />
+      <SegmentedTabs items={TABS} value={tab} onChange={setTab} className="mt-6" />
 
       {isLoading ? (
         <div className="mt-6 space-y-3">

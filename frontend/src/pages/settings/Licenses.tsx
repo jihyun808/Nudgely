@@ -52,7 +52,7 @@ export default function Licenses() {
       ) : hasError ? (
         <ErrorRetry message="라이선스 정보를 불러오지 못했어요" onRetry={reload} />
       ) : (
-        <ul className="mt-4 divide-y divide-border border-t border-border">
+        <ul className="mt-4 divide-y divide-gray-3 border-t border-line">
           {packages.map((pkg) => {
             const isOpen = openName === pkg.name;
             return (
@@ -61,11 +61,11 @@ export default function Licenses() {
                   type="button"
                   onClick={() => setOpenName(isOpen ? undefined : pkg.name)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-baseline gap-2 py-3 text-left transition-colors active:bg-muted-foreground/5"
+                  className="flex w-full items-baseline gap-2 py-3 text-left transition-colors active:bg-gray-1"
                 >
-                  <span className="min-w-0 flex-1 truncate text-sm font-medium">{pkg.name}</span>
-                  <span className="shrink-0 text-xs text-muted-foreground">{pkg.version}</span>
-                  <span className="shrink-0 rounded bg-muted-foreground/10 px-1.5 py-0.5 text-[11px] text-muted-foreground">
+                  <span className="min-w-0 flex-1 truncate text-body font-medium">{pkg.name}</span>
+                  <span className="shrink-0 text-caption text-muted-foreground">{pkg.version}</span>
+                  <span className="shrink-0 rounded bg-gray-2 px-1.5 py-0.5 text-tag text-muted-foreground">
                     {pkg.license}
                   </span>
                 </button>
@@ -74,11 +74,11 @@ export default function Licenses() {
                   <div className="pb-4">
                     {pkg.text ? (
                       // 라이선스 전문은 줄바꿈이 의미를 갖는다. 그대로 보여준다
-                      <pre className="scroll-touch max-h-80 overflow-auto rounded-lg bg-muted-foreground/5 p-3 text-[11px] leading-relaxed whitespace-pre-wrap">
+                      <pre className="scroll-touch max-h-80 overflow-auto rounded-xl bg-gray-1 p-3 text-tag leading-relaxed whitespace-pre-wrap">
                         {pkg.text}
                       </pre>
                     ) : (
-                      <p className="px-1 text-xs text-muted-foreground">
+                      <p className="px-1 text-caption text-muted-foreground">
                         이 패키지는 전문을 함께 배포하지 않아요.
                         {pkg.homepage && ' 아래 주소에서 확인할 수 있어요.'}
                       </p>
@@ -88,7 +88,7 @@ export default function Licenses() {
                         href={pkg.homepage.replace(/^git\+/, '').replace(/\.git$/, '')}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-2 inline-block px-1 text-xs text-foreground underline underline-offset-2"
+                        className="mt-2 inline-block px-1 text-caption text-foreground underline underline-offset-2"
                       >
                         저장소 열기
                       </a>

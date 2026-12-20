@@ -51,7 +51,7 @@ export default function Signin() {
         </>
       }
     >
-      <div className="mt-10 rounded-2xl bg-background p-6 shadow-lg">
+      <div className="mt-8 rounded-card border border-line bg-background p-5">
         <InputField
           className="mb-4"
           label="이메일"
@@ -70,14 +70,14 @@ export default function Signin() {
           <button
             type="button"
             onClick={() => setIsResetOpen(true)}
-            className="text-sm text-muted-foreground underline"
+            className="text-caption text-muted-foreground underline underline-offset-2"
           >
             비밀번호 찾기
           </button>
         </div>
 
         {error && (
-          <p role="alert" className="mt-3 text-center text-xs text-destructive">
+          <p role="alert" className="mt-3 text-center text-caption text-destructive">
             {error}
           </p>
         )}

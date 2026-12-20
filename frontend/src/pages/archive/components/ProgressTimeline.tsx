@@ -10,7 +10,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const DOT_STYLES = {
   done: 'bg-primary border-primary text-primary-foreground',
   current: 'bg-background border-primary text-foreground',
-  upcoming: 'bg-background border-border text-muted-foreground',
+  upcoming: 'bg-background border-line text-muted-foreground',
 } as const;
 
 interface ProgressTimelineProps {
@@ -42,7 +42,7 @@ export default function ProgressTimeline({ progress }: ProgressTimelineProps) {
               <div className="flex flex-col items-center">
                 <span
                   className={cn(
-                    'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-bold',
+                    'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-tag font-bold',
                     DOT_STYLES[milestone.status],
                   )}
                 >
@@ -62,16 +62,16 @@ export default function ProgressTimeline({ progress }: ProgressTimelineProps) {
               <div className={cn('min-w-0 flex-1', isLast ? 'pb-0' : 'pb-6')}>
                 <p
                   className={cn(
-                    'text-sm',
+                    'text-body',
                     milestone.status === 'upcoming'
                       ? 'text-muted-foreground'
-                      : 'font-semibold text-foreground',
+                      : 'font-bold text-foreground',
                   )}
                 >
                   {milestone.title}
                 </p>
                 {milestone.status === 'current' && (
-                  <p className="mt-0.5 text-xs text-foreground">진행 중</p>
+                  <p className="mt-0.5 text-caption text-foreground">진행 중</p>
                 )}
               </div>
             </li>

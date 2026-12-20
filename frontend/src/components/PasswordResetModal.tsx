@@ -41,8 +41,8 @@ export default function PasswordResetModal({ defaultEmail, onClose }: PasswordRe
   if (isSent) {
     return (
       <Modal title="메일을 보냈어요" onClose={onClose}>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          <span className="font-semibold text-foreground">{email}</span> 으로 비밀번호 재설정 링크를
+        <p className="mt-3 text-body text-muted-foreground">
+          <span className="font-bold text-foreground">{email}</span> 으로 비밀번호 재설정 링크를
           보냈어요. 메일이 오지 않으면 스팸함도 확인해주세요.
         </p>
         <Button type="button" className="mt-6 w-full" onClick={onClose}>
@@ -55,7 +55,7 @@ export default function PasswordResetModal({ defaultEmail, onClose }: PasswordRe
   return (
     <Modal title="비밀번호 찾기" onClose={onClose}>
       <form onSubmit={(e) => void handleSubmit(e)}>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-3 text-body text-muted-foreground">
           가입한 이메일을 입력하면 비밀번호를 다시 설정할 수 있는 링크를 보내드려요.
         </p>
 
@@ -70,7 +70,7 @@ export default function PasswordResetModal({ defaultEmail, onClose }: PasswordRe
         />
 
         {error && (
-          <p role="alert" className="mt-4 text-center text-xs text-destructive">
+          <p role="alert" className="mt-4 text-center text-caption text-destructive">
             {error}
           </p>
         )}

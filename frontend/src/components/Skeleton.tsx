@@ -8,5 +8,5 @@ interface SkeletonProps {
 
 /** 데이터를 불러오는 동안 자리를 잡아두는 회색 상자 */
 export default function Skeleton({ className }: SkeletonProps) {
-  return <div className={cn('animate-pulse rounded-2xl bg-muted-foreground/8', className)} />;
+  return <div className={cn('animate-pulse rounded-card bg-gray-2', className)} />;
 }

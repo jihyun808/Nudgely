@@ -24,7 +24,7 @@ export default function AppInfoSection() {
     <SettingsSection title="앱 정보">
       <SettingsRow
         label="버전"
-        control={<span className="text-sm text-muted-foreground">{APP_VERSION}</span>}
+        control={<span className="text-body text-muted-foreground">{APP_VERSION}</span>}
       />
       {DOCUMENT_LINKS.map(({ label, url, to }) => (
         <SettingsRow

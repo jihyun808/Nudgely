@@ -11,7 +11,7 @@ interface MonthSectionProps {
 export default function MonthSection({ month, children }: MonthSectionProps) {
   return (
     <section>
-      <h3 className="mb-2 text-xs font-semibold text-muted-foreground">{month}</h3>
+      <h3 className="mb-2 text-caption font-bold text-muted-foreground">{month}</h3>
       {children}
     </section>
   );

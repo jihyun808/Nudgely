@@ -61,7 +61,7 @@ export default function Signup() {
 
   return (
     <AuthLayout title="기본 정보 입력" subtitle="가입에 필요한 정보를 입력해주세요.">
-      <div className="mt-10 rounded-2xl bg-background p-6 shadow-lg">
+      <div className="mt-8 rounded-card border border-line bg-background p-5">
         <InputField
           className="mb-4"
           label="닉네임"
@@ -83,7 +83,7 @@ export default function Signup() {
           onChange={setPassword}
         />
         {isPasswordTooShort && (
-          <p className="-mt-2 mb-4 text-xs text-destructive">
+          <p className="-mt-2 mb-4 text-caption text-destructive">
             {MIN_PASSWORD_LENGTH}자 이상 입력해주세요.
           </p>
         )}
@@ -95,23 +95,26 @@ export default function Signup() {
           onChange={setPasswordConfirm}
         />
         {isMismatched && (
-          <p className="-mt-2 text-xs text-destructive">비밀번호가 일치하지 않아요.</p>
+          <p className="-mt-2 text-caption text-destructive">비밀번호가 일치하지 않아요.</p>
         )}
 
         <ConsentChecks value={consents} onChange={setConsents} />
 
         {error && (
-          <p role="alert" className="mt-3 text-center text-xs text-destructive">
+          <p role="alert" className="mt-3 text-center text-caption text-destructive">
             {error}
           </p>
         )}
       </div>
 
-      <div className="mt-8 flex justify-end">
-        <Button size="sm" onClick={() => void handleSubmit()} disabled={!canSubmit}>
-          {isSubmitting ? '가입 중...' : '다음'}
-        </Button>
-      </div>
+      <Button
+        className="mt-8 w-full"
+        size="lg"
+        onClick={() => void handleSubmit()}
+        disabled={!canSubmit}
+      >
+        {isSubmitting ? '가입 중...' : '다음'}
+      </Button>
     </AuthLayout>
   );
 }

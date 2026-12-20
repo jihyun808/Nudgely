@@ -18,7 +18,7 @@ export default function ImageGrid({ images }: ImageGridProps) {
 
   if (images.length === 0) {
     return (
-      <p className="py-16 text-center text-sm text-muted-foreground">주고받은 사진이 없어요</p>
+      <p className="py-16 text-center text-body text-muted-foreground">주고받은 사진이 없어요</p>
     );
   }
 
@@ -34,7 +34,7 @@ export default function ImageGrid({ images }: ImageGridProps) {
                   type="button"
                   onClick={() => item.url && setViewerImage({ src: item.url, name: item.name })}
                   disabled={!item.url}
-                  className="aspect-square w-full overflow-hidden rounded-lg bg-muted-foreground/10"
+                  className="aspect-square w-full overflow-hidden rounded-xl bg-gray-2"
                 >
                   {item.url ? (
                     <img

@@ -2,13 +2,13 @@
 import type { SVGProps } from 'react';
 
 /** 설정 톱니바퀴 아이콘 (마이페이지·모아보기 헤더에서 함께 쓴다) */
-export default function GearIcon({ className = 'h-5 w-5', ...props }: SVGProps<SVGSVGElement>) {
+export default function GearIcon({ className = 'h-6 w-6', ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.8}
+      strokeWidth={1.9}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}

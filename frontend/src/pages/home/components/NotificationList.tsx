@@ -24,7 +24,9 @@ interface NotificationListProps {
  */
 export default function NotificationList({ notifications, onSelect }: NotificationListProps) {
   if (notifications.length === 0) {
-    return <p className="px-4 py-8 text-center text-sm text-muted-foreground">새 알림이 없어요</p>;
+    return (
+      <p className="px-4 py-8 text-center text-body text-muted-foreground">새 알림이 없어요</p>
+    );
   }
 
   return (
@@ -43,14 +45,14 @@ export default function NotificationList({ notifications, onSelect }: Notificati
             >
               <div className="flex items-center gap-1.5">
                 <span aria-hidden>{TYPE_ICON[type]}</span>
-                <span className="min-w-0 flex-1 truncate text-xs font-semibold text-muted-foreground">
+                <span className="min-w-0 flex-1 truncate text-caption font-bold text-muted-foreground">
                   {title}
                 </span>
-                <span className="shrink-0 text-xs text-muted-foreground">
+                <span className="shrink-0 text-caption text-muted-foreground">
                   {formatNotificationTime(createdAt)}
                 </span>
               </div>
-              <p className="mt-1 text-sm break-words text-foreground">{body}</p>
+              <p className="mt-1 text-body break-words text-foreground">{body}</p>
             </button>
           </li>
         );

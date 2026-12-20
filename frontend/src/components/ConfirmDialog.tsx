@@ -46,10 +46,10 @@ export default function ConfirmDialog({
 
   return (
     <Modal title={title} onClose={onClose}>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p>
+      <p className="mt-3 text-body text-muted-foreground">{description}</p>
 
       {error && (
-        <p role="alert" className="mt-3 text-center text-xs text-destructive">
+        <p role="alert" className="mt-3 text-center text-caption text-destructive">
           {error}
         </p>
       )}

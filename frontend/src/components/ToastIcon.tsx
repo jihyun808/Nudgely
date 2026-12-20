@@ -5,8 +5,8 @@ import type { ToastVariant } from '@/stores/toastStore';
 const CIRCLE_COLORS: Record<ToastVariant, string> = {
   // 민트 위 흰 글리프는 안 보여서 Ink
   info: 'bg-ink',
-  success: 'bg-[#1E9E5A]',
-  warning: 'bg-[#D9622B]',
+  success: 'bg-ink',
+  warning: 'bg-alert',
 };
 
 /** 원 안에 들어가는 흰 글리프 */

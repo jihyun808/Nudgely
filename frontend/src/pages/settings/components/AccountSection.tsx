@@ -23,13 +23,13 @@ export default function AccountSection({
     <SettingsSection title="계정">
       <SettingsRow
         label="이메일"
-        control={<span className="text-sm text-muted-foreground">{email ?? '-'}</span>}
+        control={<span className="text-body text-muted-foreground">{email ?? '-'}</span>}
       />
       <SettingsRow label="비밀번호 변경" onClick={onChangePassword} control={<Chevron />} />
       <SettingsRow
         label="연결된 계정"
         control={
-          <span className="text-sm text-muted-foreground">
+          <span className="text-body text-muted-foreground">
             {linkedProviders.length > 0
               ? linkedProviders.map((provider) => PROVIDER_LABELS[provider]).join(', ')
               : '없음'}

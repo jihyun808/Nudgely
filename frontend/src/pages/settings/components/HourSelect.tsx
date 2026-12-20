@@ -25,7 +25,7 @@ export default function HourSelect({
       onChange={(e) => onChange(Number(e.target.value))}
       aria-label={label}
       disabled={disabled}
-      className="rounded-lg border border-input bg-background px-2.5 py-1.5 text-sm disabled:opacity-40"
+      className="rounded-xl bg-gray-2 px-3 py-2 text-body disabled:opacity-40"
     >
       {Array.from({ length: max - min + 1 }, (_, i) => min + i).map((hour) => (
         <option key={hour} value={hour}>

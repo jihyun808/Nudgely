@@ -25,8 +25,8 @@ export default function Landing() {
         <div className="text-center">
           {/* 흰 바탕에는 그라데이션 로고를 쓴다(민트 단색은 대비가 약하다) */}
           <img src={logo} alt="Nudgely" className="mx-auto mb-8 h-12 w-auto" />
-          <h1 className="text-2xl font-bold">이제는 공부도 AI와 함께!</h1>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          <h1 className="text-title font-bold">이제는 공부도 AI와 함께!</h1>
+          <p className="mt-4 text-body text-muted-foreground">
             밀착형 AI Buddy와
             <br />
             모든 습관을 똑똑하게 관리하세요.
@@ -42,13 +42,13 @@ export default function Landing() {
           </Button>
         </div>
 
-        <div className="my-8 flex items-center gap-3 text-sm text-muted-foreground">
+        <div className="my-8 flex items-center gap-3 text-body text-muted-foreground">
           <span className="h-px flex-1 bg-border" />
           또는
           <span className="h-px flex-1 bg-border" />
         </div>
 
-        <div className="flex items-center justify-center gap-4 text-sm">
+        <div className="flex items-center justify-center gap-4 text-body">
           <Link to="/signup">이메일로 회원가입</Link>
           <span className="h-4 w-px bg-border" />
           <Link to="/signin">이메일로 로그인</Link>

@@ -12,7 +12,7 @@ interface FileGridProps {
 export default function FileGrid({ files }: FileGridProps) {
   if (files.length === 0) {
     return (
-      <p className="py-16 text-center text-sm text-muted-foreground">주고받은 파일이 없어요</p>
+      <p className="py-16 text-center text-body text-muted-foreground">주고받은 파일이 없어요</p>
     );
   }
 
